@@ -12,6 +12,12 @@
 
 ### 2026-07-11
 
+- `chore` 更新 App Store 截图与说明图，build version 升至 4
+  - 更新 `design/appstore2/` 5 张截图，去除"宝宝主角""认知启蒙"等儿童暗示文案
+  - 同步更新 `design/directions.png` 与 iOS Assets 中的说明图
+  - `Info.plist` `CFBundleVersion` 从 3 升到 4
+  - 新增旧版截图备份 `design/appstore2/archive/2/`
+
 - `chore` 更新 3 本绘本封面并同步全部资源引用
   - 替换 `templates/{self_intro,dream_job,color_recognition}/pages/0_cover.png`
   - 同步更新 `templates/*/cover.png`、`BabyBook/Sources/BabyBookApp/Resources/*/{cover,0_cover}.png`
