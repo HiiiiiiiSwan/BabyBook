@@ -12,6 +12,12 @@
 
 ### 2026-07-11
 
+- `chore` 更新 3 本绘本封面并同步全部资源引用
+  - 替换 `templates/{self_intro,dream_job,color_recognition}/pages/0_cover.png`
+  - 同步更新 `templates/*/cover.png`、`BabyBook/Sources/BabyBookApp/Resources/*/{cover,0_cover}.png`
+  - 同步更新 `cover{1,2,3}.png` 及 `Assets.xcassets/cover{1,2,3}.imageset`
+  - 新封面移除"宝宝"等儿童导向文案，降低 2.3.8 审核风险
+
 - `chore` 全端清理"宝宝"文案，更新说明图并移除旧工程目录
   - iOS/后端/AI Prompt/App Store 元数据统一替换"宝宝"相关表述
   - 更新绘本详情页 `directions.png` 说明图
