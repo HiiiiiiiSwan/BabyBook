@@ -14,8 +14,8 @@
 
 - `config` 更新 StoreKit 配置文件 locale 为 `zh_Hans`
   - `BabyBook/BabyBookProducts.storekit`：`_locale` 从 `zh_CN` 改为 `zh_Hans`，匹配 App Store 审核语言元数据要求
-  - 新增 `babybook_review.md`：整理审核被拒 2.3.8 元数据问题与修改说明
-  - 新增 `lark_auth_qr.png`、`lark_auth_qr2.png`、`lark_auth_qr3.png`：飞书认证二维码截图
+- `docs` 新增 `babybook_review.md`
+  - 整理审核被拒 2.3.8 元数据问题与修改说明
 
 ### 2026-07-08
 
