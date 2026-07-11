@@ -49,6 +49,9 @@ lark_auth_qr*.png
 coverage/
 *.lcov
 
+# 本地 StoreKit 配置文件（会导致沙盒交易号撞库）
+*.storekit
+
 # 其他
 ui-ux-pro-max-skill-main.zip
 ui-ux-pro-max-skill-main/

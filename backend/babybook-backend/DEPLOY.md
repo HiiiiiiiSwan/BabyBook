@@ -107,9 +107,41 @@ npx typeorm schema:sync -d dist/src/data-source.js
 - **健康检查**：`https://your-app-url.railway.app/api/order`
 - **Swagger UI**：`https://your-app-url.railway.app/api/docs`
 
-## 5. 自定义域名（可选）
+## 5. 自定义域名（推荐）
 
-在 Railway Dashboard → Settings → Domains 中绑定自定义域名。
+为解决部分地区 Railway 默认域名 443 被阻断的问题，建议绑定自定义域名并通过 Cloudflare 代理。
+
+### 以 `babybookai.cn` 为例
+
+1. **DNS 解析（Cloudflare）**
+   - 登录 Cloudflare，选择 `babybookai.cn` 域名
+   - 添加一条 CNAME 记录：
+     - 名称：`api`
+     - 目标：`babybook-api-production-d524.up.railway.app`
+     - 代理状态：开启（橙色云朵）
+   - 保存并等待 DNS 生效（通常 1-5 分钟）
+
+2. **Railway 绑定域名**
+   - 进入 Railway Dashboard → 你的服务 → Settings → Domains
+   - 点击 "Generate Domain" 或 "Custom Domain"
+   - 输入：`api.babybookai.cn`
+   - 按 Railway 提示完成验证
+
+3. **验证域名**
+   - 访问 `https://api.babybookai.cn/health` 应返回 `{"status":"ok"}`
+   - 客户端 `APIConfig.swift` 中的 `production` URL 应指向 `https://api.babybookai.cn`
+
+4. **CORS 白名单**
+   - 在 Railway Variables 中设置：
+     ```
+     CORS_ORIGIN=https://api.babybookai.cn
+     ```
+
+### 注意事项
+
+- 开启 Cloudflare 代理后，Railway 看到的来源 IP 为 Cloudflare IP，属正常现象
+- 确保 SSL/TLS 加密模式为 "Full (strict)" 或 "Full"
+- 若客户端使用 ATS，需在 `Info.plist` 的 `NSExceptionDomains` 中添加 `api.babybookai.cn`
 
 ## 6. 监控与日志
 

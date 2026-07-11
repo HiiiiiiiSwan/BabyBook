@@ -157,29 +157,38 @@ struct HomeView: View {
 
     // MARK: - 指引操作文案
     private var guideSection: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 0) {
-                Text("仅上传")
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundColor(DesignTokens.Colors.primaryText)
-                Text("1张")
-                    .font(.system(size: 28, weight: .bold))
-                    .foregroundColor(DesignTokens.Colors.primary)
-                Text("照片")
-                    .font(.system(size: 28, weight: .bold))
+        VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 0) {
+                    Text("上传")
+                        .font(.system(size: 34, weight: .bold))
+                        .foregroundColor(DesignTokens.Colors.primaryText)
+                    Text("1张")
+                        .font(.system(size: 34, weight: .bold))
+                        .foregroundColor(DesignTokens.Colors.primary)
+                    Text("照片")
+                        .font(.system(size: 34, weight: .bold))
+                        .foregroundColor(DesignTokens.Colors.primaryText)
+                }
+
+                Text("即可生成专属绘本")
+                    .font(.system(size: 34, weight: .bold))
                     .foregroundColor(DesignTokens.Colors.primaryText)
             }
 
-            Text("即可定制专属主角")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundColor(DesignTokens.Colors.primaryText)
-            Text("获得专属绘本")
-                .font(.system(size: 28, weight: .bold))
-                .foregroundColor(DesignTokens.Colors.primaryText)
+            // 副标签
+            HStack(spacing: 0) {
+                Text("让照片里的TA  成为")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(DesignTokens.Colors.secondaryText)
+                Text("绘本主角")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(DesignTokens.Colors.primary)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, DesignTokens.Layout.pagePadding)
-        .padding(.top, DesignTokens.Spacing.xl)
+        .padding(.top, DesignTokens.Spacing.xxl)
     }
 
     // MARK: - 绘本左右滑动选中

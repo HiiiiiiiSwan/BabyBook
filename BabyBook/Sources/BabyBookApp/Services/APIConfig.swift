@@ -24,7 +24,8 @@ enum APIConfig {
         case .staging:
             return "https://staging-api.babybook.com"
         case .production:
-            return "https://babybook-api-production-d524.up.railway.app"
+            // 生产环境使用自定义域名（Cloudflare + Railway）
+            return "https://api.babybookai.cn"
         }
     }
 

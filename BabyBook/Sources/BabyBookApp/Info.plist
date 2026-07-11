@@ -24,7 +24,7 @@
 		<false/>
 		<key>NSExceptionDomains</key>
 		<dict>
-			<key>babybook-api-production-d524.up.railway.app</key>
+			<key>api.babybookai.cn</key>
 			<dict>
 				<key>NSIncludesSubdomains</key>
 				<true/>

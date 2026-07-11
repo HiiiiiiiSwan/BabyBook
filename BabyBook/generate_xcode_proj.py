@@ -376,9 +376,9 @@ pbxproj = f"""// !$*UTF8*$!
 \t\t\t\t// 应用显示名称
 \t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = "宝贝绘本";
 \t\t\t\t// 隐私权限描述
-\t\t\t\tINFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍摄宝宝照片，用于生成专属绘本";
-\t\t\t\tINFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以选择宝宝照片，用于生成专属绘本";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "需要访问本地网络以连接开发服务器，上传宝宝照片并生成专属绘本";
+\t\t\t\tINFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍摄照片，用于生成专属绘本";
+\t\t\t\tINFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以选择照片，用于生成专属绘本";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "需要访问本地网络以连接开发服务器，上传照片并生成专属绘本";
 \t\t\t\t// 加密声明：使用标准 HTTPS 和系统 Keychain，属于豁免范围
 \t\t\t\tINFOPLIST_KEY_ITSEncryptionExportComplianceCode = "";  // 空值表示使用标准加密，无需文档
 \t\t\t}};
@@ -414,9 +414,9 @@ pbxproj = f"""// !$*UTF8*$!
 \t\t\t\t// 应用显示名称
 \t\t\t\tINFOPLIST_KEY_CFBundleDisplayName = "宝贝绘本";
 \t\t\t\t// 隐私权限描述
-\t\t\t\tINFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍摄宝宝照片，用于生成专属绘本";
-\t\t\t\tINFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以选择宝宝照片，用于生成专属绘本";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "需要访问本地网络以连接开发服务器，上传宝宝照片并生成专属绘本";
+\t\t\t\tINFOPLIST_KEY_NSCameraUsageDescription = "需要访问相机以拍摄照片，用于生成专属绘本";
+\t\t\t\tINFOPLIST_KEY_NSPhotoLibraryUsageDescription = "需要访问相册以选择照片，用于生成专属绘本";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "需要访问本地网络以连接开发服务器，上传照片并生成专属绘本";
 \t\t\t\t// 加密声明：使用标准 HTTPS 和系统 Keychain，属于豁免范围
 \t\t\t\tINFOPLIST_KEY_ITSEncryptionExportComplianceCode = "";  // 空值表示使用标准加密，无需文档
 \t\t\t}};
