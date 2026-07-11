@@ -12,6 +12,12 @@
 
 ### 2026-07-11
 
+- `chore` 全端清理"宝宝"文案，更新说明图并移除旧工程目录
+  - iOS/后端/AI Prompt/App Store 元数据统一替换"宝宝"相关表述
+  - 更新绘本详情页 `directions.png` 说明图
+  - 删除 `BabyBook_old` 旧工程目录
+  - `BabyBook.xcodeproj` 关联 StoreKit 配置文件并调整 locale
+
 - `config` 更新 StoreKit 配置文件 locale 为 `zh_Hans`
   - `BabyBook/BabyBookProducts.storekit`：`_locale` 从 `zh_CN` 改为 `zh_Hans`，匹配 App Store 审核语言元数据要求
 - `docs` 新增 `babybook_review.md`
