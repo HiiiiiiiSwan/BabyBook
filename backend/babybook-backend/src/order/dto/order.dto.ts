@@ -17,7 +17,7 @@ export class CreateOrderDto {
   @IsNotEmpty()
   deviceId: string;
 
-  @ApiPropertyOptional({ description: '宝宝照片URL（可选，可在支付后上传）' })
+  @ApiPropertyOptional({ description: '照片URL（可选，可在支付后上传）' })
   @IsString()
   @IsOptional()
   imageUrl?: string;
@@ -56,7 +56,7 @@ export class OrderResponseDto {
  * 更新订单图片 URL DTO
  */
 export class UpdateOrderImageDto {
-  @ApiProperty({ description: '宝宝照片URL' })
+  @ApiProperty({ description: '照片URL' })
   @IsString()
   @IsNotEmpty()
   imageUrl: string;

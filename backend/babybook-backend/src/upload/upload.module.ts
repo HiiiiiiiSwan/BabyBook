@@ -4,7 +4,7 @@ import { UploadController } from './upload.controller';
 
 /**
  * 图片上传模块
- * 处理宝宝照片的临时上传
+ * 处理照片的临时上传
  */
 @Module({
   imports: [ConfigModule],

@@ -115,7 +115,7 @@ struct LocalBookDetailView: View {
                 Image(systemName: "sparkles")
                     .font(.system(size: 20))
                     .foregroundColor(Color(hex: "#F28C28"))
-                Text("宝宝的专属绘本")
+                Text("专属绘本")
                     .font(.system(size: 28, weight: .bold))
                     .foregroundColor(Color(hex: "#222222"))
                 Image(systemName: "sparkles")

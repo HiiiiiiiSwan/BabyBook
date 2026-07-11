@@ -143,7 +143,7 @@ export class TaskService {
       throw new Error('任务已完成，无法取消');
     }
 
-    // 用户主动取消时清理已上传的宝宝照片，符合数据最小化原则
+    // 用户主动取消时清理已上传的照片，符合数据最小化原则
     if (task.order) {
       await this.cleanupTempFiles(task.order);
     }
@@ -177,7 +177,7 @@ export class TaskService {
       // 获取订单信息
       const order = task.order;
       if (!order || !order.imageUrl) {
-        throw new Error('订单信息不完整，缺少宝宝照片');
+        throw new Error('订单信息不完整，缺少照片');
       }
 
       // 更新进度
@@ -211,7 +211,7 @@ export class TaskService {
       order.completedAt = new Date();
       await this.orderRepository.save(order);
 
-      // 清理临时文件：宝宝照片 + 本地生成的图片
+      // 清理临时文件：照片 + 本地生成的图片
       await this.cleanupTempFiles(order, localPath);
 
       this.logger.log(`任务完成: ${taskId}, 结果: ${resultUrl}`);
@@ -233,7 +233,7 @@ export class TaskService {
       if (task.retryCount >= this.maxRetries) {
         order.status = OrderStatus.FAILED;
         this.logger.error(`任务 ${taskId} 重试次数已达上限，标记为失败`);
-        // 最终失败时清理宝宝照片（本地生成的图片此时不存在）
+        // 最终失败时清理照片（本地生成的图片此时不存在）
         await this.cleanupTempFiles(order);
       }
       await this.orderRepository.save(order);
@@ -310,7 +310,7 @@ export class TaskService {
       order.errorMessage = '任务执行超时';
       if (task.retryCount >= this.maxRetries) {
         order.status = OrderStatus.FAILED;
-        // 最终失败时清理宝宝照片
+        // 最终失败时清理照片
         await this.cleanupTempFiles(order);
       }
       await this.orderRepository.save(order);
@@ -319,12 +319,12 @@ export class TaskService {
 
   /**
    * 清理临时文件
-   * - 删除上传的宝宝照片（uploads/temp）
+   * - 删除上传的照片（uploads/temp）
    * - 删除本地生成的九宫格图片（uploads/generated）
    * 符合数据最小化原则：生成完成后立即删除，不持久保存
    */
   private async cleanupTempFiles(order: Order, generatedLocalPath?: string): Promise<void> {
-    // 1. 删除宝宝照片
+    // 1. 删除照片
     if (order.imageUrl) {
       try {
         const filename = order.imageUrl.split('/').pop();
@@ -332,11 +332,11 @@ export class TaskService {
           const filePath = path.join(process.cwd(), 'uploads', 'temp', filename);
           if (fs.existsSync(filePath)) {
             fs.unlinkSync(filePath);
-            this.logger.log(`已删除宝宝照片: ${filePath}`);
+            this.logger.log(`已删除照片: ${filePath}`);
           }
         }
       } catch (error) {
-        this.logger.error(`删除宝宝照片失败: ${error.message}`);
+        this.logger.error(`删除照片失败: ${error.message}`);
       }
     }
 

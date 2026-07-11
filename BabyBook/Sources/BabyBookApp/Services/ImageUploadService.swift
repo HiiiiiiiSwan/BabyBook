@@ -19,8 +19,8 @@ class ImageUploadService {
     }
 
     #if canImport(UIKit)
-    /// 上传宝宝照片到后端临时存储
-    /// - Parameter image: 宝宝照片 UIImage
+    /// 上传照片到后端临时存储
+    /// - Parameter image: 照片 UIImage
     /// - Returns: 图片 URL 字符串
     func uploadImage(_ image: UIImage) async throws -> String {
         // 1. 先压缩图片尺寸：控制短边不超过 1024，减少豆包 AI 处理耗时

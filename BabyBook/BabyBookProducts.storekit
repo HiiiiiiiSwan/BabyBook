@@ -20,7 +20,7 @@
       "internalID" : "79B13FC0",
       "localizations" : [
         {
-          "description" : "上传宝宝照片，ai生成身体认知绘本内容",
+          "description" : "上传照片，AI 生成身体认知绘本内容",
           "displayName" : "《这是我》绘本生成",
           "locale" : "zh_Hans"
         }
@@ -35,7 +35,7 @@
       "internalID" : "5E21407D",
       "localizations" : [
         {
-          "description" : "上传宝宝照片，ai生成职业认知绘本内容",
+          "description" : "上传照片，AI 生成职业认知绘本内容",
           "displayName" : "《我长大想做什么》绘本生成",
           "locale" : "zh_Hans"
         }
@@ -50,7 +50,7 @@
       "internalID" : "F693E895",
       "localizations" : [
         {
-          "description" : "上传宝宝照片，ai生成身体认知绘本内容",
+          "description" : "上传照片，AI 生成颜色认知绘本内容",
           "displayName" : "《认识颜色》绘本",
           "locale" : "zh_Hans"
         }

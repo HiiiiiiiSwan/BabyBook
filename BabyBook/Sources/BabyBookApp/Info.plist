@@ -52,9 +52,9 @@
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>需要访问相机以拍摄宝宝照片，用于生成专属绘本</string>
+	<string>需要访问相机以拍摄照片，用于生成专属绘本</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>需要访问相册以选择宝宝照片，用于生成专属绘本</string>
+	<string>需要访问相册以选择照片，用于生成专属绘本</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>需要将生成的绘本图片保存到相册，方便您随时查看和分享</string>
 </dict>

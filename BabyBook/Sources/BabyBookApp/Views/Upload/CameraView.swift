@@ -101,7 +101,7 @@ class CameraViewController: UIViewController {
     private func showPermissionDeniedAlert() {
         let alert = UIAlertController(
             title: "相机权限",
-            message: "需要访问相机才能拍摄宝宝照片，请在设置中开启权限",
+            message: "需要访问相机才能拍摄照片，请在设置中开启权限",
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: "取消", style: .cancel) { [weak self] _ in

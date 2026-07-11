@@ -1,9 +1,9 @@
 /* 中文本地化字符串 */
 
 // 系统权限弹窗文案
-"NSCameraUsageDescription" = "需要访问相机以拍摄宝宝照片，用于生成专属绘本";
-"NSPhotoLibraryUsageDescription" = "需要访问相册以选择宝宝照片，用于生成专属绘本";
-"NSLocalNetworkUsageDescription" = "需要访问本地网络以连接开发服务器，上传宝宝照片并生成专属绘本";
+"NSCameraUsageDescription" = "需要访问相机以拍摄照片，用于生成专属绘本";
+"NSPhotoLibraryUsageDescription" = "需要访问相册以选择照片，用于生成专属绘本";
+"NSLocalNetworkUsageDescription" = "需要访问本地网络以连接开发服务器，上传照片并生成专属绘本";
 
 // 通用按钮
 "OK" = "确定";

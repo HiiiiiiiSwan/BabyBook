@@ -34,7 +34,7 @@ const imageFileFilter = (req: any, file: any, callback: any) => {
 
 /**
  * 图片上传控制器
- * 处理宝宝照片的临时上传和获取
+ * 处理照片的临时上传和获取
  * 生成完成后立即删除，符合数据最小化原则
  */
 @ApiTags('上传')
@@ -43,13 +43,13 @@ export class UploadController {
   constructor(private readonly configService: ConfigService) {}
 
   /**
-   * 上传宝宝照片
+   * 上传照片
    */
   @Post('image')
   @UseGuards(DeviceAuthGuard)
   // 上传照片是生图前置步骤，收紧限流：每 60 秒最多 10 次
   @Throttle({ default: { ttl: 60000, limit: 10 } })
-  @ApiOperation({ summary: '上传宝宝照片' })
+  @ApiOperation({ summary: '上传照片' })
   @ApiConsumes('multipart/form-data')
   @ApiResponse({ status: 201, description: '上传成功' })
   @ApiResponse({ status: 400, description: '文件格式错误' })

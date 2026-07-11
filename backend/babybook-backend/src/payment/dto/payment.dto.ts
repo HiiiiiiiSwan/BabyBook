@@ -20,7 +20,7 @@ export class VerifyPaymentDto {
   @IsNotEmpty()
   transactionId: string;
 
-  @ApiPropertyOptional({ description: '宝宝照片URL' })
+  @ApiPropertyOptional({ description: '照片URL' })
   @IsString()
   @IsOptional()
   imageUrl?: string;

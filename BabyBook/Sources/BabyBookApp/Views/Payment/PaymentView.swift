@@ -13,7 +13,7 @@ struct PaymentView: View {
     #else
     let babyImage: Image?
     #endif
-    let babyImageUrl: String?  // 已上传的宝宝照片 URL
+    let babyImageUrl: String?  // 已上传的照片 URL
 
     @StateObject private var paymentService = PaymentService.shared
     @State private var isProcessing = false

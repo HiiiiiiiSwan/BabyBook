@@ -82,7 +82,7 @@ struct ScreenshotTestView: View {
             Button("取消", role: .cancel) {}
             Button("前往设置") {}
         } message: {
-            Text("需要访问相册才能选择宝宝照片，请在设置中开启权限")
+            Text("需要访问相册才能选择照片，请在设置中开启权限")
         }
         .alert("保存权限", isPresented: $showSavePermissionDenied) {
             Button("取消", role: .cancel) {}

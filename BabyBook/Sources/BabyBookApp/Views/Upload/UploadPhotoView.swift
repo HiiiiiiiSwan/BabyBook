@@ -223,7 +223,7 @@ struct UploadPhotoView: View {
                 // 模拟器环境：使用普通按钮模拟照片选择
                 #if targetEnvironment(simulator)
                 Button(action: {
-                    // 模拟选择照片：使用示例宝宝照片
+                    // 模拟选择照片：使用示例照片
                     #if canImport(UIKit)
                     if let image = UIImage(named: "babyimage", in: Bundle.main, compatibleWith: nil) {
                         selectedImage = image
@@ -338,10 +338,10 @@ struct UploadPhotoView: View {
                     faceDetected = true
                     uploadImageAndCreateOrder()
                 case .noFaceDetected:
-                    faceDetectionErrorMessage = "未检测到人脸，请上传宝宝正脸清晰照片"
+                    faceDetectionErrorMessage = "未检测到人脸，请上传正脸清晰照片"
                     showFaceDetectionError = true
                 case .multipleFacesDetected(let count):
-                    faceDetectionErrorMessage = "检测到 \(count) 张人脸，请只上传1张宝宝照片"
+                    faceDetectionErrorMessage = "检测到 \(count) 张人脸，请只上传1张照片"
                     showFaceDetectionError = true
                 case .failed(let error):
                     faceDetectionErrorMessage = "人脸检测失败: \(error.localizedDescription)"
@@ -363,7 +363,7 @@ struct UploadPhotoView: View {
         case .authorized:
             showCamera = true
         case .denied, .restricted:
-            permissionAlertMessage = "需要访问相机才能拍摄宝宝照片，请在设置中开启权限"
+            permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
             showPermissionAlert = true
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { granted in
@@ -371,7 +371,7 @@ struct UploadPhotoView: View {
                     if granted {
                         showCamera = true
                     } else {
-                        permissionAlertMessage = "需要访问相机才能拍摄宝宝照片，请在设置中开启权限"
+                        permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
                         showPermissionAlert = true
                     }
                 }
@@ -422,7 +422,7 @@ struct UploadPhotoView: View {
                 }
                 createOrder(imageUrl: mockImageUrl)
                 #else
-                // 1. 上传宝宝照片到后端
+                // 1. 上传照片到后端
                 let imageUrl = try await ImageUploadService.shared.uploadImage(image)
                 uploadedImageUrl = imageUrl
 
@@ -580,7 +580,7 @@ private func createPlaceholderImage() -> UIImage {
     context.setFillColor(UIColor(red: 0.95, green: 0.55, blue: 0.16, alpha: 1.0).cgColor)
     context.fill(CGRect(origin: .zero, size: size))
 
-    // 绘制宝宝图标
+    // 绘制人物图标
     let icon = UIImage(systemName: "face.smiling.fill")!
     let iconSize = CGSize(width: 80, height: 80)
     let iconRect = CGRect(

@@ -170,7 +170,7 @@ struct HomeView: View {
                     .foregroundColor(DesignTokens.Colors.primaryText)
             }
 
-            Text("即可让宝宝成为主角")
+            Text("即可定制专属主角")
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(DesignTokens.Colors.primaryText)
             Text("获得专属绘本")
@@ -495,7 +495,7 @@ struct UploadPhotoSheet: View {
                         .font(.system(size: 24, weight: .bold))
                         .foregroundColor(DesignTokens.Colors.primaryText)
 
-                    Text("定制专属《\(book.name)》，仅需\(Text("1张").foregroundColor(DesignTokens.Colors.primary))宝宝照片并支付\(Text(displayPrice(for: book)).foregroundColor(DesignTokens.Colors.primary))")
+                    Text("定制专属《\(book.name)》，仅需\(Text("1张").foregroundColor(DesignTokens.Colors.primary))照片并支付\(Text(displayPrice(for: book)).foregroundColor(DesignTokens.Colors.primary))")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(DesignTokens.Colors.secondaryText)
                 }
@@ -664,7 +664,7 @@ struct UploadPhotoSheet: View {
         case .authorized:
             showCamera = true
         case .denied, .restricted:
-            permissionAlertMessage = "需要访问相机才能拍摄宝宝照片，请在设置中开启权限"
+            permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
             showPermissionAlert = true
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { granted in
@@ -672,7 +672,7 @@ struct UploadPhotoSheet: View {
                     if granted {
                         showCamera = true
                     } else {
-                        permissionAlertMessage = "需要访问相机才能拍摄宝宝照片，请在设置中开启权限"
+                        permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
                         showPermissionAlert = true
                     }
                 }
@@ -698,10 +698,10 @@ struct UploadPhotoSheet: View {
                     faceDetected = true
                     uploadImageAndCreateOrder()
                 case .noFaceDetected:
-                    faceDetectionErrorMessage = "未检测到人脸，请上传宝宝正脸清晰照片"
+                    faceDetectionErrorMessage = "未检测到人脸，请上传正脸清晰照片"
                     showFaceDetectionError = true
                 case .multipleFacesDetected(let count):
-                    faceDetectionErrorMessage = "检测到 \(count) 张人脸，请只上传1张宝宝照片"
+                    faceDetectionErrorMessage = "检测到 \(count) 张人脸，请只上传1张照片"
                     showFaceDetectionError = true
                 case .failed(let error):
                     faceDetectionErrorMessage = "人脸检测失败: \(error.localizedDescription)"
