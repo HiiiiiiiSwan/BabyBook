@@ -10,6 +10,11 @@
 
 ## [Unreleased]
 
+### 2026-07-16
+
+- `fix` Book001 内购编号更换：原 `com.shihui.babybook.book001` 在 App Store Connect 被删除后无法复用，前端改为 `com.shihui.babybook.book001v2`（book002/book003 不变，后端模板枚举不受影响）
+- `chore` build version 升至 8，待 ASC 新建同名内购后重新打包上传
+
 ### 2026-07-11
 
 - `chore` 更新 App Store 截图与说明图，build version 升至 4
