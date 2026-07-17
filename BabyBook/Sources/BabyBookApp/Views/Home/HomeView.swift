@@ -380,6 +380,9 @@ struct BookCarouselCard: View {
 
 // MARK: - 上传照片蒙层弹窗（首页/绘本详情共用）
 struct UploadPhotoSheet: View {
+    // 线上隐私政策地址（需与 App Store Connect「App 隐私」中填写的 URL 保持一致）
+    static let privacyPolicyURL = "https://wcnb4ks1fx5o.feishu.cn/wiki/TcT0wdojviA9r5kmeIscdExwnSc"
+
     let book: Book
     @Binding var isPresented: Bool
     @State private var selectedPhoto: PhotosPickerItem? = nil
@@ -404,6 +407,10 @@ struct UploadPhotoSheet: View {
     @State private var showFaceDetectionError = false
     @State private var faceDetectionErrorMessage = ""
     @State private var showPhotoPicker = false
+    // 隐私合规：照片上传前的明确同意（默认必须为未勾选，Apple 3.3.3(K) / 5.1.2(i) / GDPR 要求主动同意）
+    @State private var hasConsented = false
+    // 未勾选同意却尝试选照片时，触发同意区块抖动提示
+    @State private var consentShake = false
 
     var body: some View {
         ZStack {
@@ -568,10 +575,13 @@ struct UploadPhotoSheet: View {
             .padding(.top, 16)
             .padding(.horizontal, 24)
 
+            // 隐私合规：照片上传前的明确同意（默认未勾选）
+            consentSection
+
             // 按钮：拍照（次按钮）+ 从相册选择（主按钮）
             HStack(spacing: 12) {
                 // 拍照按钮（次按钮样式：浅色底主色字）
-                Button(action: { checkCameraPermission() }) {
+                Button(action: { requireConsent { checkCameraPermission() } }) {
                     HStack {
                         Image(systemName: "camera.fill")
                         Text("拍照")
@@ -587,14 +597,16 @@ struct UploadPhotoSheet: View {
                 // 从相册选择按钮（主按钮样式：黄色底白字）
                 #if targetEnvironment(simulator)
                 Button(action: {
-                    #if canImport(UIKit)
-                    if let image = UIImage(named: "babyimage", in: Bundle.main, compatibleWith: nil) {
-                        selectedImage = image
-                    } else {
-                        selectedImage = createPlaceholderImage()
+                    requireConsent {
+                        #if canImport(UIKit)
+                        if let image = UIImage(named: "babyimage", in: Bundle.main, compatibleWith: nil) {
+                            selectedImage = image
+                        } else {
+                            selectedImage = createPlaceholderImage()
+                        }
+                        performFaceDetection()
+                        #endif
                     }
-                    performFaceDetection()
-                    #endif
                 }) {
                     HStack {
                         Image(systemName: "photo.on.rectangle")
@@ -609,7 +621,7 @@ struct UploadPhotoSheet: View {
                 }
                 #else
                 Button(action: {
-                    showPhotoPicker = true
+                    requireConsent { showPhotoPicker = true }
                 }) {
                     HStack {
                         Image(systemName: "photo.on.rectangle")
@@ -664,6 +676,70 @@ struct UploadPhotoSheet: View {
                 }
             }
         }
+    }
+
+    // MARK: - 隐私合规：上传前明确同意区块（默认未勾选）
+    private var consentSection: some View {
+        HStack(alignment: .top, spacing: 10) {
+            // 复选框（默认未勾选，用户需主动点击）
+            Button(action: {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    hasConsented.toggle()
+                }
+            }) {
+                Image(systemName: hasConsented ? "checkmark.square.fill" : "square")
+                    .font(.system(size: 20))
+                    .foregroundColor(hasConsented ? DesignTokens.Colors.primary : DesignTokens.Colors.tertiaryText)
+            }
+            .buttonStyle(.plain)
+
+            // 同意说明文字：披露第三方 AI、生成后删除、监护人身份确认、隐私政策入口
+            VStack(alignment: .leading, spacing: 4) {
+                Text("我已阅读并同意上传照片用于 AI 绘本生成。照片将上传至服务器并发送给第三方 AI 服务（火山引擎豆包 Seedream）用于生成绘本，生成完成后立即删除，不作其他用途。若照片包含儿童，我确认本人为其家长或监护人并同意此次上传。")
+                    .font(.system(size: 12))
+                    .foregroundColor(DesignTokens.Colors.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button(action: { openPrivacyPolicy() }) {
+                    Text("查看《隐私政策》")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(DesignTokens.Colors.primary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(12)
+        .background(consentShake ? DesignTokens.Colors.primary.opacity(0.08) : Color(hex: "#F5F5F5"))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(consentShake ? DesignTokens.Colors.primary : Color.clear, lineWidth: 1)
+        )
+        .cornerRadius(12)
+        .padding(.horizontal, DesignTokens.Layout.pagePadding)
+        .padding(.top, 16)
+        .offset(x: consentShake ? -6 : 0)
+    }
+
+    // 守卫：未勾选同意时拦截选照片/拍照，并抖动提示同意区块
+    private func requireConsent(_ action: @escaping () -> Void) {
+        guard hasConsented else {
+            // 触发抖动提示，引导用户先勾选同意
+            withAnimation(.default) { consentShake = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                withAnimation(.default) { consentShake = false }
+            }
+            return
+        }
+        action()
+    }
+
+    // 打开隐私政策（线上地址，需与 App Store Connect 中配置一致）
+    private func openPrivacyPolicy() {
+        #if canImport(UIKit)
+        if let url = URL(string: Self.privacyPolicyURL) {
+            UIApplication.shared.open(url)
+        }
+        #endif
     }
 
     private func checkCameraPermission() {
