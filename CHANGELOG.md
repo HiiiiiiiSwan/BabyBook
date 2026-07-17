@@ -10,6 +10,15 @@
 
 ## [Unreleased]
 
+### 2026-07-17
+
+- `feat` 照片上传前新增「明确同意」机制（回应 Apple 审核 Guideline 5.1.1 / Face Data）
+  - `UploadPhotoSheet` 新增同意勾选区块（默认未勾选）：披露第三方 AI（火山引擎豆包 Seedream）、生成后立即删除、监护人身份确认、《隐私政策》入口
+  - 拍照 / 相册选择 / 模拟器选图前均需先勾选同意，未勾选时同意区块抖动提示
+  - `PRIVACY_POLICY.md` 新增人脸检测数据（Face Data）说明：本地 Vision 检测、不提取/不存储任何面部特征、不上传不共享
+  - 新增审核回复稿 `apple_review_reply_facedata.md`、`reply.md`，Apple 邮件截图 `design/email.png`，更新上传照片页截图
+- `chore` build version 升至 9（pbxproj `CURRENT_PROJECT_VERSION` + Info.plist `CFBundleVersion`），待重新打包上传
+
 ### 2026-07-16
 
 - `fix` Book001 内购编号更换：原 `com.shihui.babybook.book001` 在 App Store Connect 被删除后无法复用，前端改为 `com.shihui.babybook.book001v2`（book002/book003 不变，后端模板枚举不受影响）
