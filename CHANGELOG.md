@@ -10,6 +10,15 @@
 
 ## [Unreleased]
 
+### 2026-08-08
+
+- `chore` 新 App（com.shihui.babybookai）build 12 配置入库
+  - Bundle ID 从 `com.shihui.babybook` 切换为 `com.shihui.babybookai`（pbxproj + Info.plist）
+  - IAP 产品 ID 同步改为 `com.shihui.babybookai.book001/002/003`（PaymentService）
+  - Info.plist ATS 例外新增新 Railway 后端域名 `babybook-api-production-cbc0.up.railway.app`
+  - 隐私政策链接从飞书 wiki 切换为 `https://babybook-privacy.pages.dev`（HomeView，源文件在 privacy-site/）
+  - build version 9 → 12；.gitignore 新增 `*.xcarchive/` 与 `BabyBook_build*_export/` 忽略归档产物
+
 ### 2026-07-17
 
 - `feat` 照片上传前新增「明确同意」机制（回应 Apple 审核 Guideline 5.1.1 / Face Data）

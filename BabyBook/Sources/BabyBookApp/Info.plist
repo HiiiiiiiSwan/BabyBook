@@ -7,7 +7,7 @@
 	<key>CFBundleExecutable</key>
 	<string>BabyBook</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.shihui.babybook</string>
+	<string>com.shihui.babybookai</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -17,7 +17,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
-	<string>9</string>
+	<string>12</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -25,6 +25,15 @@
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>api.babybookai.cn</key>
+			<dict>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+				<key>NSTemporaryExceptionAllowsInsecureHTTPLoads</key>
+				<false/>
+				<key>NSTemporaryExceptionMinimumTLSVersion</key>
+				<string>TLSv1.2</string>
+			</dict>
+			<key>babybook-api-production-cbc0.up.railway.app</key>
 			<dict>
 				<key>NSIncludesSubdomains</key>
 				<true/>

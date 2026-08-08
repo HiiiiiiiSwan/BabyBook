@@ -381,7 +381,7 @@ struct BookCarouselCard: View {
 // MARK: - 上传照片蒙层弹窗（首页/绘本详情共用）
 struct UploadPhotoSheet: View {
     // 线上隐私政策地址（需与 App Store Connect「App 隐私」中填写的 URL 保持一致）
-    static let privacyPolicyURL = "https://wcnb4ks1fx5o.feishu.cn/wiki/TcT0wdojviA9r5kmeIscdExwnSc"
+    static let privacyPolicyURL = "https://babybook-privacy.pages.dev"
 
     let book: Book
     @Binding var isPresented: Bool

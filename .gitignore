@@ -55,3 +55,7 @@ coverage/
 # 其他
 ui-ux-pro-max-skill-main.zip
 ui-ux-pro-max-skill-main/
+
+# Xcode 归档与导出产物（体积大，不入库）
+*.xcarchive/
+BabyBook_build*_export/
