@@ -2,9 +2,14 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # 每 36 小时运行一次（避免正好每 24 小时，分散任务）
-    - cron: '0 6 */1 * *'
+    # 每天 2 次：UTC 02:07 和 14:07（避开准点高峰，12 小时内必有一次数据库查询）
+    # Supabase Free 连续 7 天无查询会自动暂停，这个频率足够兜底
+    - cron: '7 2,14 * * *'
   workflow_dispatch: # 允许手动触发
+
+# keepalive-workflow 需要 actions: write 权限才能防止 GitHub 停用定时任务
+permissions:
+  actions: write
 
 jobs:
   ping:
@@ -15,7 +20,7 @@ jobs:
           curl -fsS \
             --retry 3 \
             --max-time 30 \
-            "https://babybook-api-production-d524.up.railway.app/health" \
+            "https://api.babybookai.cn/health" \
             | tee health_response.json
 
       - name: Check database status
@@ -28,3 +33,10 @@ jobs:
             exit 1
           fi
           echo "Health check passed: db=$DB_STATUS status=$STATUS"
+
+      # GitHub 会在仓库 60 天无提交后自动停用所有定时工作流，
+      # 这一步通过 API 保持本工作流不被停用（长期无用户、无提交时尤其关键）
+      - name: Keep workflow alive
+        uses: gautamkrishnar/keepalive-workflow@v2
+        with:
+          time_elapsed: 50

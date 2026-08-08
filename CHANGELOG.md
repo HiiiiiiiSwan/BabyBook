@@ -12,6 +12,11 @@
 
 ### 2026-08-08
 
+- `fix` 数据库保活工作流修复并加固（防止多天无用户后 Supabase 暂停导致 App 不可用）
+  - 修复：`keep-supabase-alive.yml` 原 ping 已废弃的旧 Railway 地址（404），改为新域名 `https://api.babybookai.cn/health`
+  - 频率从每天 1 次提升至每天 2 次（UTC 02:07/14:07），单次失败 12 小时内有兜底
+  - 新增 `keepalive-workflow` 步骤，防止 GitHub 在仓库 60 天无提交后自动停用定时任务
+
 - `chore` 新 App（com.shihui.babybookai）build 12 配置入库
   - Bundle ID 从 `com.shihui.babybook` 切换为 `com.shihui.babybookai`（pbxproj + Info.plist）
   - IAP 产品 ID 同步改为 `com.shihui.babybookai.book001/002/003`（PaymentService）
