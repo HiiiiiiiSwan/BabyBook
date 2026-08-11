@@ -1,0 +1,82 @@
+version: '3.8'
+
+# ==========================================
+# BabyBook 生产环境编排（腾讯云轻量服务器）
+# 用法：docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
+# ==========================================
+
+services:
+  app:
+    build:
+      # Dockerfile 的 COPY 路径是相对项目根目录写的，上下文必须是根目录
+      context: ../../
+      dockerfile: backend/babybook-backend/Dockerfile
+    # 不直接暴露端口，只经 Caddy 反向代理访问
+    expose:
+      - "3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_DATABASE=babybook
+      - DB_SSL=false
+      - DOUBAO_API_KEY=${DOUBAO_API_KEY}
+      - DOUBAO_API_URL=${DOUBAO_API_URL}
+      - DOUBAO_MODEL=${DOUBAO_MODEL}
+      - APPLE_SHARED_SECRET=${APPLE_SHARED_SECRET}
+      - CORS_ORIGIN=${CORS_ORIGIN}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - internal
+
+  db:
+    image: postgres:16-alpine
+    # 不映射到宿主机，仅容器内网可达，5432 永不暴露公网
+    expose:
+      - "5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=babybook
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d babybook"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - internal
+
+  caddy:
+    image: caddy:2-alpine
+    # 唯一对外的入口：80（HTTP 跳转 + 证书签发）和 443（HTTPS）
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+    networks:
+      - internal
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:
+    driver: bridge

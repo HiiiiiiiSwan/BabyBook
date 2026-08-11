@@ -1,0 +1,30 @@
+# 全局配置：ACME 注册邮箱（有邮箱后 Caddy 使用 Let's Encrypt 正式环境）
+{
+	email hiwangshihui@163.com
+}
+
+# BabyBook API 生产反代配置
+# Caddy 自动向 Let's Encrypt 申请并续期 HTTPS 证书，无需手动管理
+# 前提：api.babybookai.cn 的 A 记录已解析到本服务器（81.70.204.32），且 80/443 已放行
+
+api.babybookai.cn {
+	reverse_proxy app:3000
+
+	# 安全响应头
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# 请求体上限 15MB（照片上传最大 10MB，留余量）
+	request_body {
+		max_size 15MB
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

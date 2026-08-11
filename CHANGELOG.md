@@ -10,6 +10,23 @@
 
 ## [Unreleased]
 
+### 2026-08-11
+
+- `feat` ICP 备案通过，中国大陆 App Store 恢复可供应
+  - 腾讯云 App 备案（个人主体，浙江省管局）3 天审核通过，备案号 `浙ICP备2026063295号-1A`
+  - 备案号已填入 App Store Connect（App 信息 → App Store 法规和许可 → 中国大陆 ICP 备案号），Apple 核验通过，国区状态变为「可供应」
+
+- `feat` 后端从 Railway + Supabase 完整迁移至腾讯云轻量服务器（81.70.204.32 北京）
+  - 新增 `docker-compose.prod.yml`：app（NestJS）+ db（PostgreSQL 16）+ caddy 三容器编排；构建上下文修正为项目根目录；数据库密码外置 .env.prod；5432 不暴露公网
+  - 新增 `Caddyfile`：api.babybookai.cn 反向代理，Let's Encrypt 证书自动签发与续期，15MB 上传上限 + 安全响应头
+  - Supabase 数据全量迁移（orders 48 行 + tasks 6 行，pg_dump 17 跨版本导出 + 过滤 PG17 专有参数导入）
+  - DNS 从 Cloudflare 切换至 DNSPod（NS：ladder/viola.dnspod.net），HTTPS 验证通过
+  - 真机全链路验收通过（下单→支付→AI 生成→落库 SUCCESS）；2026-08-01 的 AI 生成 404 悬案随新环境结案（根因为 Railway 的 DOUBAO_API_URL 环境变量配置）
+  - 服务器：Ubuntu 24.04 / Docker 27.5 / 2G swap；SSH 密钥免密（~/.ssh/babybook_tencent）
+  - 观察期 2~3 天后停 Railway 与 Supabase
+
+- `docs` privacy-site/ 隐私政策静态站源码入库（部署于 babybook-privacy.pages.dev）；新增分享文章、小红书推广计划两篇文档
+
 ### 2026-08-08
 
 - `fix` 数据库保活工作流修复并加固（防止多天无用户后 Supabase 暂停导致 App 不可用）
