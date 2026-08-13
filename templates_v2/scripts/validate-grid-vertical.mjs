@@ -23,7 +23,7 @@ const MODEL = process.env.DOUBAO_MODEL || 'doubao-seedream-5-0-260128';
 // 定稿：成熟稳定的 1602×2328（0.6882），合成时居中裁到 0.55（损失 19% 宽度，特写可接受）。
 const W = 1602, H = 2328;           // 竖版画布（稳定比例 0.6882）
 const CELL_W = W / 3, CELL_H = H / 3; // 534×776
-const INSET = 10;
+const INSET = 18; // 裁格内缩：AI 画布边缘常有渐变/暗角带（dj3 实测顶部灰带 >10px），18px 裁净
 const SCAN_RANGE = 40;
 const LINE_RGB = { r: 0xFF, g: 0xFF, b: 0xFF };
 const TOL = 22, MIN_SCORE = 0.8;
@@ -74,17 +74,17 @@ const GRID_CONTENT = {
 - 格子6（右中）：宝宝扮演科学家，穿着迷你白色实验服，手拿装有彩色液体的小烧瓶，竖版构图
 - 格子7（左下）：宝宝扮演厨师，戴白色厨师帽、围小围裙，手拿小木勺，竖版构图
 - 格子8（中下）：宝宝扮演作家，坐在小木桌前，手拿一支大铅笔，桌上有一本翻开的空白书，竖版构图
-- 格子9（右下）：宝宝扮演音乐家，怀里抱着一把迷你木吉他，宝宝和吉他位于画面的上半部分，画面下半部分（约三分之一）是大面积平整干净的浅奶油色地面留白，下半部分不得出现任何物体、阴影杂物，竖版构图`,
+- 格子9（右下）：宝宝扮演音乐家，坐在一个浅奶油色的圆润圆柱形矮凳后面，圆柱凳位于画面下半部分（约占二分之一）、凳面大面积纯色平整、无纹理无图案，宝宝上半身露出在圆柱凳上方、怀里抱着一把迷你木吉他，宝宝的双腿被圆柱凳自然完全遮挡，凳面不得出现任何物体、不得出现宝宝身体的任何部位、无阴影杂物，竖版构图`,
 
   color_recognition: `- 格子1（左上）：宝宝抱着一个红红的苹果，红色物品是画面视觉焦点，竖版构图
 - 格子2（中上）：宝宝拿着一根橙色的胡萝卜，橙色物品是画面视觉焦点，竖版构图
 - 格子3（右上）：宝宝拿着一根黄色的香蕉，黄色物品是画面视觉焦点，竖版构图
 - 格子4（左中）：宝宝拿着一片大大的绿色树叶，绿色物品是画面视觉焦点，竖版构图
-- 格子5（正中）：宝宝拿着一个蓝色的气球，蓝色物品是画面视觉焦点，竖版构图
+- 格子5（正中）：宝宝抱着一个蓝色云朵形状的抱枕（柔软毛绒质感、上面有白色小云朵图案），蓝色物品是画面视觉焦点，竖版构图
 - 格子6（右中）：宝宝拿着一串紫色的葡萄，紫色物品是画面视觉焦点，竖版构图
 - 格子7（左下）：宝宝拿着一朵粉色的小花，粉色物品是画面视觉焦点，竖版构图
 - 格子8（中下）：宝宝抱着一只棕色的小熊玩偶，棕色物品是画面视觉焦点，竖版构图
-- 格子9（右下）：宝宝抱着一只灰色的大象玩偶，宝宝和大象位于画面的上半部分，画面下半部分（约三分之一）是大面积平整干净的纯白色地面留白，下半部分不得出现任何物体、阴影杂物，竖版构图，灰色物品是画面视觉焦点`,
+- 格子9（右下）：宝宝抱着一只灰色的大象玩偶（宝宝和小象都必须出现，缺一不可），坐在一个浅奶油色的圆润圆柱形矮凳后面，圆柱凳位于画面下半部分（约占二分之一）、凳面大面积纯色平整、无纹理无图案，宝宝上半身和完整的小象露出在圆柱凳上方，宝宝的身体和小象的下半身被圆柱凳自然完全遮挡，凳面不得出现宝宝身体和小象的任何部位、无阴影、无反射、无倒影，竖版构图，灰色物品是画面视觉焦点`,
 };
 
 // 各书的差异化人物/风格要求（人物一致性部分共用）
@@ -101,8 +101,9 @@ const BOOK_STYLE = {
   color_recognition: `- 真实摄影风格，柔和自然光，商业儿童摄影质感
 - 人物肤色：白皙偏粉，带有婴儿健康红润感（即使参考图偏黄也要调整为白皙粉嫩）
 - 高清8k，真实皮肤纹理，表情自然可爱、天真的微笑
-- 所有格子里宝宝穿同一件浅米色/米白色衣服，不抢夺主题色
-- 每格的主题颜色物品必须色彩饱和纯正、是该格绝对视觉焦点
+- 每个格子里宝宝穿着该格主题颜色的衣服（红色格穿红色、橙色格穿橙色、黄色格穿黄色、绿色格穿绿色、蓝色格穿蓝色、紫色格穿紫色、粉色格穿粉色、棕色格穿棕色、灰色格穿灰色），衣服颜色柔和纯正、与该格主题物品颜色一致呼应
+- 每格的主题颜色物品必须色彩饱和纯正、与宝宝衣服同为该格视觉焦点
+- 每个格子内只能出现该格主题色的道具物品，严禁其他颜色的道具串入（例如蓝色气球只能出现在蓝色格）
 - 每个格子内照片背景为柔和的摄影棚背景（浅暖色调， neutral 不偏向任何主题色），铺满整个格子，不留白边`,
 };
 
@@ -115,6 +116,7 @@ function buildPrompt(bookKey) {
 【布局要求】（最重要，优先级最高）：
 - 输出严格保持图1的 3×3 网格结构，9 个竖长方形格子大小完全一致
 - 4 条分隔线必须【覆盖在照片之上】，完整、连续、清晰可见
+- 整幅画布只允许有这 4 条白色分隔线（2 横 2 竖），格子内部禁止出现任何额外的白色线条、白色横线、白色竖线
 - 照片不得遮挡、覆盖、打断任何一段分隔线
 - 分隔线的位置、颜色、宽度与图1完全保持一致
 - 每个格子是一张独立的竖版宝宝写真照片，照片铺满格子（但分隔线压在最上层）
@@ -132,7 +134,8 @@ ${BOOK_STYLE[bookKey]}
 - 禁止改变分隔线的位置、颜色、宽度
 - 禁止格子之间互相溢出、错位
 - 禁止每个格子生成不同的宝宝
-- 禁止卡通或插画风格`;
+- 禁止卡通或插画风格
+- 禁止画布四周边缘出现渐变带、暗角、阴影边、边框线（边缘 20px 内必须是与格子一致的均匀内容）`;
 }
 
 async function generateGrid(apiKey, templatePath, babyPath, outPath, bookKey) {
@@ -197,6 +200,41 @@ function detectLine(data, imgW, imgH, expected, isVertical) {
   return best;
 }
 
+// 全图扫描「多余白线」：期望横线 {h1,h2}、竖线 {v1,v2} 之外，
+// 任何横贯/纵贯全图的白线（得分>0.7、连续≥3 行/列）都是 AI 多画的，
+// 检测裁剪无法规避（4 条主线都对，多线留在格内）→ 判结构不合格触发重试。
+// 注：格内局部白线（凳面交界等）不横贯全图，得分远低于 0.7，不会误报。
+function scanExtraLines(data, imgW, imgH, expectedPositions, isVertical) {
+  const span = isVertical ? imgW : imgH;   // 线方向上的扫描范围
+  const length = isVertical ? imgH : imgW; // 线的长度
+  const on = [];
+  for (let p = 0; p < span; p += 2) {
+    let hits = 0, total = 0;
+    for (let q = 0; q < length; q += 4) {
+      const i = isVertical ? (q * imgW + p) * 3 : (p * imgW + q) * 3;
+      if (Math.abs(data[i] - LINE_RGB.r) <= TOL &&
+          Math.abs(data[i + 1] - LINE_RGB.g) <= TOL &&
+          Math.abs(data[i + 2] - LINE_RGB.b) <= TOL) hits++;
+      total++;
+    }
+    on.push({ p, white: hits / total > 0.7 });
+  }
+  // 连续白段（步长 2，连续≥3 个采样点 ≈ ≥6px 宽）
+  let extra = 0, run = [];
+  for (let k = 0; k <= on.length; k++) {
+    if (k < on.length && on[k].white) { run.push(on[k].p); continue; }
+    if (run.length >= 3) {
+      const center = run[Math.floor(run.length / 2)];
+      if (expectedPositions.every((e) => Math.abs(center - e) > 60)) {
+        extra++;
+        console.log(`   ⚠️ 多余${isVertical ? '竖' : '横'}线 @${center}（宽 ${run[run.length - 1] - run[0]}px）`);
+      }
+    }
+    run = [];
+  }
+  return extra;
+}
+
 async function analyze(imagePath, runDir) {
   const base = sharp(imagePath).resize(W, H, { fit: 'fill' }).removeAlpha();
   const { data, info } = await base.clone().raw().toBuffer({ resolveWithObject: true });
@@ -208,6 +246,9 @@ async function analyze(imagePath, runDir) {
     h1: detectLine(data, info.width, info.height, CELL_H, false),
     h2: detectLine(data, info.width, info.height, CELL_H * 2, false),
   };
+  const extraLines =
+    scanExtraLines(data, info.width, info.height, [CELL_H, CELL_H * 2], false) +
+    scanExtraLines(data, info.width, info.height, [CELL_W, CELL_W * 2], true);
 
   const xs = [0, lines.v1.score >= MIN_SCORE ? lines.v1.pos : CELL_W,
               lines.v2.score >= MIN_SCORE ? lines.v2.pos : CELL_W * 2, W];
@@ -229,7 +270,7 @@ async function analyze(imagePath, runDir) {
         .toFile(path.join(runDir, 'cells', `cell-${r * 3 + c + 1}.png`));
     }
   }
-  return { actualSize: `${meta.width}×${meta.height}`, lines };
+  return { actualSize: `${meta.width}×${meta.height}`, lines, extraLines };
 }
 
 const apiKey = !process.argv.includes('--recrop') ? loadApiKey() : null;
@@ -266,29 +307,37 @@ for (const baby of babiesToRun) {
   fs.mkdirSync(runDir, { recursive: true });
   const outPath = path.join(runDir, 'full.png');
 
-  console.log(`\n🚀 [${tag}] 竖版九宫格生成中...`);
-  let result, analysis;
-  try {
-    result = await generateGrid(apiKey, path.join(ROOT, 'assets/anchor-grid-v-white12.png'), baby.path, outPath, BOOK);
-    console.log(`✅ 成功（尺寸 ${result.size}），${result.seconds.toFixed(1)}s`);
-    analysis = await cleanAndAnalyze(runDir);
-  } catch (err) {
-    console.error(`❌ [${tag}] 失败: ${err.message}`);
-    report.push({ run: tag, error: err.message });
-    continue;
+  // 网格结构重试：任一分隔线未检出 = AI 结构不合格（线缺失/格内多线），
+  // 用默认线位硬裁会把线残段裁进格子（cr6 实测翻车）→ 重生成，最多 2 次
+  const MAX_RETRY = 2;
+  let result, analysis, d, lost = 99;
+  for (let attempt = 0; attempt <= MAX_RETRY; attempt++) {
+    console.log(`\n🚀 [${tag}] 竖版九宫格生成中${attempt ? `（结构重试 ${attempt}/${MAX_RETRY}）` : ''}...`);
+    try {
+      result = await generateGrid(apiKey, path.join(ROOT, 'assets/anchor-grid-v-white12.png'), baby.path, outPath, BOOK);
+      console.log(`✅ 成功（尺寸 ${result.size}），${result.seconds.toFixed(1)}s`);
+      analysis = await cleanAndAnalyze(runDir);
+    } catch (err) {
+      console.error(`❌ [${tag}] 失败: ${err.message}`);
+      result = null;
+      break;
+    }
+    const driftOf = (l, expected) => (l.score >= MIN_SCORE ? l.pos - expected : null);
+    d = {
+      v1: driftOf(analysis.lines.v1, CELL_W),
+      v2: driftOf(analysis.lines.v2, CELL_W * 2),
+      h1: driftOf(analysis.lines.h1, CELL_H),
+      h2: driftOf(analysis.lines.h2, CELL_H * 2),
+    };
+    lost = Object.values(d).filter((v) => v === null).length + (analysis.extraLines || 0);
+    if (lost === 0) break;
+    console.log(`⚠️ [${tag}] 结构不合格（缺线 ${Object.values(d).filter((v) => v === null).length}，多线 ${analysis.extraLines || 0}）${attempt < MAX_RETRY ? '，重新生成...' : '，重试耗尽，保留本次结果'}`);
   }
+  if (!result) { report.push({ run: tag, error: '生成失败' }); continue; }
 
-  const driftOf = (l, expected) => (l.score >= MIN_SCORE ? l.pos - expected : null);
-  const d = {
-    v1: driftOf(analysis.lines.v1, CELL_W),
-    v2: driftOf(analysis.lines.v2, CELL_W * 2),
-    h1: driftOf(analysis.lines.h1, CELL_H),
-    h2: driftOf(analysis.lines.h2, CELL_H * 2),
-  };
   const scores = Object.fromEntries(Object.entries(analysis.lines).map(([k, v]) => [k, +v.score.toFixed(2)]));
-  const detected = Object.values(d).filter((v) => v !== null);
   console.log(`📐 实际尺寸 ${analysis.actualSize}，线得分 ${JSON.stringify(scores)}，漂移 ${JSON.stringify(d)}`);
-  report.push({ run: tag, seconds: +result.seconds.toFixed(1), apiSize: result.size, actual: analysis.actualSize, scores, drift: d, lost: 4 - detected.length });
+  report.push({ run: tag, seconds: +result.seconds.toFixed(1), apiSize: result.size, actual: analysis.actualSize, scores, drift: d, lost });
 }
 
 console.log('\n========== 竖版验证报告 ==========');
