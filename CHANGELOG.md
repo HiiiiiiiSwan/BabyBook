@@ -10,6 +10,16 @@
 
 ## [Unreleased]
 
+### 2026-08-13
+
+- `feat` 模板 v2（templates_v2/）首次入库：M2 端到端管线定稿，三本绘本 demo 全部验收通过
+  - 管线：2508×2508 设计稿（红色占位区）→ measure-slots 量槽位 → AI 生成 1602×2328 竖版九宫格 → lib-watermark 去徽章 → 检测线位裁 9 格 → compose-book 贴入合成
+  - 「AI生成」徽章去除定稿：**构图规避（prompt 层）+ 逐列纵向插值修复（像素层兜底）**——格子 9 强制「主体在上半部 + 底部 1/3 干净纯色留白」让徽章只落在可无痕修复区；教训：徽章压主体时任何像素级修复都会糊图，构图规避优先于像素修复
+  - self_intro 格子 9 prompt 改为双脚上半部 + 底部纯白床单留白，baby1/baby2 demo 用户验收通过
+  - dream_job / color_recognition 内容 prompt 开发完成（validate-grid-vertical.mjs 参数化 --book），baby1 demo 各一次通过：9 职业全对、9 颜色物品全对且统一浅米色服装突出主题色
+  - `fix` measure-slots 跨格截断 bug：dream_job 左列红区跨过 1/3 格边界 8px 导致槽宽测小、合成露红条（0.30%），搜索范围外扩 24px 后残留归零，另两本无回归
+  - 入库内容：scripts（5 个脚本）+ design（3 本 2508 设计稿 + slots.json）+ assets + 各 run 成品 cells + 5 张最终 demo PNG；node_modules 与 AI 原图/调试图不入库（可复跑生成）
+
 ### 2026-08-11
 
 - `feat` ICP 备案通过，中国大陆 App Store 恢复可供应

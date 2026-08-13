@@ -1,0 +1,14 @@
+{
+  "name": "babybook-templates-v2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "H5 模板渲染方案验证沙盒：AI 纯人像九宫格 + 模板合成",
+  "type": "module",
+  "scripts": {
+    "make-grid": "node scripts/make-anchor-grid.mjs",
+    "validate": "node scripts/validate-grid.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.3"
+  }
+}

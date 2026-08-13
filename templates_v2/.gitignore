@@ -1,0 +1,5 @@
+node_modules/
+# 调试图与 AI 原图（full.png 每张 3~4MB，可由脚本重新生成）
+preview/debug-*
+preview/check-*
+preview/*/*.png
