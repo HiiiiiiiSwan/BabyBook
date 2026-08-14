@@ -43,14 +43,72 @@ export async function composeBook(
   cells: Buffer[],
 ): Promise<ComposeResult> {
   const composites: sharp.OverlayOptions[] = [];
+  const clampedStrips: { left: number; top: number; width: number; height: number; sx: number; sy: number }[] = [];
   for (const slot of slots) {
     const cell = cells[slot.cell - 1];
     if (!cell) throw new Error(`缺少格子 ${slot.cell} 的照片`);
+    // 槽位 clamp 到所在 836 格界内：dream_job 左列槽位右缘溢出 8px（404+440=844>836），
+    // 不裁则溢出的照片条带会出现在中列页图左缘（真机验收 PDF 2/5/8 页左侧杂带根因）。
+    // cover 裁掉的 8px 为照片边缘背景（主体居中），视觉无损。
+    const col = (slot.cell - 1) % 3;
+    const row = Math.floor((slot.cell - 1) / 3);
+    const gx0 = col * PAGE_WINDOW;
+    const gy0 = row * PAGE_WINDOW;
+    const x0 = Math.max(slot.x, gx0);
+    const y0 = Math.max(slot.y, gy0);
+    const x1 = Math.min(slot.x + slot.w, gx0 + PAGE_WINDOW);
+    const y1 = Math.min(slot.y + slot.h, gy0 + PAGE_WINDOW);
+    const w = x1 - x0;
+    const h = y1 - y0;
+    if (w !== slot.w || h !== slot.h) {
+      console.warn(`槽位 ${slot.cell} 跨格界已裁剪: ${slot.w}x${slot.h} → ${w}x${h}`);
+      // clamp 后槽位红区的越界条带会裸露（设计稿红区本就跨格），记录下来待合成后填平。
+      // sx/sy = 条带外侧（邻格文字区纯色背景）的采样点，用于取填条颜色
+      const cy = Math.min(Math.max(y0 + Math.floor(h / 2), 0), TEMPLATE_SIZE - 1);
+      const cx = Math.min(Math.max(x0 + Math.floor(w / 2), 0), TEMPLATE_SIZE - 1);
+      if (slot.x + slot.w > gx0 + PAGE_WINDOW) {
+        const left = x1;
+        const width = slot.x + slot.w - x1;
+        clampedStrips.push({ left, top: y0, width, height: h, sx: Math.min(left + width + 10, TEMPLATE_SIZE - 1), sy: cy });
+      }
+      if (slot.x < gx0) {
+        const width = gx0 - slot.x;
+        clampedStrips.push({ left: slot.x, top: y0, width, height: h, sx: Math.max(slot.x - 10, 0), sy: cy });
+      }
+      if (slot.y + slot.h > gy0 + PAGE_WINDOW) {
+        const top = y1;
+        const height = slot.y + slot.h - y1;
+        clampedStrips.push({ left: x0, top, width: w, height, sx: cx, sy: Math.min(top + height + 10, TEMPLATE_SIZE - 1) });
+      }
+      if (slot.y < gy0) {
+        const height = gy0 - slot.y;
+        clampedStrips.push({ left: x0, top: slot.y, width: w, height, sx: cx, sy: Math.max(slot.y - 10, 0) });
+      }
+    }
     // cover 模式：照片缩放到恰好填满槽位（宽高比一致时等于纯缩放，无裁切）
-    const buf = await sharp(cell).resize(slot.w, slot.h, { fit: 'cover' }).png().toBuffer();
-    composites.push({ input: buf, left: slot.x, top: slot.y });
+    const buf = await sharp(cell).resize(w, h, { fit: 'cover' }).png().toBuffer();
+    composites.push({ input: buf, left: x0, top: y0 });
   }
-  const full = await sharp(templatePath).composite(composites).png().toBuffer();
+  let full = await sharp(templatePath).composite(composites).png().toBuffer();
+
+  // 填平 clamp 裸露的红条：用条带外侧邻格文字区的纯色背景采样覆盖
+  for (const strip of clampedStrips) {
+    const { data: px } = await sharp(full)
+      .extract({ left: strip.sx, top: strip.sy, width: 1, height: 1 })
+      .removeAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const color = { r: px[0], g: px[1], b: px[2] };
+    const patch = await sharp({
+      create: { width: strip.width, height: strip.height, channels: 3, background: color },
+    })
+      .png()
+      .toBuffer();
+    full = await sharp(full)
+      .composite([{ input: patch, left: strip.left, top: strip.top }])
+      .png()
+      .toBuffer();
+  }
 
   // 自检：合成后不应再有大面积纯红（占位区都应被照片覆盖）
   const { data } = await sharp(full).removeAlpha().raw().toBuffer({ resolveWithObject: true });

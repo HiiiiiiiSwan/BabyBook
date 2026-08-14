@@ -19,6 +19,7 @@
   - **PDF 文件名 UUID 乱码串** → 改为 `书名-宝贝绘本-订单短码.pdf`（如 `认识颜色-宝贝绘本-B2C3C8F0.pdf`）；同步修复 CompleteView `filePath` 不再用 pdfPath 换后缀推导（指向已下载整图）、LocalBookDetailView 导出后把 pdfFilePath 写回元数据（防删除泄漏）
   - **color_recognition 格 9 只有大象没有宝宝**（AI 内容波动，与沙盒 cr7 同类；结构重试检不出内容问题）→ prompt 格 9 强化「最高优先级：必须先有宝宝，禁止只画大象」，后端与沙盒脚本同步
 - `perf` **产物下载提速 11 倍**（真机验收发现 2.0 回退：豆包 CDN→自家服务器 4.4Mbps 小水管 + PNG 体积大，整图 25s）：页图 PNG→JPEG q90（9 张 8MB→0.8MB）、grid-compat PNG→JPEG q88（8.5MB→0.73MB，2508 原尺寸）、full.png 仅留档母版经 `?variant=full` 调试取用；客户端总下载量 16.5MB→1.53MB，等待 ~40s→~4s；**iOS 零改动**（URL 路径不变，UIImage/PDFKit 按数据内容解码与格式无关）；真机 full.png 实测 JPEG 文字锐利无可见损失
+- `fix` **dream_job 中列页图左缘 8px 杂带**（真机验收 PDF 2/5/8 页）：根因=dream_job 设计稿左列槽位右缘溢出格界 8px（404+440=844>836，另两本设计稿体检全自包含），硬切页图把溢出的照片条带带进中列 → composeBook 槽位 clamp 到 836 格界（照片 cover 裁 8px 边缘背景无损）+ clamp 裸露的红条用邻格文字区背景采样填平；dj4 验收原图实测残留红 0.00%、左缘干净奶油白
 
 ### 2026-08-14
 
