@@ -10,6 +10,19 @@
 
 ## [Unreleased]
 
+### 2026-08-14
+
+- `feat` **模板 v2 管线后端集成完成**：替换现行「AI 一次生成 1920×1920 含文字整图」方案，绘本生产切换为「AI 纯人像九宫格（1602×2328）→ 列插值去水印 → 分隔线检测裁格 → 2508 设计稿合成」四段管线，文字锐利度与版式稳定性彻底解决
+  - **后端新增 book-pipeline 模块**：`pipeline.constants.ts`（全部管线常量）+ `utils/`（asset-paths 多候选资源探测 / watermark 去水印 / grid-detect 检测裁格含 scanExtraLines+EDGE_EXCLUDE=20 / compose 合成+页图+compat 拼回）+ `book-pipeline.service.ts` 编排（结构自动重试 2 次→耗尽走现行 Cron 重试；`@Cron(EVERY_HOUR)` 成品图 72h 自动清理 + uploads/temp 24h 孤儿照片清理）
+  - **AiService 全改写**：`generateGrid()`（锚定模板+宝宝照片多图参考，1602×2328，结果直接写本地 outputPath，豆包临时 URL 不再入库）；prompts.ts 逐字移植沙盒三书定稿 prompt；MockAiService 改复制打包 mock 图
+  - **API 纯增量**：TaskResponseDto + `pageUrls`（9 张页图）+ `fullImageUrl`；`GET /api/book/:id/image?variant=full` + 新增 `/api/book/:id/page/:n`（DeviceAuthGuard + deviceId 校验 + Cache-Control）；resultUrl 返回 grid-compat.png（9 页方形图均分拼回 3×3，**老版本 App 硬切 836 恰好每格一张完整页，无感兼容**）
+  - **成品图服务器保留 72 小时**（用户决策）：解决豆包临时 URL ~24h 过期导致首次下载失败即丢单的问题；原始照片与 AI 中间产物仍立即删除
+  - **iOS 同步适配（展示层零改动）**：BackendTask + pageUrls/fullImageUrl；GeneratingView/CompleteView 下载整图+9 页图；PDFService 新增 `generatePDF(pages:)`（9 页图直接排版），旧整图均分切保留为旧数据回退；LocalBookMetadata + pagePaths（可空兼容旧数据）；LocalBookDetailView savePDF 页图优先；两处 deleteBook 连带删页图；xcodebuild 编译通过
+  - **部署三坑修复**：仓库根 .dockerignore 白名单放行 templates_v2 三处资源；docker-compose.prod.yml 补 `app_uploads:/app/uploads` 命名卷（否则每次部署产物清零，72h 保留形同虚设）+ BASE_URL/BOOKS_RETENTION_HOURS/AI_TIMEOUT_MS 环境变量；Dockerfile 两阶段 COPY book-templates，旧 templates/ 不再打包
+  - **验证**：`scripts/test-pipeline.ts` 三本验收版全过（4 线得分 1.0/残留红 0.00%）+ 废片正确检出；本地 MOCK 全链路通过（Cron 捞 FAILED 重试→管线→产物 11 文件→端点 200/404/401 全对→9 页目检完美）；docker build 成功 + 容器内 musl sharp（vips 8.18.3）+ dist 冒烟（检测 4 线得分 1.0、裁格 9 张）
+  - `docs` 隐私政策同步更新：成品图服务端保留 72h 条款（PRIVACY_POLICY.md + privacy-site/index.html，披露与实操一致是审核合规前提）
+  - 待办：腾讯云部署（.env.prod 补 BASE_URL）+ 真机沙盒真实 AI 验收
+
 ### 2026-08-13
 
 - `feat` 模板 v2 dream_job / color_recognition 内容 prompt 迭代定稿，三本绘本 demo 全部用户验收

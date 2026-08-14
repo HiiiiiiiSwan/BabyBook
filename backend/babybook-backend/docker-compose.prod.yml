@@ -28,6 +28,15 @@ services:
       - DOUBAO_MODEL=${DOUBAO_MODEL}
       - APPLE_SHARED_SECRET=${APPLE_SHARED_SECRET}
       - CORS_ORIGIN=${CORS_ORIGIN}
+      # 产物 URL 绝对地址（resultUrl/pageUrls 拼给客户端，未配会退回 localhost 导致下载全失败）
+      - BASE_URL=${BASE_URL}
+      # 绘本产物保留时长（小时），到期 Cron 自动删除
+      - BOOKS_RETENTION_HOURS=${BOOKS_RETENTION_HOURS:-72}
+      # 豆包单次调用超时（毫秒），模板 v2 实测 45~66s
+      - AI_TIMEOUT_MS=${AI_TIMEOUT_MS:-300000}
+    volumes:
+      # 绘本产物与上传照片的持久卷（不加则每次部署产物清零，72h 保留形同虚设）
+      - app_uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -76,6 +85,7 @@ volumes:
   postgres_data:
   caddy_data:
   caddy_config:
+  app_uploads:
 
 networks:
   internal:

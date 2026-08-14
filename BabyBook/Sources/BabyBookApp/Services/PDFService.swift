@@ -9,45 +9,64 @@ class PDFService {
     static let shared = PDFService()
 
     #if canImport(UIKit)
-    /// 将九宫格图片分割为单页并生成 PDF
+    /// 模板 v2：直接用后端下发的 9 张页图生成 PDF（页图即设计稿完整页，无需裁剪）
     /// - Parameters:
-    ///   - image: 1920x1920 的九宫格图片（后端 AI 输出尺寸）
+    ///   - pages: 9 张 836×836 页图（顺序 cell-1~9）
+    ///   - bookName: 绘本名称
+    ///   - orderId: 订单ID
+    /// - Returns: 生成的 PDF 文件路径
+    func generatePDF(pages: [UIImage], bookName: String, orderId: String) throws -> String {
+        guard pages.count == 9 else {
+            throw PDFError.imageProcessingFailed
+        }
+        return try renderPDF(contentPages: pages, bookName: bookName, orderId: orderId)
+    }
+
+    /// 旧版兼容：将九宫格整图 3×3 均分硬切后生成 PDF（仅旧本地数据无页图时使用）
+    /// - Parameters:
+    ///   - image: 九宫格整图（旧版 1920×1920 或新版 2508×2508 均分兼容图）
     ///   - bookName: 绘本名称
     ///   - orderId: 订单ID
     /// - Returns: 生成的 PDF 文件路径
     func generatePDF(from image: UIImage, bookName: String, orderId: String) throws -> String {
-        let pageSize = CGSize(width: 612, height: 612) // 8.5x8.5 英寸（正方形绘本）
-        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
-
-        // 九宫格布局：3x3
         let gridSize = 3
         let cellWidth = image.size.width / CGFloat(gridSize)
         let cellHeight = image.size.height / CGFloat(gridSize)
+
+        var pages: [UIImage] = []
+        for row in 0..<gridSize {
+            for col in 0..<gridSize {
+                let cropRect = CGRect(
+                    x: CGFloat(col) * cellWidth,
+                    y: CGFloat(row) * cellHeight,
+                    width: cellWidth,
+                    height: cellHeight
+                )
+                if let croppedImage = cropImage(image, to: cropRect) {
+                    pages.append(croppedImage)
+                }
+            }
+        }
+        guard pages.count == 9 else {
+            throw PDFError.imageProcessingFailed
+        }
+        return try renderPDF(contentPages: pages, bookName: bookName, orderId: orderId)
+    }
+
+    /// 共用渲染：封面 + 9 内容页 + 封底（612×612 正方形绘本页，40pt 边距）
+    private func renderPDF(contentPages: [UIImage], bookName: String, orderId: String) throws -> String {
+        let pageSize = CGSize(width: 612, height: 612) // 8.5x8.5 英寸（正方形绘本）
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize))
 
         let data = renderer.pdfData { context in
             // 封面页
             context.beginPage()
             drawCoverPage(context: context, bookName: bookName, pageSize: pageSize)
 
-            // 九宫格内容页（9页）
-            for row in 0..<gridSize {
-                for col in 0..<gridSize {
-                    let pageIndex = row * gridSize + col
-
-                    // 计算裁剪区域
-                    let cropRect = CGRect(
-                        x: CGFloat(col) * cellWidth,
-                        y: CGFloat(row) * cellHeight,
-                        width: cellWidth,
-                        height: cellHeight
-                    )
-
-                    // 裁剪图片
-                    if let croppedImage = cropImage(image, to: cropRect) {
-                        context.beginPage()
-                        drawContentPage(context: context, image: croppedImage, pageIndex: pageIndex, pageSize: pageSize)
-                    }
-                }
+            // 内容页（9页）
+            for (pageIndex, pageImage) in contentPages.enumerated() {
+                context.beginPage()
+                drawContentPage(context: context, image: pageImage, pageIndex: pageIndex, pageSize: pageSize)
             }
 
             // 封底页

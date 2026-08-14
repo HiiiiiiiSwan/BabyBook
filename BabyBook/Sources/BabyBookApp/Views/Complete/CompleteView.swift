@@ -235,12 +235,12 @@ struct CompleteView: View {
             return
         }
 
-        guard let resultUrl = task?.resultUrl else { return }
+        guard let fullUrl = task?.fullImageUrl ?? task?.resultUrl else { return }
 
         Task {
             do {
-                print("[CompleteView 兜底] 本地无记录，开始下载保存，URL: \(resultUrl)")
-                let imageData = try await NetworkService.shared.downloadFile(from: resultUrl)
+                print("[CompleteView 兜底] 本地无记录，开始下载保存，URL: \(fullUrl)")
+                let imageData = try await NetworkService.shared.downloadFile(from: fullUrl)
                 guard UIImage(data: imageData) != nil else {
                     print("[CompleteView 兜底] 下载数据无法解析为图片")
                     return
@@ -255,11 +255,26 @@ struct CompleteView: View {
                 let filePath = documentsPath.appendingPathComponent(fileName)
                 try imageData.write(to: filePath)
 
+                // 模板 v2：页图一并兜底下载（PDF 用）
+                var pagePaths: [String]? = nil
+                if let pageUrls = task?.pageUrls, pageUrls.count == 9 {
+                    var paths: [String] = []
+                    for (index, url) in pageUrls.enumerated() {
+                        let data = try await NetworkService.shared.downloadFile(from: url)
+                        let pagePath = documentsPath.appendingPathComponent("book_\(order.id)_page_\(index + 1).png")
+                        try data.write(to: pagePath)
+                        paths.append(pagePath.path)
+                    }
+                    pagePaths = paths
+                    print("[CompleteView 兜底] 9 张页图下载保存成功")
+                }
+
                 LocalBookStore.shared.save(
                     orderId: order.id,
                     bookId: book.bookId,
                     bookName: book.name,
                     filePath: filePath.path,
+                    pagePaths: pagePaths,
                     createTime: parseISODateForComplete(task?.updatedAt) ?? Date()
                 )
                 print("[CompleteView 兜底] 本地保存成功: \(filePath.path)")
@@ -284,7 +299,15 @@ struct CompleteView: View {
             return image
         }
 
-        // 模拟器环境：使用本地模板图作为完成页展示，避免等待后端 AI 生成/截图效果不可控
+        // 优先使用预加载图片（生成页下载的真实管线产物，模拟器验收也展示它）
+        if let preloadedImage = preloadedImage {
+            await MainActor.run {
+                downloadedImage = preloadedImage
+            }
+            return preloadedImage
+        }
+
+        // 模拟器环境：无预加载时（直接打开完成页截图场景）使用本地模板图兜底
         #if targetEnvironment(simulator)
         if let simulatorImage = loadSimulatorMockBookImage() {
             await MainActor.run {
@@ -293,14 +316,6 @@ struct CompleteView: View {
             return simulatorImage
         }
         #endif
-
-        // 优先使用预加载图片
-        if let preloadedImage = preloadedImage {
-            await MainActor.run {
-                downloadedImage = preloadedImage
-            }
-            return preloadedImage
-        }
 
         // 优先使用本地已保存的绘本图片
         if let localBook = LocalBookStore.shared.get(orderId: order.id),
@@ -312,7 +327,7 @@ struct CompleteView: View {
             return localImage
         }
 
-        guard let task = task, let resultUrl = task.resultUrl else {
+        guard let task = task, let fullUrl = task.fullImageUrl ?? task.resultUrl else {
             throw APIError.invalidResponse
         }
 
@@ -326,7 +341,7 @@ struct CompleteView: View {
             }
         }
 
-        let imageData = try await NetworkService.shared.downloadFile(from: resultUrl)
+        let imageData = try await NetworkService.shared.downloadFile(from: fullUrl)
 
         guard let image = UIImage(data: imageData) else {
             throw APIError.invalidResponse
@@ -382,6 +397,25 @@ struct CompleteView: View {
         #endif
     }
 
+    // MARK: - 加载本地页图（模板 v2，9 张全部存在才返回）
+    #if canImport(UIKit)
+    private func loadLocalPages() -> [UIImage]? {
+        guard let localBook = LocalBookStore.shared.get(orderId: order.id),
+              let pagePaths = localBook.pagePaths, pagePaths.count == 9 else {
+            return nil
+        }
+        var pages: [UIImage] = []
+        for path in pagePaths {
+            guard FileManager.default.fileExists(atPath: path),
+                  let image = UIImage(contentsOfFile: path) else {
+                return nil
+            }
+            pages.append(image)
+        }
+        return pages
+    }
+    #endif
+
     // MARK: - 保存 PDF（生成本地 PDF 后拉起系统分享页）
     private func savePDF() {
         #if canImport(UIKit)
@@ -389,12 +423,23 @@ struct CompleteView: View {
 
         Task {
             do {
-                let image = try await loadBookImage()
-                let pdfPath = try PDFService.shared.generatePDF(
-                    from: image,
-                    bookName: book.name,
-                    orderId: order.id
-                )
+                let pdfPath: String
+                if let pages = loadLocalPages() {
+                    // 模板 v2：9 张页图直接排版（页图即设计稿完整页）
+                    pdfPath = try PDFService.shared.generatePDF(
+                        pages: pages,
+                        bookName: book.name,
+                        orderId: order.id
+                    )
+                } else {
+                    // 旧数据回退：整图 3×3 均分硬切
+                    let image = try await loadBookImage()
+                    pdfPath = try PDFService.shared.generatePDF(
+                        from: image,
+                        bookName: book.name,
+                        orderId: order.id
+                    )
+                }
                 let pdfURL = URL(fileURLWithPath: pdfPath)
 
                 // 更新本地绘本元数据，记录 PDF 路径

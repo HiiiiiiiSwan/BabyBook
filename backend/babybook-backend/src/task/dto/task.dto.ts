@@ -18,8 +18,14 @@ export class TaskResponseDto {
   @ApiProperty({ description: '生成进度（0-100）' })
   progress: number;
 
-  @ApiPropertyOptional({ description: '生成结果图片URL' })
+  @ApiPropertyOptional({ description: '生成结果图片URL（grid-compat 整图，老客户端兼容）' })
   resultUrl?: string;
+
+  @ApiPropertyOptional({ description: '9 张页图 URL（模板 v2 产物，新版客户端 PDF 用）' })
+  pageUrls?: string[];
+
+  @ApiPropertyOptional({ description: '设计稿合成整图 URL（新版客户端展示用）' })
+  fullImageUrl?: string;
 
   @ApiPropertyOptional({ description: '错误信息' })
   errorMessage?: string;

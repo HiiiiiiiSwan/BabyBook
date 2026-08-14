@@ -241,6 +241,22 @@ struct LocalBookDetailView: View {
     private func loadBookImage() -> UIImage? {
         return UIImage(contentsOfFile: book.filePath)
     }
+
+    // MARK: - 加载本地页图（模板 v2，9 张全部存在才返回）
+    private func loadLocalPages() -> [UIImage]? {
+        guard let pagePaths = book.pagePaths, pagePaths.count == 9 else {
+            return nil
+        }
+        var pages: [UIImage] = []
+        for path in pagePaths {
+            guard FileManager.default.fileExists(atPath: path),
+                  let image = UIImage(contentsOfFile: path) else {
+                return nil
+            }
+            pages.append(image)
+        }
+        return pages
+    }
     #endif
 
     // MARK: - 格式化日期
@@ -288,21 +304,31 @@ struct LocalBookDetailView: View {
         isSavingPDF = true
 
         Task {
-            guard let image = loadBookImage() else {
-                await MainActor.run {
-                    errorMessage = "绘本图片加载失败"
-                    showError = true
-                    isSavingPDF = false
-                }
-                return
-            }
-
             do {
-                let pdfPath = try PDFService.shared.generatePDF(
-                    from: image,
-                    bookName: book.bookName,
-                    orderId: book.orderId
-                )
+                let pdfPath: String
+                if let pages = loadLocalPages() {
+                    // 模板 v2：9 张页图直接排版（页图即设计稿完整页）
+                    pdfPath = try PDFService.shared.generatePDF(
+                        pages: pages,
+                        bookName: book.bookName,
+                        orderId: book.orderId
+                    )
+                } else {
+                    // 旧数据回退：整图 3×3 均分硬切
+                    guard let image = loadBookImage() else {
+                        await MainActor.run {
+                            errorMessage = "绘本图片加载失败"
+                            showError = true
+                            isSavingPDF = false
+                        }
+                        return
+                    }
+                    pdfPath = try PDFService.shared.generatePDF(
+                        from: image,
+                        bookName: book.bookName,
+                        orderId: book.orderId
+                    )
+                }
                 let pdfURL = URL(fileURLWithPath: pdfPath)
 
                 await MainActor.run {
@@ -391,6 +417,10 @@ struct LocalBookDetailView: View {
             if FileManager.default.fileExists(atPath: legacyPDFPath) {
                 try? FileManager.default.removeItem(atPath: legacyPDFPath)
             }
+        }
+        // 删除模板 v2 页图（存在才删）
+        book.pagePaths?.forEach { path in
+            try? FileManager.default.removeItem(atPath: path)
         }
         // 删除元数据
         LocalBookStore.shared.delete(orderId: book.orderId)

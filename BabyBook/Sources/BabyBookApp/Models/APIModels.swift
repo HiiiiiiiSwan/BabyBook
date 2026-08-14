@@ -46,6 +46,8 @@ struct BackendTask: Codable, Identifiable {
     let status: String
     let progress: Int
     let resultUrl: String?
+    var pageUrls: [String]? = nil      // 模板 v2：9 张页图 URL（PDF 用）；旧后端无此字段
+    var fullImageUrl: String? = nil    // 模板 v2：设计稿合成整图 URL（展示用）
     let errorMessage: String?
     let createdAt: String
     let updatedAt: String?
@@ -56,6 +58,8 @@ struct BackendTask: Codable, Identifiable {
         case status
         case progress
         case resultUrl
+        case pageUrls
+        case fullImageUrl
         case errorMessage
         case createdAt
         case updatedAt

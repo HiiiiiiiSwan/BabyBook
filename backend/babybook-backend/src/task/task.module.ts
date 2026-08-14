@@ -4,10 +4,10 @@ import { Task } from './entities/task.entity';
 import { Order } from '../order/entities/order.entity';
 import { TaskService } from './task.service';
 import { TaskController } from './task.controller';
-import { AiModule } from '../ai/ai.module';
+import { BookPipelineModule } from '../book-pipeline/book-pipeline.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Task, Order]), AiModule],
+  imports: [TypeOrmModule.forFeature([Task, Order]), BookPipelineModule],
   controllers: [TaskController],
   providers: [TaskService],
   exports: [TaskService],

@@ -126,6 +126,8 @@ struct MyBooksView: View {
             .padding(.top, 8)
 
             Spacer()
+
+            ICPFilingFooter()
         }
         .padding(.horizontal, 24)
     }
@@ -145,6 +147,9 @@ struct MyBooksView: View {
                     .padding(.horizontal, 24)
                     .padding(.vertical, 8)
                 }
+
+                ICPFilingFooter()
+                    .padding(.top, 16)
             }
             .padding(.top, 8)
             .padding(.bottom, 24)
@@ -173,6 +178,10 @@ struct MyBooksView: View {
             if FileManager.default.fileExists(atPath: legacyPDFPath) {
                 try? FileManager.default.removeItem(atPath: legacyPDFPath)
             }
+        }
+        // 删除模板 v2 页图（存在才删）
+        book.pagePaths?.forEach { path in
+            try? FileManager.default.removeItem(atPath: path)
         }
         // 删除元数据
         LocalBookStore.shared.delete(orderId: book.orderId)
@@ -314,6 +323,26 @@ struct LocalBookRow: View {
             let mb = kb / 1024.0
             return String(format: "%.1f MB", mb)
         }
+    }
+}
+
+// MARK: - 备案信息页脚（管局合规要求：App 内展示备案号，可跳转工信部备案系统）
+struct ICPFilingFooter: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button(action: {
+            if let url = URL(string: "https://beian.miit.gov.cn") {
+                openURL(url)
+            }
+        }) {
+            Text("浙ICP备2026063295号-1A")
+                .font(.system(size: 11))
+                .foregroundColor(Color(hex: "#999999"))
+        }
+        .buttonStyle(PlainButtonStyle())
+        .padding(.bottom, 16)
+        .accessibilityLabel("备案号：浙ICP备2026063295号-1A，点击打开工信部备案查询网站")
     }
 }
 

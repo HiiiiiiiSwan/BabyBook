@@ -6,7 +6,7 @@ import { Task } from './entities/task.entity';
 import { Order } from '../order/entities/order.entity';
 import { TaskStatus, OrderStatus } from '../common/enums';
 import { TaskResponseDto, CreateTaskDto, UpdateTaskStatusDto } from './dto/task.dto';
-import { AiService } from '../ai/ai.service';
+import { BookPipelineService } from '../book-pipeline/book-pipeline.service';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -20,7 +20,7 @@ export class TaskService {
     private taskRepository: Repository<Task>,
     @InjectRepository(Order)
     private orderRepository: Repository<Order>,
-    private aiService: AiService,
+    private bookPipelineService: BookPipelineService,
   ) {}
 
   /**
@@ -180,41 +180,38 @@ export class TaskService {
         throw new Error('订单信息不完整，缺少照片');
       }
 
-      // 更新进度
-      task.progress = 30;
-      await this.taskRepository.save(task);
-      this.logger.log(`[任务时间线] 任务 ${taskId} 进度 30%，准备调用 AI`);
-
-      // 调用 AI 生成九宫格图片
-      this.logger.log(`[任务时间线] 任务 ${taskId} 开始 AI 生成`);
-      const { resultUrl, localPath } = await this.aiService.generateBookImage({
+      // 执行模板 v2 生成管线：AI 纯人像九宫格 → 去水印 → 结构检测（缺线/多线自动重试）
+      // → 裁格 → 设计稿合成 → 页图/兼容图。产物落盘 uploads/books/{orderId}/
+      this.logger.log(`[任务时间线] 任务 ${taskId} 开始生成管线`);
+      const urls = await this.bookPipelineService.run({
+        orderId: order.id,
         bookId: order.bookId,
         imageUrl: order.imageUrl,
+        onProgress: async (pct) => {
+          task.progress = pct;
+          await this.taskRepository.save(task);
+        },
       });
-      this.logger.log(`[任务时间线] 任务 ${taskId} AI 生成完成`);
-
-      // 更新进度
-      task.progress = 80;
-      await this.taskRepository.save(task);
+      this.logger.log(`[任务时间线] 任务 ${taskId} 生成管线完成`);
 
       // 更新任务完成状态
       task.status = TaskStatus.COMPLETED;
       task.progress = 100;
-      task.resultUrl = resultUrl;
+      task.resultUrl = urls.resultUrl;
       task.completedAt = new Date();
       await this.taskRepository.save(task);
       this.logger.log(`[任务时间线] 任务 ${taskId} 标记为 COMPLETED，完成时间 ${task.completedAt.toISOString()}`);
 
       // 更新订单状态为成功
       order.status = OrderStatus.SUCCESS;
-      order.resultImageUrl = resultUrl;
+      order.resultImageUrl = urls.resultUrl;
       order.completedAt = new Date();
       await this.orderRepository.save(order);
 
-      // 清理临时文件：照片 + 本地生成的图片
-      await this.cleanupTempFiles(order, localPath);
+      // 清理临时文件：上传的照片（AI 中间产物已由管线 finally 删除）
+      await this.cleanupTempFiles(order);
 
-      this.logger.log(`任务完成: ${taskId}, 结果: ${resultUrl}`);
+      this.logger.log(`任务完成: ${taskId}, 结果: ${urls.resultUrl}`);
     } catch (error) {
       this.logger.error(`任务执行失败: ${taskId}, 错误: ${error.message}`);
 
@@ -318,13 +315,12 @@ export class TaskService {
   }
 
   /**
-   * 清理临时文件
-   * - 删除上传的照片（uploads/temp）
-   * - 删除本地生成的九宫格图片（uploads/generated）
-   * 符合数据最小化原则：生成完成后立即删除，不持久保存
+   * 清理临时文件：删除上传的照片（uploads/temp）
+   * 符合数据最小化原则：生成完成/取消/最终失败后立即删除，不持久保存。
+   * （绘本合成产物不在此清理——保留 BOOKS_RETENTION_HOURS 小时供下载，
+   *   由 BookPipelineService 的过期清理 Cron 负责；AI 中间产物由管线 finally 删除）
    */
-  private async cleanupTempFiles(order: Order, generatedLocalPath?: string): Promise<void> {
-    // 1. 删除照片
+  private async cleanupTempFiles(order: Order): Promise<void> {
     if (order.imageUrl) {
       try {
         const filename = order.imageUrl.split('/').pop();
@@ -339,23 +335,14 @@ export class TaskService {
         this.logger.error(`删除照片失败: ${error.message}`);
       }
     }
-
-    // 2. 删除本地生成的九宫格图片
-    if (generatedLocalPath && fs.existsSync(generatedLocalPath)) {
-      try {
-        fs.unlinkSync(generatedLocalPath);
-        this.logger.log(`已删除本地生成图片: ${generatedLocalPath}`);
-      } catch (error) {
-        this.logger.error(`删除本地生成图片失败: ${error.message}`);
-      }
-    }
   }
 
   /**
    * 转换为响应 DTO
+   * COMPLETED 时按命名约定派生页图/整图 URL（不入库，产物文件在 uploads/books/{orderId}/）
    */
   private toResponseDto(task: Task): TaskResponseDto {
-    return {
+    const dto: TaskResponseDto = {
       id: task.id,
       orderId: task.orderId,
       status: task.status,
@@ -365,5 +352,11 @@ export class TaskService {
       createdAt: task.createdAt,
       updatedAt: task.updatedAt,
     };
+    if (task.status === TaskStatus.COMPLETED) {
+      const urls = this.bookPipelineService.buildArtifactUrls(task.orderId);
+      dto.pageUrls = urls.pageUrls;
+      dto.fullImageUrl = urls.fullImageUrl;
+    }
+    return dto;
   }
 }

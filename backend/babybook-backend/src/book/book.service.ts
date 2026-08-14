@@ -1,13 +1,15 @@
 import { Injectable, NotFoundException, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import * as fs from 'fs';
+import * as path from 'path';
 import { Order } from '../order/entities/order.entity';
 import { OrderStatus } from '../common/enums';
-import axios from 'axios';
 
 /**
- * 绘本服务
- * 处理 PDF 下载和绘本数据管理
+ * 绘本服务（模板 v2）
+ * 产物 = 本地文件（uploads/books/{orderId}/full.png + grid-compat.png + page-1~9.png），
+ * 保留 BOOKS_RETENTION_HOURS 小时后由 BookPipelineService 的 Cron 清理，过期返回 404。
  */
 @Injectable()
 export class BookService {
@@ -31,7 +33,7 @@ export class BookService {
 
   /**
    * 获取绘本下载信息
-   * 返回生成的九宫格图片 URL（由客户端下载后本地制作 PDF）
+   * 返回结果图 URL（grid-compat，由客户端下载后本地制作 PDF）
    */
   async getBookDownloadInfo(orderId: string): Promise<{ imageUrl: string; bookName: string; status: string }> {
     const order = await this.orderRepository.findOne({ where: { id: orderId } });
@@ -55,23 +57,39 @@ export class BookService {
   }
 
   /**
-   * 获取绘本图片数据（用于直接下载）
+   * 读取绘本整图
+   * variant=compat（默认）：grid-compat.png（9 页方形图均分拼回，老客户端均分硬切兼容）
+   * variant=full：full.png（设计稿合成整图，新客户端展示用）
    */
-  async getBookImage(orderId: string): Promise<Buffer> {
-    const order = await this.orderRepository.findOne({ where: { id: orderId } });
-    if (!order || !order.resultImageUrl) {
-      throw new NotFoundException('绘本图片不存在');
-    }
+  async getBookImage(orderId: string, variant: string = 'compat'): Promise<Buffer> {
+    const filename = variant === 'full' ? 'full.png' : 'grid-compat.png';
+    return this.readArtifact(orderId, filename);
+  }
 
+  /**
+   * 读取单页图（n ∈ 1..9）
+   */
+  async getBookPage(orderId: string, n: number): Promise<Buffer> {
+    if (!Number.isInteger(n) || n < 1 || n > 9) {
+      throw new NotFoundException('页码无效（1~9）');
+    }
+    return this.readArtifact(orderId, `page-${n}.png`);
+  }
+
+  /**
+   * 按命名约定读取产物文件（要求订单 SUCCESS）
+   */
+  private async readArtifact(orderId: string, filename: string): Promise<Buffer> {
+    const order = await this.orderRepository.findOne({ where: { id: orderId } });
+    if (!order || order.status !== OrderStatus.SUCCESS) {
+      throw new NotFoundException('绘本不存在或尚未生成完成');
+    }
+    const filePath = path.join(process.cwd(), 'uploads', 'books', orderId, filename);
     try {
-      const response = await axios.get(order.resultImageUrl, {
-        responseType: 'arraybuffer',
-        timeout: 30000,
-      });
-      return Buffer.from(response.data);
-    } catch (error) {
-      this.logger.error(`下载绘本图片失败: ${error.message}`);
-      throw new NotFoundException('绘本图片下载失败');
+      return await fs.promises.readFile(filePath);
+    } catch {
+      this.logger.warn(`产物文件缺失（可能已过保留期清理）: ${filePath}`);
+      throw new NotFoundException('绘本文件不存在或已过保留期（72 小时），如有需要请联系客服');
     }
   }
 }

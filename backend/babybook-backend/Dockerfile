@@ -14,8 +14,11 @@ COPY backend/babybook-backend/tsconfig*.json ./
 COPY backend/babybook-backend/nest-cli.json ./
 COPY backend/babybook-backend/src ./src
 
-# 复制绘本模板资源到容器固定目录，供 AI 生图时读取
-COPY templates ./templates
+# 模板 v2 资源（设计稿/槽位/锚定模板/mock 图）→ /app/book-templates/
+# 注：旧 templates/ 九宫格参考图已不被后端引用，不再打包进镜像
+COPY templates_v2/design ./book-templates/design
+COPY templates_v2/assets/anchor-grid-v-white12.png ./book-templates/assets/anchor-grid-v-white12.png
+COPY templates_v2/mock ./book-templates/mock
 
 # 构建 NestJS 项目
 RUN npm run build
@@ -37,7 +40,7 @@ RUN apk add --no-cache dumb-init
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/templates ./templates
+COPY --from=builder /app/book-templates ./book-templates
 
 # 验证文件
 RUN ls -la dist/src/ && ls -la dist/src/main.js

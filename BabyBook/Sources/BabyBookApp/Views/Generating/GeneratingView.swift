@@ -688,11 +688,44 @@ struct GeneratingView: View {
         statusManager.isTimeout = false
     }
 
+    // MARK: - 下载绘本全部产物（整图 + 模板 v2 的 9 张页图）
+    /// 整图：优先 fullImageUrl（设计稿合成整图，展示用），回退 resultUrl（兼容旧后端）。
+    /// 页图：pageUrls 存在且为 9 张时并发下载（PDF 用）；否则返回空数组（PDF 回退均分切整图）。
+    private func downloadBookArtifacts(task: BackendTask) async throws -> (imageData: Data, pageImages: [Data]) {
+        guard let fullUrl = task.fullImageUrl ?? task.resultUrl else {
+            throw NSError(domain: "BabyBook", code: -1, userInfo: [NSLocalizedDescriptionKey: "任务结果为空"])
+        }
+        let imageData = try await NetworkService.shared.downloadFile(from: fullUrl)
+        guard !Task.isCancelled else { throw CancellationError() }
+        print("[生成页-下载] 整图下载成功，\(imageData.count) bytes，来源: \(task.fullImageUrl != nil ? "fullImageUrl" : "resultUrl")")
+
+        var pageImages: [Data] = []
+        if let pageUrls = task.pageUrls, pageUrls.count == 9 {
+            pageImages = try await withThrowingTaskGroup(of: (Int, Data).self) { group in
+                for (index, url) in pageUrls.enumerated() {
+                    group.addTask {
+                        let data = try await NetworkService.shared.downloadFile(from: url)
+                        return (index, data)
+                    }
+                }
+                var results: [(Int, Data)] = []
+                for try await result in group {
+                    results.append(result)
+                }
+                return results.sorted { $0.0 < $1.0 }.map { $0.1 }
+            }
+            print("[生成页-下载] 9 张页图下载成功")
+        } else {
+            print("[生成页-下载] 无 pageUrls（旧后端/旧数据），PDF 将回退均分切整图")
+        }
+        return (imageData, pageImages)
+    }
+
     // MARK: - 生成完成后处理：下载、保存、预加载、跳转
     private func processCompletedTask() async {
         guard !Task.isCancelled else { return }
         guard let task = statusManager.currentTask,
-              let resultUrl = task.resultUrl else {
+              (task.fullImageUrl ?? task.resultUrl) != nil else {
             await MainActor.run {
                 failureErrorMessage = "任务结果为空"
                 navigateToFailureResult = true
@@ -700,18 +733,15 @@ struct GeneratingView: View {
             return
         }
 
-        print("[生成页-下载] 开始下载结果图 resultUrl 前缀=\(resultUrl.prefix(80))...")
-
         await MainActor.run {
             statusText = "创作完成 正在呈现…"
         }
 
         do {
-            let imageData = try await NetworkService.shared.downloadFile(from: resultUrl)
+            let (imageData, pageImages) = try await downloadBookArtifacts(task: task)
             guard !Task.isCancelled else { return }
-            print("[生成页-下载] 结果图下载成功，数据大小=\(imageData.count) bytes")
 
-            try writeGeneratedBook(imageData: imageData, createTime: parseISODate(task.updatedAt))
+            try writeGeneratedBook(imageData: imageData, pageImages: pageImages, createTime: parseISODate(task.updatedAt))
 
             #if canImport(UIKit)
             let preloaded = UIImage(data: imageData)
@@ -772,7 +802,7 @@ struct GeneratingView: View {
         guard !Task.isCancelled else { return }
 
         guard let task = statusManager.currentTask,
-              let resultUrl = task.resultUrl else {
+              (task.fullImageUrl ?? task.resultUrl) != nil else {
             await MainActor.run {
                 failureErrorMessage = "任务结果为空"
                 navigateToFailureResult = true
@@ -783,7 +813,7 @@ struct GeneratingView: View {
 
         do {
             print("[生成页-下载] 第 \(currentAttempt) 次下载重试请求...")
-            let imageData = try await NetworkService.shared.downloadFile(from: resultUrl)
+            let (imageData, pageImages) = try await downloadBookArtifacts(task: task)
             guard !Task.isCancelled else { return }
             print("[生成页-下载] 第 \(currentAttempt) 次下载重试成功")
 
@@ -793,7 +823,7 @@ struct GeneratingView: View {
                 hideNetworkToast()
             }
 
-            try writeGeneratedBook(imageData: imageData, createTime: parseISODate(task.updatedAt))
+            try writeGeneratedBook(imageData: imageData, pageImages: pageImages, createTime: parseISODate(task.updatedAt))
 
             #if canImport(UIKit)
             let preloaded = UIImage(data: imageData)
@@ -939,8 +969,8 @@ struct GeneratingView: View {
         #endif
     }
 
-    // MARK: - 写入绘本文件和元数据
-    private func writeGeneratedBook(imageData: Data, createTime: Date?) throws {
+    // MARK: - 写入绘本文件和元数据（整图 + 模板 v2 的 9 张页图）
+    private func writeGeneratedBook(imageData: Data, pageImages: [Data] = [], createTime: Date?) throws {
         guard let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
             throw NSError(domain: "BabyBook", code: -1, userInfo: [NSLocalizedDescriptionKey: "无法获取 Documents 目录"])
         }
@@ -949,11 +979,24 @@ struct GeneratingView: View {
         let filePath = documentsPath.appendingPathComponent(fileName)
         try imageData.write(to: filePath)
 
+        // 页图：book_{orderId}_page_{1~9}.png（模板 v2 PDF 用）
+        var pagePaths: [String]? = nil
+        if pageImages.count == 9 {
+            var paths: [String] = []
+            for (index, data) in pageImages.enumerated() {
+                let pagePath = documentsPath.appendingPathComponent("book_\(order.id)_page_\(index + 1).png")
+                try data.write(to: pagePath)
+                paths.append(pagePath.path)
+            }
+            pagePaths = paths
+        }
+
         LocalBookStore.shared.save(
             orderId: order.id,
             bookId: order.bookId,
             bookName: book.name,
             filePath: filePath.path,
+            pagePaths: pagePaths,
             createTime: createTime ?? Date()
         )
     }

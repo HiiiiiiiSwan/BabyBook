@@ -6,8 +6,9 @@ struct LocalBookMetadata: Codable, Identifiable {
     let orderId: String
     let bookId: String
     let bookName: String
-    let filePath: String    // 图片文件路径
+    let filePath: String    // 整图文件路径
     let pdfFilePath: String? // PDF 文件路径（可选，兼容旧数据）
+    var pagePaths: [String]? = nil // 模板 v2：9 张页图路径（可选，旧数据无此字段时 PDF 回退均分切）
     let createTime: Date
 }
 
@@ -27,17 +28,27 @@ class LocalBookStore {
     // MARK: - 保存绘本元数据
     /// - Parameter createTime: 绘本生成时间，默认当前时间；更新已存在记录时保留原生成时间
     /// - Parameter pdfFilePath: 生成的 PDF 文件路径，可选
-    func save(orderId: String, bookId: String, bookName: String, filePath: String, pdfFilePath: String? = nil, createTime: Date? = nil) {
+    /// - Parameter pagePaths: 模板 v2 的 9 张页图路径，可选（更新已存在记录时缺省保留原值）
+    func save(orderId: String, bookId: String, bookName: String, filePath: String, pdfFilePath: String? = nil, pagePaths: [String]? = nil, createTime: Date? = nil) {
         guard let url = metadataURL else { return }
 
         var books = loadAll()
 
         // 如果已存在则更新，否则新增
         let finalCreateTime: Date
-        if let index = books.firstIndex(where: { $0.orderId == orderId }) {
+        let existingIndex = books.firstIndex(where: { $0.orderId == orderId })
+        if let index = existingIndex {
             finalCreateTime = createTime ?? books[index].createTime
         } else {
             finalCreateTime = createTime ?? Date()
+        }
+        let finalPagePaths: [String]?
+        if let pagePaths = pagePaths {
+            finalPagePaths = pagePaths
+        } else if let index = existingIndex {
+            finalPagePaths = books[index].pagePaths // 更新时未传则保留原值
+        } else {
+            finalPagePaths = nil
         }
 
         let metadata = LocalBookMetadata(
@@ -47,10 +58,11 @@ class LocalBookStore {
             bookName: bookName,
             filePath: filePath,
             pdfFilePath: pdfFilePath,
+            pagePaths: finalPagePaths,
             createTime: finalCreateTime
         )
 
-        if let index = books.firstIndex(where: { $0.orderId == orderId }) {
+        if let index = existingIndex {
             books[index] = metadata
         } else {
             books.append(metadata)

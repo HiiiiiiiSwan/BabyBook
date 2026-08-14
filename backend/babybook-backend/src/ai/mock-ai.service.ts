@@ -1,30 +1,40 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-
-import { GenerateImageResult } from './ai.service';
+import * as fs from 'fs';
+import * as path from 'path';
+import { resolveBookKey } from '../common/book-keys';
+import { mockGridPath } from '../book-pipeline/utils/asset-paths.util';
+import { GenerateGridParams, GenerateGridResult } from './ai.service';
 
 /**
- * Mock AI 生成服务
- * 用于测试环境，不调用真实 AI API
+ * Mock AI 生成服务（模板 v2 版）
+ * 不调用真实 AI API，直接复制打包的验收版九宫格原图（templates_v2/mock/{bookKey}.jpg），
+ * 让管线后半段（去水印/检测/裁格/合成）在 mock 模式也能完整跑通。
  */
 @Injectable()
 export class MockAiService {
+  private readonly logger = new Logger(MockAiService.name);
+
   constructor(private configService: ConfigService) {}
 
-  /**
-   * Mock 生成绘本图片
-   * 返回预设图片 URL，用于测试流程
-   */
-  async generateBookImage(params: { bookId: string; imageUrl: string }): Promise<GenerateImageResult> {
-    const mockImageUrl = this.configService.get(
-      'MOCK_IMAGE_URL',
-      'https://picsum.photos/1920/1920',
-    );
+  async generateGrid(params: GenerateGridParams): Promise<GenerateGridResult> {
+    const { bookId, outputPath } = params;
+    const bookKey = resolveBookKey(bookId);
+    const mockPath = mockGridPath(bookKey);
+    if (!fs.existsSync(mockPath)) {
+      throw new Error(`Mock 图不存在: ${mockPath}`);
+    }
 
     // 模拟生成延迟
     await this.delay(3000);
 
-    return { resultUrl: mockImageUrl, localPath: '' };
+    const dir = path.dirname(outputPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.copyFileSync(mockPath, outputPath);
+    this.logger.log(`Mock 九宫格已复制: ${mockPath} → ${outputPath}`);
+    return { seconds: 3 };
   }
 
   private delay(ms: number): Promise<void> {

@@ -203,12 +203,15 @@ function detectLine(data, imgW, imgH, expected, isVertical) {
 // 全图扫描「多余白线」：期望横线 {h1,h2}、竖线 {v1,v2} 之外，
 // 任何横贯/纵贯全图的白线（得分>0.7、连续≥3 行/列）都是 AI 多画的，
 // 检测裁剪无法规避（4 条主线都对，多线留在格内）→ 判结构不合格触发重试。
-// 注：格内局部白线（凳面交界等）不横贯全图，得分远低于 0.7，不会误报。
+// 注 1：格内局部白线（凳面交界等）不横贯全图，得分远低于 0.7，不会误报。
+// 注 2：画布边缘 20px 内不扫——AI 偶尔沿四边画边框线（v4-baby1 实测 @6/@2320），
+//   必然被 INSET=18 裁格内缩裁掉、不进格子内容，不属于结构问题。
+const EDGE_EXCLUDE = 20;
 function scanExtraLines(data, imgW, imgH, expectedPositions, isVertical) {
   const span = isVertical ? imgW : imgH;   // 线方向上的扫描范围
   const length = isVertical ? imgH : imgW; // 线的长度
   const on = [];
-  for (let p = 0; p < span; p += 2) {
+  for (let p = EDGE_EXCLUDE; p < span - EDGE_EXCLUDE; p += 2) {
     let hits = 0, total = 0;
     for (let q = 0; q < length; q += 4) {
       const i = isVertical ? (q * imgW + p) * 3 : (p * imgW + q) * 3;

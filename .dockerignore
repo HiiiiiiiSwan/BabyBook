@@ -9,8 +9,11 @@
 !backend/babybook-backend/tsconfig*.json
 !backend/babybook-backend/src/
 
-# 绘本模板资源（AI 生成依赖）
-!templates/
+# 模板 v2 资源（设计稿/槽位/锚定模板/mock 图，绘本生成管线依赖）
+# 注：旧 templates/ 目录已不被后端引用，无需放行
+!templates_v2/design/
+!templates_v2/assets/anchor-grid-v-white12.png
+!templates_v2/mock/
 
 # 文档
 !README.md
