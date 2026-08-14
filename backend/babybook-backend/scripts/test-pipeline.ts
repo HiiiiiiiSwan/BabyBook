@@ -16,7 +16,6 @@ import { checkGrid, cropCells } from '../src/book-pipeline/utils/grid-detect.uti
 import {
   composeBook,
   slicePages,
-  buildGridCompat,
   SlotsFile,
 } from '../src/book-pipeline/utils/compose.util';
 import { resolveBookKey, BookKey } from '../src/common/book-keys';
@@ -98,14 +97,13 @@ async function main() {
       (redPct > RED_WARN_PCT ? ' ⚠️ 超阈值！' : ' ✓'),
   );
 
-  // 5) 页图 + 兼容图
-  const pages = await slicePages(full, slotsData.slots);
+  // 5) 页图 + 兼容图（compat = full.png 本身，页图即 836 格硬切）
+  const pages = await slicePages(full);
   for (let i = 0; i < pages.length; i++) {
     fs.writeFileSync(path.join(outDir, `page-${i + 1}.png`), pages[i]);
   }
-  const compat = await buildGridCompat(pages);
-  fs.writeFileSync(path.join(outDir, 'grid-compat.png'), compat);
-  console.log(`📄 页图 ${pages.length} 张 + grid-compat.png 完成`);
+  fs.writeFileSync(path.join(outDir, 'grid-compat.png'), full);
+  console.log(`📄 页图 ${pages.length} 张 + grid-compat.png（=full.png）完成`);
 
   console.log(`\n✅ 全流程完成 → ${outDir}`);
 }

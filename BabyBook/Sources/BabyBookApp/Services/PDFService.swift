@@ -75,7 +75,13 @@ class PDFService {
         }
 
         // 保存到 Documents 目录
-        let fileName = "book_\(orderId).pdf"
+        // 文件名用户可见（分享/存储到文件）：书名 + 订单短码，避免 UUID 乱码串
+        // 例：认识颜色-宝贝绘本-B2C3C8F0.pdf（短码区分同书重复购买的 PDF，防止互相覆盖）
+        let safeBookName = bookName
+            .replacingOccurrences(of: "《", with: "")
+            .replacingOccurrences(of: "》", with: "")
+        let orderShortCode = String(orderId.replacingOccurrences(of: "-", with: "").prefix(8)).uppercased()
+        let fileName = "\(safeBookName)-宝贝绘本-\(orderShortCode).pdf"
         guard let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
             throw PDFError.saveFailed
         }

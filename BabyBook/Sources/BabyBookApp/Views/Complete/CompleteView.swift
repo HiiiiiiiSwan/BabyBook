@@ -443,11 +443,14 @@ struct CompleteView: View {
                 let pdfURL = URL(fileURLWithPath: pdfPath)
 
                 // 更新本地绘本元数据，记录 PDF 路径
+                // filePath 指向已下载整图 book_{orderId}.png（PDF 新命名不再是整图同名，不能换后缀推导）
+                let imageFilePath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                    .appendingPathComponent("book_\(order.id).png").path
                 LocalBookStore.shared.save(
                     orderId: order.id,
                     bookId: order.bookId,
                     bookName: book.name,
-                    filePath: pdfPath.replacingOccurrences(of: ".pdf", with: ".png"),
+                    filePath: imageFilePath,
                     pdfFilePath: pdfPath,
                     createTime: parseISODate(task?.updatedAt) ?? Date()
                 )

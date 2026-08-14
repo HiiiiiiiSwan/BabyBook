@@ -92,12 +92,17 @@ class NetworkService {
     }
 
     // MARK: - 下载文件
+    /// 下载自家后端的绘本产物（整图/页图/PDF）。这些端点带 DeviceAuthGuard，
+    /// 必须携带 X-Device-Id，否则 401（模板 v2 起 resultUrl 指向自家后端，不再直达豆包 CDN）。
     func downloadFile(from urlString: String) async throws -> Data {
         guard let url = URL(string: urlString) else {
             throw APIError.invalidURL
         }
 
-        let (data, response) = try await session.data(from: url)
+        var request = URLRequest(url: url)
+        request.setValue(DeviceService.shared.deviceId, forHTTPHeaderField: "X-Device-Id")
+
+        let (data, response) = try await session.data(for: request)
 
         guard let httpResponse = response as? HTTPURLResponse,
               (200...299).contains(httpResponse.statusCode) else {

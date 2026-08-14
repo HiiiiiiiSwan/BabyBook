@@ -10,6 +10,15 @@
 
 ## [Unreleased]
 
+### 2026-08-14（下午：部署 + 真机验收三轮修复）
+
+- `feat` **腾讯云部署完成**：rsync 代码 + `docker compose --env-file .env.prod up -d --build`；`.env.prod` 补 `BASE_URL=https://api.babybookai.cn`；`app_uploads` 卷创建挂载；启动日志确认模板目录/BASE_URL/72h 保留全对。SSH 免密已配置（ubuntu@81.70.204.32，用户名是 ubuntu 不是 root）
+- `fix` **真机验收单 b2c3c8f0 暴露三问题，全部修复**：
+  - **下载 401 卡 90%**（根因：resultUrl 从豆包 CDN 改为自家后端带 DeviceAuthGuard 端点，前端 `downloadFile` 未带 X-Device-Id；旧代码能跑是因为旧 resultUrl 直达豆包免鉴权）→ `NetworkService.downloadFile` 统一携带设备头
+  - **PDF 页与 compat 图错位重影**（根因：页图「槽位中心 836 窗口」以格内右半的照片槽为中心，左裁本格文字、右越界伸入邻格；compat 用错位窗口平铺拼回雪上加霜）→ **页图改为 836 标准网格硬切**（设计稿每格自包含，槽位 440×800 在格内），**grid-compat.png 直接复用 full.png**；`buildGridCompat` 函数删除。真机 full.png 实测新页图完美
+  - **PDF 文件名 UUID 乱码串** → 改为 `书名-宝贝绘本-订单短码.pdf`（如 `认识颜色-宝贝绘本-B2C3C8F0.pdf`）；同步修复 CompleteView `filePath` 不再用 pdfPath 换后缀推导（指向已下载整图）、LocalBookDetailView 导出后把 pdfFilePath 写回元数据（防删除泄漏）
+  - **color_recognition 格 9 只有大象没有宝宝**（AI 内容波动，与沙盒 cr7 同类；结构重试检不出内容问题）→ prompt 格 9 强化「最高优先级：必须先有宝宝，禁止只画大象」，后端与沙盒脚本同步
+
 ### 2026-08-14
 
 - `feat` **模板 v2 管线后端集成完成**：替换现行「AI 一次生成 1920×1920 含文字整图」方案，绘本生产切换为「AI 纯人像九宫格（1602×2328）→ 列插值去水印 → 分隔线检测裁格 → 2508 设计稿合成」四段管线，文字锐利度与版式稳定性彻底解决

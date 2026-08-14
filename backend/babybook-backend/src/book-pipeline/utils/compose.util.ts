@@ -2,9 +2,12 @@
 //
 // composeBook：设计稿底图（2508×2508，含文字装饰）+ slots.json + 9 张 AI 格子照片
 //   → cover 模式缩放贴入槽位（槽位与 AI 格子同为 0.55，几乎无裁切），文字区物理上不可能被遮挡。
-// slicePages：以槽位中心居中裁 836×836 方形窗口（clamp 到图边界）——槽位 440×800 必然完整，
-//   页图正方形无变形，且与 buildGridCompat 共用同一份裁切（老客户端硬切 836 恰好每格一张完整页）。
-//   （voronoi 中点切分已否决：三列宽差 1023/830/655，均分拼回会拉伸变形 28%）
+// slicePages：按 836×836 标准网格硬切 full.png —— 设计稿每格内容自包含（左文字右照片槽 440×800
+//   均在格内），硬切即得 9 张完整设计页。grid-compat 同理直接复用 full.png（老客户端硬切 836
+//   恰好每格一张完整页）。
+//   历史教训：「槽位中心 836 窗口」已否决——窗口以槽位（格内右半）为中心，左裁本格文字、右越界
+//   伸入邻格文字区，真机验收 PDF 页与 compat 拼回双双错位重影。
+//   （voronoi 中点切分更早否决：三列宽差 1023/830/655，均分拼回会拉伸变形 28%）
 
 import sharp from 'sharp';
 import { TEMPLATE_SIZE, PAGE_WINDOW } from '../pipeline.constants';
@@ -56,51 +59,22 @@ export async function composeBook(
   return { full, redPct };
 }
 
-function clamp(v: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, v));
-}
-
-// 9 张页图（836×836 方形窗口，中心 = 槽位中心），顺序 cell-1~9
-export async function slicePages(full: Buffer, slots: Slot[]): Promise<Buffer[]> {
-  const half = PAGE_WINDOW / 2;
-  const max = TEMPLATE_SIZE - PAGE_WINDOW;
-  const sorted = [...slots].sort((a, b) => a.cell - b.cell);
+// 按 836 标准网格硬切 9 张页图（顺序 cell-1~9，先行后列）
+export async function slicePages(full: Buffer): Promise<Buffer[]> {
   const pages: Buffer[] = [];
-  for (const slot of sorted) {
-    const cx = slot.x + slot.w / 2;
-    const cy = slot.y + slot.h / 2;
-    const page = await sharp(full)
-      .extract({
-        left: clamp(Math.round(cx - half), 0, max),
-        top: clamp(Math.round(cy - half), 0, max),
-        width: PAGE_WINDOW,
-        height: PAGE_WINDOW,
-      })
-      .png()
-      .toBuffer();
-    pages.push(page);
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 3; col++) {
+      const page = await sharp(full)
+        .extract({
+          left: col * PAGE_WINDOW,
+          top: row * PAGE_WINDOW,
+          width: PAGE_WINDOW,
+          height: PAGE_WINDOW,
+        })
+        .png()
+        .toBuffer();
+      pages.push(page);
+    }
   }
   return pages;
-}
-
-// 老版客户端兼容图：9 张页图按 3×3 顺序拼回 2508×2508
-// （老客户端对整图硬切 836 后，每格恰好是一张完整设计页，零感知）
-export async function buildGridCompat(pages: Buffer[]): Promise<Buffer> {
-  if (pages.length !== 9) throw new Error(`页图数量应为 9，实际 ${pages.length}`);
-  const composites: sharp.OverlayOptions[] = pages.map((buf, i) => ({
-    input: buf,
-    left: (i % 3) * PAGE_WINDOW,
-    top: Math.floor(i / 3) * PAGE_WINDOW,
-  }));
-  return sharp({
-    create: {
-      width: TEMPLATE_SIZE,
-      height: TEMPLATE_SIZE,
-      channels: 3,
-      background: '#FFF9F2',
-    },
-  })
-    .composite(composites)
-    .png()
-    .toBuffer();
 }

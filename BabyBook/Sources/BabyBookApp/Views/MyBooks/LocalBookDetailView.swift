@@ -331,6 +331,16 @@ struct LocalBookDetailView: View {
                 }
                 let pdfURL = URL(fileURLWithPath: pdfPath)
 
+                // 把 PDF 路径写回元数据（新命名无法从整图路径推导，删除绘本时靠它清理）
+                LocalBookStore.shared.save(
+                    orderId: book.orderId,
+                    bookId: book.bookId,
+                    bookName: book.bookName,
+                    filePath: book.filePath,
+                    pdfFilePath: pdfPath,
+                    createTime: book.createTime
+                )
+
                 await MainActor.run {
                     pdfGenerated = true
                     isSavingPDF = false

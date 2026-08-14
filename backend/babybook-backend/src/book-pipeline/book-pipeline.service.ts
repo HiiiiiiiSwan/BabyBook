@@ -7,7 +7,7 @@ import { AiService } from '../ai/ai.service';
 import { resolveBookKey } from '../common/book-keys';
 import { removeWatermark } from './utils/watermark.util';
 import { checkGrid, cropCells, GridCheckResult } from './utils/grid-detect.util';
-import { composeBook, slicePages, buildGridCompat, SlotsFile } from './utils/compose.util';
+import { composeBook, slicePages, SlotsFile } from './utils/compose.util';
 import {
   bookDesignPath,
   bookSlotsPath,
@@ -154,12 +154,13 @@ export class BookPipelineService implements OnModuleInit {
 
       // ---- 阶段四：页图 + 老版兼容图 ----
       await progress(85);
-      const pages = await slicePages(full, slotsData.slots);
+      const pages = await slicePages(full);
       for (let i = 0; i < pages.length; i++) {
         await fs.promises.writeFile(path.join(outDir, `page-${i + 1}.png`), pages[i]);
       }
-      const compat = await buildGridCompat(pages);
-      await fs.promises.writeFile(path.join(outDir, 'grid-compat.png'), compat);
+      // 页图即设计稿 836 格硬切，故 compat 兼容图就是 full.png 本身
+      // （老客户端硬切 836 每格恰好一张完整设计页；曾用页图平铺拼回，槽位中心窗口错位已否决）
+      await fs.promises.writeFile(path.join(outDir, 'grid-compat.png'), full);
 
       // ---- 阶段五：产物 URL ----
       await progress(95);
