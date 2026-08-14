@@ -81,6 +81,7 @@ export function buildGridPrompt(bookKey: BookKey): string {
 ${GRID_CONTENT[bookKey]}
 
 【人物要求】（9 个格子必须是同一个宝宝）：
+- 口腔保真（最高优先级）：参考图2的宝宝是还没长牙的小婴儿，嘴巴里没有任何牙齿——微笑或张嘴时嘴里只能看到粉嫩的嘴唇和牙床，绝对禁止给宝宝画出白色牙齿、门牙或任何可见牙齿
 ${BOOK_STYLE[bookKey]}
 
 【禁止】：

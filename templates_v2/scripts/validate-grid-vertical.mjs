@@ -31,13 +31,15 @@ const TOL = 22, MIN_SCORE = 0.8;
 const BABIES = [
   { tag: 'baby1', path: path.join(PROJECT, 'templates/babyimage.png') },
   { tag: 'baby2', path: path.join(PROJECT, 'templates/babyimage2.png') },
+  // 真机验收宝宝（无牙，用于口腔保真回归验证）；仅在 --only=baby3 时参与
+  { tag: 'baby3', path: path.join(ROOT, 'preview/yuantu-baby3.png') },
 ];
 // --only=baby1 只跑指定宝宝；--tag=v4 自定义输出目录前缀（默认 v3）；
 // --book=dream_job 选择绘本内容 prompt（默认 self_intro，可选 color_recognition）
 const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').split('=')[1] || null;
 const RUN_TAG = (process.argv.find(a => a.startsWith('--tag=')) || '').split('=')[1] || 'v3';
 const BOOK = (process.argv.find(a => a.startsWith('--book=')) || '').split('=')[1] || 'self_intro';
-const babiesToRun = ONLY ? BABIES.filter(b => b.tag === ONLY) : BABIES;
+const babiesToRun = ONLY ? BABIES.filter(b => b.tag === ONLY) : BABIES.filter(b => b.tag !== 'baby3');
 const SIZE_CANDIDATES = ['1602x2328'];
 
 function loadApiKey() {
@@ -126,6 +128,7 @@ function buildPrompt(bookKey) {
 ${GRID_CONTENT[bookKey]}
 
 【人物要求】（9 个格子必须是同一个宝宝）：
+- 口腔保真（最高优先级）：参考图2的宝宝是还没长牙的小婴儿，嘴巴里没有任何牙齿——微笑或张嘴时嘴里只能看到粉嫩的嘴唇和牙床，绝对禁止给宝宝画出白色牙齿、门牙或任何可见牙齿
 ${BOOK_STYLE[bookKey]}
 
 【禁止】：
