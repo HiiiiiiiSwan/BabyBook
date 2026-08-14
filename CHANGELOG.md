@@ -18,6 +18,7 @@
   - **PDF 页与 compat 图错位重影**（根因：页图「槽位中心 836 窗口」以格内右半的照片槽为中心，左裁本格文字、右越界伸入邻格；compat 用错位窗口平铺拼回雪上加霜）→ **页图改为 836 标准网格硬切**（设计稿每格自包含，槽位 440×800 在格内），**grid-compat.png 直接复用 full.png**；`buildGridCompat` 函数删除。真机 full.png 实测新页图完美
   - **PDF 文件名 UUID 乱码串** → 改为 `书名-宝贝绘本-订单短码.pdf`（如 `认识颜色-宝贝绘本-B2C3C8F0.pdf`）；同步修复 CompleteView `filePath` 不再用 pdfPath 换后缀推导（指向已下载整图）、LocalBookDetailView 导出后把 pdfFilePath 写回元数据（防删除泄漏）
   - **color_recognition 格 9 只有大象没有宝宝**（AI 内容波动，与沙盒 cr7 同类；结构重试检不出内容问题）→ prompt 格 9 强化「最高优先级：必须先有宝宝，禁止只画大象」，后端与沙盒脚本同步
+- `perf` **产物下载提速 11 倍**（真机验收发现 2.0 回退：豆包 CDN→自家服务器 4.4Mbps 小水管 + PNG 体积大，整图 25s）：页图 PNG→JPEG q90（9 张 8MB→0.8MB）、grid-compat PNG→JPEG q88（8.5MB→0.73MB，2508 原尺寸）、full.png 仅留档母版经 `?variant=full` 调试取用；客户端总下载量 16.5MB→1.53MB，等待 ~40s→~4s；**iOS 零改动**（URL 路径不变，UIImage/PDFKit 按数据内容解码与格式无关）；真机 full.png 实测 JPEG 文字锐利无可见损失
 
 ### 2026-08-14
 

@@ -10,7 +10,12 @@
 //   （voronoi 中点切分更早否决：三列宽差 1023/830/655，均分拼回会拉伸变形 28%）
 
 import sharp from 'sharp';
-import { TEMPLATE_SIZE, PAGE_WINDOW } from '../pipeline.constants';
+import {
+  TEMPLATE_SIZE,
+  PAGE_WINDOW,
+  PAGE_JPEG_QUALITY,
+  COMPAT_JPEG_QUALITY,
+} from '../pipeline.constants';
 
 export interface Slot {
   cell: number;
@@ -59,7 +64,8 @@ export async function composeBook(
   return { full, redPct };
 }
 
-// 按 836 标准网格硬切 9 张页图（顺序 cell-1~9，先行后列）
+// 按 836 标准网格硬切 9 张页图（顺序 cell-1~9，先行后列），输出 JPEG q90
+// （PDF/打印质量足够，单张 ~200KB vs PNG ~900KB——服务器带宽小，下载提速 4 倍）
 export async function slicePages(full: Buffer): Promise<Buffer[]> {
   const pages: Buffer[] = [];
   for (let row = 0; row < 3; row++) {
@@ -71,10 +77,16 @@ export async function slicePages(full: Buffer): Promise<Buffer[]> {
           width: PAGE_WINDOW,
           height: PAGE_WINDOW,
         })
-        .png()
+        .jpeg({ quality: PAGE_JPEG_QUALITY })
         .toBuffer();
       pages.push(page);
     }
   }
   return pages;
+}
+
+// 老版客户端兼容图 = full.png 的 JPEG q88 重编码（2508 原尺寸，~2MB vs PNG 8.5MB）
+// 老客户端硬切 836 每格恰好一张完整设计页；新客户端展示/保存相册也用它
+export async function buildCompatJpeg(full: Buffer): Promise<Buffer> {
+  return sharp(full).jpeg({ quality: COMPAT_JPEG_QUALITY }).toBuffer();
 }

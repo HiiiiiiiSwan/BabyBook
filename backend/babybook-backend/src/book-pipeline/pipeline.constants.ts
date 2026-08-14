@@ -26,9 +26,14 @@ export const MAX_STRUCT_RETRY = 2;
 export const PILL = { x: 1288, y: 2148, w: 264, h: 122 } as const;
 export const WATERMARK_FEATHER = 10;
 
-// 设计稿（2508×2508）与页图方形窗口（836 = 2508/3，槽位中心居中裁切）
+// 设计稿（2508×2508）与页图网格（836 = 2508/3，按标准网格硬切）
 export const TEMPLATE_SIZE = 2508;
 export const PAGE_WINDOW = TEMPLATE_SIZE / 3;
+
+// 产物 JPEG 质量（服务器上行带宽 ~4.4Mbps，PNG 整图 8.5MB 下载 25s 不可接受：
+// 页图 q90 各 ~200KB 供 PDF/打印；compat q88 ~2MB 供展示与保存相册；full.png 仅留档母版）
+export const PAGE_JPEG_QUALITY = 90;
+export const COMPAT_JPEG_QUALITY = 88;
 
 // 合成自检：残留纯红像素占比告警阈值（%，超过说明有槽位没贴上）
 export const RED_WARN_PCT = 0.5;

@@ -8,8 +8,8 @@ import { OrderStatus } from '../common/enums';
 
 /**
  * 绘本服务（模板 v2）
- * 产物 = 本地文件（uploads/books/{orderId}/full.png + grid-compat.png + page-1~9.png），
- * 保留 BOOKS_RETENTION_HOURS 小时后由 BookPipelineService 的 Cron 清理，过期返回 404。
+ * 产物 = 本地文件（uploads/books/{orderId}/：full.png 母版留档 + grid-compat.jpg +
+ * page-1~9.jpg），保留 BOOKS_RETENTION_HOURS 小时后由 BookPipelineService 的 Cron 清理，过期返回 404。
  */
 @Injectable()
 export class BookService {
@@ -58,22 +58,22 @@ export class BookService {
 
   /**
    * 读取绘本整图
-   * variant=compat（默认）：grid-compat.png（9 页方形图均分拼回，老客户端均分硬切兼容）
-   * variant=full：full.png（设计稿合成整图，新客户端展示用）
+   * variant=compat（默认）：grid-compat.jpg（2508 JPEG q88，展示/保存相册/老客户端硬切）
+   * variant=full：full.png（PNG 母版，调试用，客户端一般不需要）
    */
   async getBookImage(orderId: string, variant: string = 'compat'): Promise<Buffer> {
-    const filename = variant === 'full' ? 'full.png' : 'grid-compat.png';
+    const filename = variant === 'full' ? 'full.png' : 'grid-compat.jpg';
     return this.readArtifact(orderId, filename);
   }
 
   /**
-   * 读取单页图（n ∈ 1..9）
+   * 读取单页图（n ∈ 1..9），JPEG q90
    */
   async getBookPage(orderId: string, n: number): Promise<Buffer> {
     if (!Number.isInteger(n) || n < 1 || n > 9) {
       throw new NotFoundException('页码无效（1~9）');
     }
-    return this.readArtifact(orderId, `page-${n}.png`);
+    return this.readArtifact(orderId, `page-${n}.jpg`);
   }
 
   /**

@@ -48,8 +48,10 @@ export class BookController {
       }
 
       const imageBuffer = await this.bookService.getBookImage(orderId, variant);
-      res.setHeader('Content-Type', 'image/png');
-      res.setHeader('Content-Disposition', `attachment; filename="book_${orderId}.png"`);
+      // variant=full 返回 PNG 母版，默认 compat 返回 JPEG
+      const isPng = variant === 'full';
+      res.setHeader('Content-Type', isPng ? 'image/png' : 'image/jpeg');
+      res.setHeader('Content-Disposition', `attachment; filename="book_${orderId}.${isPng ? 'png' : 'jpg'}"`);
       res.setHeader('Cache-Control', 'private, max-age=3600');
       res.send(imageBuffer);
     } catch (error) {
@@ -73,8 +75,8 @@ export class BookController {
       }
 
       const pageBuffer = await this.bookService.getBookPage(orderId, parseInt(n, 10));
-      res.setHeader('Content-Type', 'image/png');
-      res.setHeader('Content-Disposition', `attachment; filename="book_${orderId}_page_${n}.png"`);
+      res.setHeader('Content-Type', 'image/jpeg');
+      res.setHeader('Content-Disposition', `attachment; filename="book_${orderId}_page_${n}.jpg"`);
       res.setHeader('Cache-Control', 'private, max-age=3600');
       res.send(pageBuffer);
     } catch (error) {

@@ -7,7 +7,7 @@ import { AiService } from '../ai/ai.service';
 import { resolveBookKey } from '../common/book-keys';
 import { removeWatermark } from './utils/watermark.util';
 import { checkGrid, cropCells, GridCheckResult } from './utils/grid-detect.util';
-import { composeBook, slicePages, SlotsFile } from './utils/compose.util';
+import { composeBook, slicePages, buildCompatJpeg, SlotsFile } from './utils/compose.util';
 import {
   bookDesignPath,
   bookSlotsPath,
@@ -78,9 +78,12 @@ export class BookPipelineService implements OnModuleInit {
    * 按命名约定派生产物 URL（DTO 层在 COMPLETED 时调用）
    */
   buildArtifactUrls(orderId: string): PipelineArtifactUrls {
+    // resultUrl 与 fullImageUrl 同指 grid-compat.jpg（2508 JPEG q88 ~2MB）：
+    // 老客户端硬切 836 兼容，新客户端展示/保存相册也够用；?variant=full 的 PNG 母版仅留作调试
+    const imageUrl = `${this.baseUrl}/api/book/${orderId}/image`;
     return {
-      resultUrl: `${this.baseUrl}/api/book/${orderId}/image`,
-      fullImageUrl: `${this.baseUrl}/api/book/${orderId}/image?variant=full`,
+      resultUrl: imageUrl,
+      fullImageUrl: imageUrl,
       pageUrls: Array.from({ length: 9 }, (_, i) => `${this.baseUrl}/api/book/${orderId}/page/${i + 1}`),
     };
   }
@@ -156,11 +159,12 @@ export class BookPipelineService implements OnModuleInit {
       await progress(85);
       const pages = await slicePages(full);
       for (let i = 0; i < pages.length; i++) {
-        await fs.promises.writeFile(path.join(outDir, `page-${i + 1}.png`), pages[i]);
+        await fs.promises.writeFile(path.join(outDir, `page-${i + 1}.jpg`), pages[i]);
       }
-      // 页图即设计稿 836 格硬切，故 compat 兼容图就是 full.png 本身
-      // （老客户端硬切 836 每格恰好一张完整设计页；曾用页图平铺拼回，槽位中心窗口错位已否决）
-      await fs.promises.writeFile(path.join(outDir, 'grid-compat.png'), full);
+      // compat 兼容图 = full 的 JPEG 重编码（页图即 836 格硬切，老客户端硬切恰好每格一页；
+      // JPEG q88 ~2MB vs PNG 8.5MB——服务器上行 ~4.4Mbps，下载 25s→5s）
+      const compat = await buildCompatJpeg(full);
+      await fs.promises.writeFile(path.join(outDir, 'grid-compat.jpg'), compat);
 
       // ---- 阶段五：产物 URL ----
       await progress(95);
