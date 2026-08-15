@@ -109,9 +109,9 @@ enum FaceDetectionError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidImage:
-            return "无法读取图片数据"
+            return String(localized: "无法读取图片数据")
         case .visionFrameworkUnavailable:
-            return "人脸检测功能暂不可用"
+            return String(localized: "人脸检测功能暂不可用")
         }
     }
 }

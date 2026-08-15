@@ -64,6 +64,7 @@ struct CompleteView: View {
                         .foregroundColor(Color(hex: "#222222"))
                 }
             }
+            .hideGlassBackground()
         }
         #endif
         .onAppear {
@@ -385,14 +386,14 @@ struct CompleteView: View {
                 await saveImageToPhotos(image: image, imageData: imageData)
             } catch {
                 await MainActor.run {
-                    errorMessage = "保存失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "保存失败: \(error.localizedDescription)")
                     showError = true
                     isSavingToPhotos = false
                 }
             }
         }
         #else
-        errorMessage = "保存绘本图片仅在 iOS 平台可用"
+        errorMessage = String(localized: "保存绘本图片仅在 iOS 平台可用")
         showError = true
         #endif
     }
@@ -462,14 +463,14 @@ struct CompleteView: View {
                 }
             } catch {
                 await MainActor.run {
-                    errorMessage = "PDF 保存失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "PDF 保存失败: \(error.localizedDescription)")
                     showError = true
                     isSavingPDF = false
                 }
             }
         }
         #else
-        errorMessage = "PDF 保存仅在 iOS 平台可用"
+        errorMessage = String(localized: "PDF 保存仅在 iOS 平台可用")
         showError = true
         #endif
     }
@@ -501,11 +502,11 @@ struct CompleteView: View {
                     downloadedImage = image
                     isSavingToPhotos = false
                     downloadSuccess = true
-                    saveSuccessMessage = "绘本已保存到相册"
+                    saveSuccessMessage = String(localized: "绘本已保存到相册")
                 }
             } catch {
                 await MainActor.run {
-                    errorMessage = "保存到相册失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "保存到相册失败: \(error.localizedDescription)")
                     showError = true
                     isSavingToPhotos = false
                 }
@@ -534,7 +535,7 @@ struct CompleteView: View {
         @unknown default:
             await MainActor.run {
                 isSavingToPhotos = false
-                errorMessage = "无法访问相册"
+                errorMessage = String(localized: "无法访问相册")
                 showError = true
             }
         }

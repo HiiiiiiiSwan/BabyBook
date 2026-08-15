@@ -60,7 +60,7 @@ struct PaymentView: View {
                 status: "FAILED",
                 createdAt: order.createdAt,
                 updatedAt: order.updatedAt
-            ), taskErrorMessage: "支付成功但服务器连接异常，请添加客服微信协助处理")
+            ), taskErrorMessage: String(localized: "支付成功但服务器连接异常，请添加客服微信协助处理"))
         }
         .alert("支付失败", isPresented: $showError) {
             Button("我知道了", role: .cancel) {}
@@ -366,7 +366,7 @@ struct PaymentView: View {
         }
 
         // 如果循环结束仍未确认，抛出错误
-        throw PaymentError.verificationFailed("生成任务创建超时，请稍后重试")
+        throw PaymentError.verificationFailed(String(localized: "生成任务创建超时，请稍后重试"))
     }
 }
 

@@ -163,9 +163,9 @@ struct UploadSheetView: View {
                     #endif
                     simulateFaceDetection()
                 case .success(nil):
-                    errorMessage = "无法读取图片"; showError = true; isAnalyzing = false
+                    errorMessage = String(localized: "无法读取图片"); showError = true; isAnalyzing = false
                 case .failure(let error):
-                    errorMessage = "加载失败: \(error.localizedDescription)"; showError = true; isAnalyzing = false
+                    errorMessage = String(localized: "加载失败: \(error.localizedDescription)"); showError = true; isAnalyzing = false
                 }
             }
         }
@@ -179,7 +179,7 @@ struct UploadSheetView: View {
 }
 
 struct CheckItem: View {
-    let text: String
+    let text: LocalizedStringKey  // LocalizedStringKey 使 Text(text) 自动查 String Catalog 翻译
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "checkmark.circle.fill")

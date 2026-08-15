@@ -1,0 +1,10 @@
+/* English localization strings (BabyBook / StoryStar) */
+
+// App 桌面显示名（避开 baby/kids/child 等词，防止审核误判为面向儿童）
+"CFBundleDisplayName" = "StoryStar";
+
+// 系统权限弹窗文案
+"NSCameraUsageDescription" = "Camera access is needed to take a photo for creating your personalized book.";
+"NSPhotoLibraryUsageDescription" = "Photo library access is needed to choose a photo for creating your personalized book.";
+"NSPhotoLibraryAddUsageDescription" = "Photo library access is needed to save your book images so you can view and share them anytime.";
+"NSLocalNetworkUsageDescription" = "Local network access is needed to connect to the server for uploading photos and creating your book.";

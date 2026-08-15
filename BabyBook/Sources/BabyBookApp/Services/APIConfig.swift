@@ -122,19 +122,19 @@ enum APIError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidURL:
-            return "无效的 URL"
+            return String(localized: "无效的 URL")
         case .invalidResponse:
-            return "无效的响应"
+            return String(localized: "无效的响应")
         case .httpError(let code, let message):
-            return "HTTP 错误 \(code): \(message)"
+            return String(localized: "HTTP 错误 \(code): \(message)")
         case .decodingError(let error):
-            return "数据解析失败: \(error.localizedDescription)"
+            return String(localized: "数据解析失败: \(error.localizedDescription)")
         case .networkError(let error):
-            return "网络错误: \(error.localizedDescription)"
+            return String(localized: "网络错误: \(error.localizedDescription)")
         case .noData:
-            return "没有返回数据"
+            return String(localized: "没有返回数据")
         case .serverError(let message):
-            return "服务器错误: \(message)"
+            return String(localized: "服务器错误: \(message)")
         }
     }
 }

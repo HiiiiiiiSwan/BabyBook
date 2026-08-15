@@ -176,17 +176,17 @@ struct ContentView: View {
     // MARK: - 恢复弹窗状态（根据订单状态动态调整文案和路由）
     private var restoredAlertTitle: String {
         switch restoredOrder?.status {
-        case "FAILED": return "绘本生成失败"
-        case "SUCCESS": return "绘本已生成"
-        default: return "绘本生成中"
+        case "FAILED": return String(localized: "绘本生成失败")
+        case "SUCCESS": return String(localized: "绘本已生成")
+        default: return String(localized: "绘本生成中")
         }
     }
 
     private var restoredAlertMessage: String {
         switch restoredOrder?.status {
-        case "FAILED": return "您的绘本生成失败，点击查看详情并联系客服"
-        case "SUCCESS": return "您的绘本已生成完成，点击查看"
-        default: return "检测到有未完成的绘本，点击可查看最新进展"
+        case "FAILED": return String(localized: "您的绘本生成失败，点击查看详情并联系客服")
+        case "SUCCESS": return String(localized: "您的绘本已生成完成，点击查看")
+        default: return String(localized: "检测到有未完成的绘本，点击可查看最新进展")
         }
     }
 

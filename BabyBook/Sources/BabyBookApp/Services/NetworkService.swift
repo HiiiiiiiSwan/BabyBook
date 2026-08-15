@@ -78,7 +78,7 @@ class NetworkService {
 
         // 检查 HTTP 状态码
         guard (200...299).contains(httpResponse.statusCode) else {
-            let errorMessage = String(data: data, encoding: .utf8) ?? "未知错误"
+            let errorMessage = String(data: data, encoding: .utf8) ?? String(localized: "未知错误")
             throw APIError.httpError(httpResponse.statusCode, errorMessage)
         }
 

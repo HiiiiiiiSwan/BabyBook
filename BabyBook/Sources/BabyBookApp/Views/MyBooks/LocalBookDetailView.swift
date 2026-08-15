@@ -55,6 +55,7 @@ struct LocalBookDetailView: View {
                         .foregroundColor(Color(hex: "#222222"))
                 }
             }
+            .hideGlassBackground()
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button(role: .destructive, action: { showDeleteAlert = true }) {
@@ -66,6 +67,7 @@ struct LocalBookDetailView: View {
                         .foregroundColor(Color(hex: "#222222"))
                 }
             }
+            .hideGlassBackground()
         }
         #endif
         .alert("删除绘本", isPresented: $showDeleteAlert) {
@@ -262,7 +264,7 @@ struct LocalBookDetailView: View {
     // MARK: - 格式化日期
     private func formatDate(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy年MM月dd日 HH:mm"
+        formatter.dateFormat = String(localized: "yyyy年MM月dd日 HH:mm")
         return formatter.string(from: date)
     }
 
@@ -274,7 +276,7 @@ struct LocalBookDetailView: View {
         Task {
             guard let image = loadBookImage() else {
                 await MainActor.run {
-                    errorMessage = "绘本图片加载失败"
+                    errorMessage = String(localized: "绘本图片加载失败")
                     showError = true
                     isSavingToPhotos = false
                 }
@@ -283,7 +285,7 @@ struct LocalBookDetailView: View {
 
             guard let imageData = image.jpegData(compressionQuality: 1.0) else {
                 await MainActor.run {
-                    errorMessage = "图片数据转换失败"
+                    errorMessage = String(localized: "图片数据转换失败")
                     showError = true
                     isSavingToPhotos = false
                 }
@@ -293,7 +295,7 @@ struct LocalBookDetailView: View {
             await saveImageToPhotos(image: image, imageData: imageData)
         }
         #else
-        errorMessage = "保存绘本图片仅在 iOS 平台可用"
+        errorMessage = String(localized: "保存绘本图片仅在 iOS 平台可用")
         showError = true
         #endif
     }
@@ -317,7 +319,7 @@ struct LocalBookDetailView: View {
                     // 旧数据回退：整图 3×3 均分硬切
                     guard let image = loadBookImage() else {
                         await MainActor.run {
-                            errorMessage = "绘本图片加载失败"
+                            errorMessage = String(localized: "绘本图片加载失败")
                             showError = true
                             isSavingPDF = false
                         }
@@ -349,14 +351,14 @@ struct LocalBookDetailView: View {
                 }
             } catch {
                 await MainActor.run {
-                    errorMessage = "PDF 保存失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "PDF 保存失败: \(error.localizedDescription)")
                     showError = true
                     isSavingPDF = false
                 }
             }
         }
         #else
-        errorMessage = "PDF 保存仅在 iOS 平台可用"
+        errorMessage = String(localized: "PDF 保存仅在 iOS 平台可用")
         showError = true
         #endif
     }
@@ -380,7 +382,7 @@ struct LocalBookDetailView: View {
                 }
             } catch {
                 await MainActor.run {
-                    errorMessage = "保存到相册失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "保存到相册失败: \(error.localizedDescription)")
                     showError = true
                     isSavingToPhotos = false
                 }
@@ -406,7 +408,7 @@ struct LocalBookDetailView: View {
         @unknown default:
             await MainActor.run {
                 isSavingToPhotos = false
-                errorMessage = "无法访问相册"
+                errorMessage = String(localized: "无法访问相册")
                 showError = true
             }
         }

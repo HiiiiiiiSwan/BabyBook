@@ -81,7 +81,7 @@ class PDFService {
             .replacingOccurrences(of: "《", with: "")
             .replacingOccurrences(of: "》", with: "")
         let orderShortCode = String(orderId.replacingOccurrences(of: "-", with: "").prefix(8)).uppercased()
-        let fileName = "\(safeBookName)-宝贝绘本-\(orderShortCode).pdf"
+        let fileName = String(localized: "\(safeBookName)-宝贝绘本-\(orderShortCode).pdf")
         guard let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
             throw PDFError.saveFailed
         }
@@ -130,7 +130,7 @@ class PDFService {
             .font: UIFont.systemFont(ofSize: 16),
             .foregroundColor: UIColor(hex: "#666666")
         ]
-        let subtitleString = NSAttributedString(string: "专属定制绘本", attributes: subtitleAttributes)
+        let subtitleString = NSAttributedString(string: String(localized: "专属定制绘本"), attributes: subtitleAttributes)
         let subtitleSize = subtitleString.size()
         subtitleString.draw(at: CGPoint(x: (pageSize.width - subtitleSize.width) / 2, y: 150))
 
@@ -183,7 +183,7 @@ class PDFService {
             .font: UIFont.systemFont(ofSize: 24, weight: .bold),
             .foregroundColor: UIColor(hex: "#222222")
         ]
-        let thanksString = NSAttributedString(string: "谢谢阅读！", attributes: thanksAttributes)
+        let thanksString = NSAttributedString(string: String(localized: "谢谢阅读！"), attributes: thanksAttributes)
         let thanksSize = thanksString.size()
         thanksString.draw(at: CGPoint(x: (pageSize.width - thanksSize.width) / 2, y: pageSize.height / 2 - 20))
 
@@ -192,7 +192,7 @@ class PDFService {
             .font: UIFont.systemFont(ofSize: 14),
             .foregroundColor: UIColor(hex: "#999999")
         ]
-        let appString = NSAttributedString(string: "BabyBook · 宝贝绘本", attributes: appAttributes)
+        let appString = NSAttributedString(string: String(localized: "BabyBook · 宝贝绘本"), attributes: appAttributes)
         let appSize = appString.size()
         appString.draw(at: CGPoint(x: (pageSize.width - appSize.width) / 2, y: pageSize.height - 80))
     }
@@ -207,9 +207,9 @@ enum PDFError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .saveFailed:
-            return "PDF 保存失败"
+            return String(localized: "PDF 保存失败")
         case .imageProcessingFailed:
-            return "图片处理失败"
+            return String(localized: "图片处理失败")
         }
     }
 }

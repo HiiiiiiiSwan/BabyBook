@@ -132,7 +132,7 @@ struct UploadPhotoView: View {
                         status: "FAILED",
                         createdAt: order.createdAt,
                         updatedAt: order.updatedAt
-                    ), taskErrorMessage: "支付成功但服务器连接异常，请添加客服微信协助处理")
+                    ), taskErrorMessage: String(localized: "支付成功但服务器连接异常，请添加客服微信协助处理"))
                 }
             }
             .alert("提示", isPresented: $showError) {
@@ -338,13 +338,13 @@ struct UploadPhotoView: View {
                     faceDetected = true
                     uploadImageAndCreateOrder()
                 case .noFaceDetected:
-                    faceDetectionErrorMessage = "未检测到人脸，请上传正脸清晰照片"
+                    faceDetectionErrorMessage = String(localized: "未检测到人脸，请上传正脸清晰照片")
                     showFaceDetectionError = true
                 case .multipleFacesDetected(let count):
-                    faceDetectionErrorMessage = "检测到 \(count) 张人脸，请只上传1张照片"
+                    faceDetectionErrorMessage = String(localized: "检测到 \(count) 张人脸，请只上传1张照片")
                     showFaceDetectionError = true
                 case .failed(let error):
-                    faceDetectionErrorMessage = "人脸检测失败: \(error.localizedDescription)"
+                    faceDetectionErrorMessage = String(localized: "人脸检测失败: \(error.localizedDescription)")
                     showFaceDetectionError = true
                 }
             }
@@ -363,7 +363,7 @@ struct UploadPhotoView: View {
         case .authorized:
             showCamera = true
         case .denied, .restricted:
-            permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
+            permissionAlertMessage = String(localized: "需要访问相机才能拍摄照片，请在设置中开启权限")
             showPermissionAlert = true
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { granted in
@@ -371,7 +371,7 @@ struct UploadPhotoView: View {
                     if granted {
                         showCamera = true
                     } else {
-                        permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
+                        permissionAlertMessage = String(localized: "需要访问相机才能拍摄照片，请在设置中开启权限")
                         showPermissionAlert = true
                     }
                 }
@@ -397,9 +397,9 @@ struct UploadPhotoView: View {
                     #endif
                     performFaceDetection()
                 case .success(nil):
-                    errorMessage = "无法读取图片"; showError = true; isAnalyzing = false
+                    errorMessage = String(localized: "无法读取图片"); showError = true; isAnalyzing = false
                 case .failure(let error):
-                    errorMessage = "加载失败: \(error.localizedDescription)"; showError = true; isAnalyzing = false
+                    errorMessage = String(localized: "加载失败: \(error.localizedDescription)"); showError = true; isAnalyzing = false
                 }
             }
         }
@@ -435,7 +435,7 @@ struct UploadPhotoView: View {
                 #endif
             } catch {
                 await MainActor.run {
-                    errorMessage = "图片上传失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "图片上传失败: \(error.localizedDescription)")
                     showError = true
                     isUploadingImage = false
                 }
@@ -449,11 +449,11 @@ struct UploadPhotoView: View {
 
     private var overlayMessage: String {
         if isUploadingImage {
-            return "正在上传照片..."
+            return String(localized: "正在上传照片...")
         } else if isCreatingOrder {
-            return "正在创建订单..."
+            return String(localized: "正在创建订单...")
         } else if isProcessingPayment {
-            return "正在唤起支付..."
+            return String(localized: "正在唤起支付...")
         }
         return ""
     }
@@ -505,7 +505,7 @@ struct UploadPhotoView: View {
                 #endif
             } catch {
                 await MainActor.run {
-                    errorMessage = "创建订单失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "创建订单失败: \(error.localizedDescription)")
                     showError = true
                     isCreatingOrder = false
                 }

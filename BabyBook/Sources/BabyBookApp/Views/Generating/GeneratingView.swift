@@ -16,7 +16,7 @@ struct GeneratingView: View {
     @StateObject private var statusManager = OrderStatusManager.shared
     @State private var navigateToComplete = false
     @State private var navigateToFailureResult = false
-    @State private var statusText = "绘本创作中..."
+    @State private var statusText = String(localized: "绘本创作中...")
     @State private var remainingSeconds = 60
     @State private var timer: Timer?
     @State private var showToast = false
@@ -71,13 +71,7 @@ struct GeneratingView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text("正在生成专属绘本")
-                    .font(.system(size: 18, weight: .bold))
-                    .foregroundColor(Color(hex: "#222222"))
-            }
-        }
+        // 顶部导航标题已移除（中英文都不显示，页面内大标题已足够表达状态）
         .navigationDestination(isPresented: $navigateToComplete) {
             #if canImport(UIKit)
             CompleteView(book: book, order: order, task: statusManager.currentTask, preloadedImage: preloadedImage)
@@ -369,7 +363,7 @@ struct GeneratingView: View {
         // 模拟器环境：模拟生成过程，5秒后自动完成并保存绘本
         #if targetEnvironment(simulator)
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            statusText = "生成完成！"
+            statusText = String(localized: "生成完成！")
             timer?.invalidate()
             Task {
                 await self.saveSimulatedGeneratedBook()
@@ -461,7 +455,7 @@ struct GeneratingView: View {
             // 网络异常：暂停 AI 生图阶段进度，停在当前位置
             pausePollingProgressAnimation()
         } else if statusManager.pollingFailureCount > 0 {
-            showNetworkToast("网络开小差了，正在重试…")
+            showNetworkToast(String(localized: "网络开小差了，正在重试…"))
             pausePollingProgressAnimation()
         } else {
             hideNetworkToast()
@@ -559,7 +553,7 @@ struct GeneratingView: View {
         statusManager.stopPolling()
         stopPollingProgressAnimation()
         showToast = false
-        failureErrorMessage = "生成超时，请检查网络后重试"
+        failureErrorMessage = String(localized: "生成超时，请检查网络后重试")
         navigateToFailureResult = true
     }
 
@@ -587,7 +581,7 @@ struct GeneratingView: View {
                     print("[生成耗时] 后端任务 COMPLETED，总耗时 \(String(format: "%.1f", total)) 秒，未到达 89%")
                 }
             }
-            statusText = "创作完成 正在呈现…"
+            statusText = String(localized: "创作完成 正在呈现…")
             timer?.invalidate()
             statusManager.stopPolling()
             hideNetworkToast()
@@ -610,11 +604,11 @@ struct GeneratingView: View {
             print("[生成页-状态] 任务状态 FAILED，开始核实订单最终状态")
             handleTaskFailed(task: task)
         case "RUNNING":
-            statusText = "绘本创作中..."
+            statusText = String(localized: "绘本创作中...")
             // 用后端真实进度抬升前端进度地板（前端只会更高，不会被拉低）
             liftPollingProgressFloor(to: task.progress)
         case "PENDING":
-            statusText = "排队中，即将开始..."
+            statusText = String(localized: "排队中，即将开始...")
             liftPollingProgressFloor(to: task.progress)
         default:
             print("[生成页-状态] 未知任务状态: \(task.status)")
@@ -649,7 +643,7 @@ struct GeneratingView: View {
             await MainActor.run {
                 if orderStatus == "FAILED" {
                     // 订单确认最终失败，跳失败结果页
-                    statusText = "生成失败"
+                    statusText = String(localized: "生成失败")
                     timer?.invalidate()
                     statusManager.stopPolling()
                     stopPollingProgressAnimation()
@@ -662,7 +656,7 @@ struct GeneratingView: View {
             if orderStatus != "FAILED" {
                 // 订单仍在生成中（后端每 2 分钟自动重试一次），留在本页，
                 // 延迟后恢复轮询等待，避免任务仍为 FAILED 时高频重复请求
-                await MainActor.run { statusText = "正在重新生成..." }
+                await MainActor.run { statusText = String(localized: "正在重新生成...") }
                 await resumePollingAfterRetryDelay()
             }
         }
@@ -693,7 +687,7 @@ struct GeneratingView: View {
     /// 页图：pageUrls 存在且为 9 张时并发下载（PDF 用）；否则返回空数组（PDF 回退均分切整图）。
     private func downloadBookArtifacts(task: BackendTask) async throws -> (imageData: Data, pageImages: [Data]) {
         guard let fullUrl = task.fullImageUrl ?? task.resultUrl else {
-            throw NSError(domain: "BabyBook", code: -1, userInfo: [NSLocalizedDescriptionKey: "任务结果为空"])
+            throw NSError(domain: "BabyBook", code: -1, userInfo: [NSLocalizedDescriptionKey: String(localized: "任务结果为空")])
         }
         let imageData = try await NetworkService.shared.downloadFile(from: fullUrl)
         guard !Task.isCancelled else { throw CancellationError() }
@@ -727,14 +721,14 @@ struct GeneratingView: View {
         guard let task = statusManager.currentTask,
               (task.fullImageUrl ?? task.resultUrl) != nil else {
             await MainActor.run {
-                failureErrorMessage = "任务结果为空"
+                failureErrorMessage = String(localized: "任务结果为空")
                 navigateToFailureResult = true
             }
             return
         }
 
         await MainActor.run {
-            statusText = "创作完成 正在呈现…"
+            statusText = String(localized: "创作完成 正在呈现…")
         }
 
         do {
@@ -759,8 +753,8 @@ struct GeneratingView: View {
             await MainActor.run {
                 // 下载失败：暂停进度，进度停在当前位置
                 pauseFinalizingProgressAnimation()
-                statusText = "创作完成 正在呈现…"
-                showNetworkToast("网络开小差了，正在重试...")
+                statusText = String(localized: "创作完成 正在呈现…")
+                showNetworkToast(String(localized: "网络开小差了，正在重试..."))
             }
             await retryDownloadAndPreload(error: error)
         }
@@ -791,8 +785,8 @@ struct GeneratingView: View {
 
         // 显示重试提示，等待期间进度保持暂停
         await MainActor.run {
-            statusText = "创作完成 正在呈现…"
-            showNetworkToast("网络开小差了，正在重试...")
+            statusText = String(localized: "创作完成 正在呈现…")
+            showNetworkToast(String(localized: "网络开小差了，正在重试..."))
         }
 
         // 等待递增间隔（若期间网络恢复，会被立刻打断，尽早重试）
@@ -804,7 +798,7 @@ struct GeneratingView: View {
         guard let task = statusManager.currentTask,
               (task.fullImageUrl ?? task.resultUrl) != nil else {
             await MainActor.run {
-                failureErrorMessage = "任务结果为空"
+                failureErrorMessage = String(localized: "任务结果为空")
                 navigateToFailureResult = true
                 hideNetworkToast()
             }
@@ -897,7 +891,7 @@ struct GeneratingView: View {
         guard !Task.isCancelled else { return }
 
         await MainActor.run {
-            statusText = "生成完成！"
+            statusText = String(localized: "生成完成！")
             #if canImport(UIKit)
             self.preloadedImage = loadedImage
             #endif
@@ -962,7 +956,7 @@ struct GeneratingView: View {
         } catch {
             print("模拟器保存绘本失败: \(error)")
             await MainActor.run {
-                failureErrorMessage = "模拟器保存绘本失败"
+                failureErrorMessage = String(localized: "模拟器保存绘本失败")
                 navigateToFailureResult = true
             }
         }

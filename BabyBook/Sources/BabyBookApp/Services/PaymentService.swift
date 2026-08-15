@@ -151,7 +151,7 @@ class PaymentService: ObservableObject {
     /// 清理旧交易后重试购买；超过重试上限则抛出可提示用户的错误。
     private func retryPurchaseAfterCleanup(bookId: String, orderId: String, attempt: Int) async throws -> Transaction {
         guard attempt < 3 else {
-            throw PaymentError.paidButServerError("支付交易异常，请稍后重试或联系客服")
+            throw PaymentError.paidButServerError(String(localized: "支付交易异常，请稍后重试或联系客服"))
         }
         return try await purchase(bookId: bookId, orderId: orderId, attempt: attempt + 1)
     }
@@ -187,11 +187,11 @@ class PaymentService: ObservableObject {
             )
 
             guard response.success else {
-                throw PaymentError.paidButServerError(response.errorMessage ?? "支付验证失败")
+                throw PaymentError.paidButServerError(response.errorMessage ?? String(localized: "支付验证失败"))
             }
         } catch is APIError, is URLError {
             // Apple 已扣款（模拟器视为已扣款），但后端网络异常
-            throw PaymentError.paidButServerError("服务器连接异常，请稍后重试或联系客服")
+            throw PaymentError.paidButServerError(String(localized: "服务器连接异常，请稍后重试或联系客服"))
         }
         #else
         // 真机环境：使用从 VerificationResult 提取的 JWS 收据
@@ -206,7 +206,7 @@ class PaymentService: ObservableObject {
             )
 
             guard response.success else {
-                throw PaymentError.paidButServerError(response.errorMessage ?? "支付验证失败")
+                throw PaymentError.paidButServerError(response.errorMessage ?? String(localized: "支付验证失败"))
             }
         } catch let error as APIError {
             // Apple 已扣款，但后端返回错误：打印真实原因以定位（401/400/500 等）
@@ -218,10 +218,10 @@ class PaymentService: ObservableObject {
                body.contains("重复") || body.contains("已完成支付") || body.contains("状态不正确") {
                 throw PaymentError.paidButServerError(body)
             }
-            throw PaymentError.paidButServerError("服务器连接异常，请稍后重试或联系客服")
+            throw PaymentError.paidButServerError(String(localized: "服务器连接异常，请稍后重试或联系客服"))
         } catch let error as URLError {
             print("[支付验证失败-网络错误] code=\(error.code.rawValue) \(error.localizedDescription)")
-            throw PaymentError.paidButServerError("服务器连接异常，请稍后重试或联系客服")
+            throw PaymentError.paidButServerError(String(localized: "服务器连接异常，请稍后重试或联系客服"))
         }
         #endif
         #endif
@@ -322,19 +322,19 @@ enum PaymentError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .productNotFound:
-            return "产品未找到"
+            return String(localized: "产品未找到")
         case .productNotConsumable:
-            return "商品类型配置错误，请稍后再试"
+            return String(localized: "商品类型配置错误，请稍后再试")
         case .userCancelled:
-            return "用户取消支付"
+            return String(localized: "用户取消支付")
         case .pending:
-            return "支付等待中"
+            return String(localized: "支付等待中")
         case .unknown:
-            return "未知错误"
+            return String(localized: "未知错误")
         case .verificationFailed(let message):
-            return "验证失败: \(message)"
+            return String(localized: "验证失败: \(message)")
         case .paidButServerError(let message):
-            return "支付成功但服务器异常: \(message)"
+            return String(localized: "支付成功但服务器异常: \(message)")
         }
     }
 }

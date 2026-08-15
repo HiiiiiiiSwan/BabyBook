@@ -41,6 +41,7 @@ struct BookDetailView: View {
                     }
                 }
             }
+            .hideGlassBackground()
             ToolbarItem(placement: .principal) {
                 Text("《\(book.name)》")
                     .font(.system(size: 18, weight: .bold))
@@ -379,31 +380,29 @@ struct BookDetailView: View {
         VStack(spacing: 0) {
             VStack(spacing: 16) {
                 // 一键定制按钮：样式与首页一致
-                ZStack(alignment: .bottom) {
-                    Button(action: {
-                        withAnimation(.easeInOut(duration: 0.25)) {
-                            showUploadSheet = true
-                        }
-                    }) {
+                // 价格胶囊内联在按钮文字右侧（HStack 自适应中英文长度），替代原硬编码 offset(x: 80) 避免英文溢出
+                Button(action: {
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        showUploadSheet = true
+                    }
+                }) {
+                    HStack(spacing: 8) {
                         Text("一键定制")
                             .font(.system(size: 18, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 60)
-                            .background(Color(hex: "#F28C28"))
-                            .cornerRadius(60)
+                        Text("仅需\(displayPrice)")
+                            .font(.system(size: 12, weight: .bold))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Color(hex: "#E85D5D"))
+                            .cornerRadius(12)
                     }
-                    .padding(.horizontal, 32)
-
-                    Text("仅需\(displayPrice)")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Color(hex: "#E85D5D"))
-                        .cornerRadius(12)
-                        .offset(x: 80, y: -20)
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 60)
+                    .background(Color(hex: "#F28C28"))
+                    .cornerRadius(60)
                 }
+                .padding(.horizontal, 32)
                 .padding(.top, 16)
 
                 // 获取实体书按钮

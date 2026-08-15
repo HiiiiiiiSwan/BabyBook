@@ -61,7 +61,7 @@ class ImageUploadService {
 
         guard let httpResponse = response as? HTTPURLResponse,
               (200...299).contains(httpResponse.statusCode) else {
-            let errorMessage = String(data: data, encoding: .utf8) ?? "上传失败"
+            let errorMessage = String(data: data, encoding: .utf8) ?? String(localized: "上传失败")
             throw UploadError.uploadFailed(errorMessage)
         }
 
@@ -141,13 +141,13 @@ enum UploadError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .imageCompressionFailed:
-            return "图片压缩失败"
+            return String(localized: "图片压缩失败")
         case .fileTooLarge:
-            return "图片过大，请上传不超过 10MB 的照片"
+            return String(localized: "图片过大，请上传不超过 10MB 的照片")
         case .uploadFailed(let message):
-            return "上传失败: \(message)"
+            return String(localized: "上传失败: \(message)")
         case .invalidResponse:
-            return "服务器响应异常"
+            return String(localized: "服务器响应异常")
         case .networkFailure(let error):
             return UploadError.localizedNetworkMessage(for: error)
         }
@@ -158,17 +158,17 @@ enum UploadError: Error, LocalizedError {
         let nsError = error as NSError
         switch nsError.code {
         case NSURLErrorNotConnectedToInternet:
-            return "网络连接异常，请检查网络后重试"
+            return String(localized: "网络连接异常，请检查网络后重试")
         case NSURLErrorAppTransportSecurityRequiresSecureConnection:
-            return "当前服务器地址不是 HTTPS，请在 Info.plist 中开启“允许任意加载”(NSAllowsArbitraryLoads)"
+            return String(localized: "当前服务器地址不是 HTTPS，请在 Info.plist 中开启“允许任意加载”(NSAllowsArbitraryLoads)")
         case NSURLErrorCannotFindHost, NSURLErrorCannotConnectToHost:
-            return "网络连接异常，请检查网络后重试"
+            return String(localized: "网络连接异常，请检查网络后重试")
         case NSURLErrorTimedOut:
-            return "连接服务器超时，请检查网络或稍后重试"
+            return String(localized: "连接服务器超时，请检查网络或稍后重试")
         case NSURLErrorNetworkConnectionLost:
-            return "网络连接中断，请检查网络后重试"
+            return String(localized: "网络连接中断，请检查网络后重试")
         default:
-            return "网络连接异常，请检查网络后重试"
+            return String(localized: "网络连接异常，请检查网络后重试")
         }
     }
 }

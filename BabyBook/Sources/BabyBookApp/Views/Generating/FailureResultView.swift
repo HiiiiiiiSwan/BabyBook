@@ -125,9 +125,9 @@ struct FailureResultView: View {
     // MARK: - 展示文案
     private var displayErrorMessage: String {
         if let message = errorMessage ?? taskErrorMessage, !message.isEmpty {
-            return "失败原因：\(message)"
+            return String(localized: "失败原因：\(message)")
         }
-        return "绘本生成过程中遇到异常，请添加客服微信协助处理。"
+        return String(localized: "绘本生成过程中遇到异常，请添加客服微信协助处理。")
     }
 
     // MARK: - 加载客服二维码图片

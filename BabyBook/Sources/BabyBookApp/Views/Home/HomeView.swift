@@ -105,7 +105,7 @@ struct HomeView: View {
     /// 当屏幕足够高时返回 0，避免首页出现多余的可滚动空白
     /// 当屏幕较小时返回刚好能避开底部固定操作区的高度
     private func bottomScrollPadding(for availableHeight: CGFloat) -> CGFloat {
-        let contentHeight: CGFloat = 580
+        let contentHeight: CGFloat = 584
         let bottomOverlayHeight: CGFloat = 185
         let deficit = contentHeight + bottomOverlayHeight - availableHeight
         return max(0, deficit)
@@ -138,9 +138,6 @@ struct HomeView: View {
             Text("宝贝绘本")
                 .font(.system(size: 18, weight: .bold))
                 .foregroundColor(DesignTokens.Colors.primaryText)
-            Text("BabyBook")
-                .font(.system(size: 12, weight: .medium))
-                .foregroundColor(DesignTokens.Colors.tertiaryText)
             Spacer()
         }
         .padding(.horizontal, DesignTokens.Layout.pagePadding)
@@ -191,30 +188,17 @@ struct HomeView: View {
         .padding(.top, DesignTokens.Spacing.xxl)
     }
 
-    // MARK: - 绘本左右滑动选中
+    // MARK: - 绘本横向画廊
+    // 所有封面水平排开，一屏同时看到多本绘本
     private var bookCarouselSection: some View {
-        VStack(spacing: 0) {
-            TabView(selection: $selectedBook) {
-                ForEach(MockService.shared.mockBooks) { book in
-                    BookCarouselCard(book: book, onSelect: {
-                        selectedBook = book
-                        showDetail = true
-                    })
-                    .tag(book as Book?)
-                }
+        CircularBookGallery(
+            books: MockService.shared.mockBooks,
+            selection: $selectedBook,
+            onOpen: { book in
+                selectedBook = book
+                showDetail = true
             }
-            .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
-            .frame(height: 360)
-
-            // 页码指示器
-            HStack(spacing: 8) {
-                ForEach(MockService.shared.mockBooks) { book in
-                    Circle()
-                        .fill(selectedBook?.id == book.id ? DesignTokens.Colors.primary : DesignTokens.Colors.border)
-                        .frame(width: 8, height: 8)
-                }
-            }
-        }
+        )
         .padding(.top, 4)
     }
 
@@ -232,33 +216,31 @@ struct HomeView: View {
                 // 按钮内容（置底展示）
                 VStack(spacing: 16) {
                     // 一键定制按钮（与绘本详情页样式一致）
-                    ZStack(alignment: .bottom) {
-                        Button(action: {
-                            if selectedBook != nil {
-                                withAnimation(.easeInOut(duration: 0.25)) {
-                                    showUploadSheet = true
-                                }
+                    // 价格胶囊内联在按钮文字右侧（HStack 自适应中英文长度），替代原硬编码 offset(x: 80) 避免英文溢出
+                    Button(action: {
+                        if selectedBook != nil {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                showUploadSheet = true
                             }
-                        }) {
+                        }
+                    }) {
+                        HStack(spacing: 8) {
                             Text("一键定制")
                                 .font(.system(size: 18, weight: .bold))
-                                .foregroundColor(.white)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 60)
-                                .background(Color(hex: "#F28C28"))
-                                .cornerRadius(60)
+                            Text("仅需\(displayPrice(for: selectedBook))")
+                                .font(.system(size: 12, weight: .bold))
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 4)
+                                .background(Color(hex: "#E85D5D"))
+                                .cornerRadius(12)
                         }
-                        .padding(.horizontal, 32)
-
-                        Text("仅需\(displayPrice(for: selectedBook))")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 4)
-                            .background(Color(hex: "#E85D5D"))
-                            .cornerRadius(12)
-                            .offset(x: 80, y: -20)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 60)
+                        .background(Color(hex: "#F28C28"))
+                        .cornerRadius(60)
                     }
+                    .padding(.horizontal, 32)
                     .padding(.top, 16)
 
                     // 获取实体书 + 我的绘本（并排一行）
@@ -295,68 +277,203 @@ struct HomeView: View {
     }
 }
 
-    // MARK: - 绘本轮播卡片
-struct BookCarouselCard: View {
-    let book: Book
-    let onSelect: () -> Void
+    // MARK: - 圆弧绘本画廊
+/// 参考 React Bits CircularGallery 的横向布局，用 SwiftUI 原生实现：
+/// 所有封面水平对齐排开，一屏内同时看到多本绘本，直观传达「后面还有更多」。
+/// 位置固定不循环：默认三本书按顺序从左到右排列（中间那本居中），
+/// 左滑后第 1 本从左侧滑出，不会绕到最右边。
+/// 支持左右拖拽（带惯性吸附到最近一本）、点击两侧卡片居中、点击居中卡片进详情。
+struct CircularBookGallery: View {
+    let books: [Book]
+    @Binding var selection: Book?
+    let onOpen: (Book) -> Void
+
+    /// 横向滚动位置的连续值（pt），范围 [0, maxScroll]，不循环；-1 为初始哨兵值（表示未定位）
+    @State private var scroll: Double = -1
+    /// 拖拽中的横向偏移量（pt），向右拖为正
+    @State private var dragOffset: CGFloat = 0
+
+    // MARK: 效果参数
+    private let cardSize: CGFloat = 280    // 卡片边长（与 1.0 版封面卡片一致）
+    private let itemSpacing: CGFloat = 24  // 相邻卡片间距
+
+    private var count: Int { books.count }
+    private var itemWidth: Double { Double(cardSize + itemSpacing) }
+    /// 滚动范围上限：最后一本书居中
+    private var maxScroll: Double { itemWidth * Double(max(count - 1, 0)) }
+    /// 实际滚动位置（未定位时默认中间那本居中，使三本书从左到右全部可见）
+    private var baseScroll: Double { scroll < 0 ? itemWidth : scroll }
 
     var body: some View {
-        Button(action: {
-            onSelect()
-        }) {
-            VStack(spacing: 16) {
-                // 绘本封面展示
+        if books.isEmpty {
+            EmptyView()
+        } else {
+            galleryContent
+        }
+    }
+
+    private var galleryContent: some View {
+        GeometryReader { geometry in
+            let halfWidth = Double(geometry.size.width / 2)
+            // 边界橡皮筋效果：拖过两端时阻力增大（位置固定，不循环）
+            let displayedScroll = resistedScroll(baseScroll - Double(dragOffset))
+            let centered = centeredIndex(displayedScroll: displayedScroll)
+
+            VStack(spacing: 12) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: DesignTokens.Radius.bookCover)
-                        .fill(DesignTokens.Colors.pageBackground)
-                        .frame(width: 280, height: 280)
-                        .shadow(
-                            color: DesignTokens.Shadows.card.color,
-                            radius: DesignTokens.Shadows.card.radius,
-                            x: DesignTokens.Shadows.card.x,
-                            y: DesignTokens.Shadows.card.y
-                        )
-
-                    // 封面图片
-                    if let coverImage = loadCoverImage() {
-                        coverImage
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 240, height: 240)
-                            .clipShape(RoundedRectangle(cornerRadius: 16))
-                    } else {
-                        // 封面占位图
-                        ZStack {
-                            RoundedRectangle(cornerRadius: 16)
-                                .fill(DesignTokens.Colors.secondary.opacity(0.3))
-                                .frame(width: 240, height: 240)
-
-                            Image(systemName: "person.crop.square.fill")
-                                .font(.system(size: 60))
-                                .foregroundColor(DesignTokens.Colors.primary.opacity(0.3))
-                        }
+                    ForEach(Array(books.enumerated()), id: \.element.id) { index, book in
+                        let x = cardX(for: index, displayedScroll: displayedScroll)
+                        CircularGalleryCard(book: book, size: cardSize, isCentered: index == centered)
+                            .offset(x: x)
+                            .zIndex(-abs(x))
+                            .allowsHitTesting(abs(x) < halfWidth)
+                            .onTapGesture { handleTap(on: index, book: book, displayedScroll: displayedScroll) }
                     }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .gesture(dragGesture)
+                .onChange(of: centered) { newIndex in
+                    // 居中绘本变化时同步给首页（驱动底部价格与一键定制对象）
+                    let book = books[newIndex]
+                    if selection?.id != book.id { selection = book }
+                }
 
-                // 绘本信息
-                HStack(spacing: 4) {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(DesignTokens.Colors.background)
+                // 选中指引点（与 1.0 一致，可点击直接跳转）
+                HStack(spacing: 8) {
+                    ForEach(Array(books.enumerated()), id: \.element.id) { index, _ in
+                        Circle()
+                            .fill(centered == index ? DesignTokens.Colors.primary : DesignTokens.Colors.border)
+                            .frame(width: 8, height: 8)
+                            .onTapGesture {
+                                withAnimation(.easeOut(duration: 0.6)) {
+                                    scroll = Double(index) * itemWidth
+                                }
+                            }
+                    }
+                }
+                .padding(.bottom, 8)
+            }
+            .padding(.top, 24)
+        }
+        .frame(height: 366)   // 顶部留白 24 + 卡片 280 + 书名 24 + 间距 12 + 指引点 8 + 底部 8
+        .clipped()
+        .onAppear {
+            // 首次出现：把滚动位置从哨兵值落定为「中间那本居中」，并同步选中项
+            if scroll < 0, count > 1 {
+                scroll = itemWidth
+                let book = books[1]
+                if selection?.id != book.id { selection = book }
+            }
+        }
+    }
 
-                    Text("《\(book.name)》")
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundColor(DesignTokens.Colors.primaryText)
+    // MARK: - 单张卡片的位置计算
+    /// 卡片相对屏幕中心的横向位置（位置固定，不循环）
+    private func cardX(for index: Int, displayedScroll: Double) -> Double {
+        Double(index) * itemWidth - displayedScroll
+    }
 
-                    Image("arrow")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 12, height: 12)
+    /// 边界橡皮筋：超出 [0, maxScroll] 的部分按 0.35 阻力衰减
+    private func resistedScroll(_ raw: Double) -> Double {
+        if raw < 0 { return raw * 0.35 }
+        if raw > maxScroll { return maxScroll + (raw - maxScroll) * 0.35 }
+        return raw
+    }
+
+    /// 屏幕中心处的绘本下标（越界时收敛到两端）
+    private func centeredIndex(displayedScroll: Double) -> Int {
+        guard count > 0 else { return 0 }
+        let i = Int((displayedScroll / itemWidth).rounded())
+        return min(max(i, 0), count - 1)
+    }
+
+    // MARK: - 左右拖拽（带惯性，松手吸附到最近一本；对应 onTouchMove + onCheck）
+    private var dragGesture: some Gesture {
+        DragGesture(minimumDistance: 8)
+            .onChanged { value in
+                dragOffset = value.translation.width
+            }
+            .onEnded { value in
+                // 先提交拖拽位移（无动画，避免跳变），再按惯性预测位置并限制在两端内吸附
+                scroll = baseScroll - Double(value.translation.width)
+                dragOffset = 0
+                let projected = scroll - Double(value.predictedEndTranslation.width - value.translation.width)
+                let clamped = min(max(projected, 0), maxScroll)
+                let snapped = (clamped / itemWidth).rounded() * itemWidth
+                withAnimation(.easeOut(duration: 0.6)) {
+                    scroll = snapped
                 }
             }
-            .padding(.horizontal, DesignTokens.Layout.pagePadding)
+    }
+
+    private func handleTap(on index: Int, book: Book, displayedScroll: Double) {
+        if index == centeredIndex(displayedScroll: displayedScroll) {
+            onOpen(book)   // 点击居中卡片 → 进入绘本详情
+        } else {
+            // 点击两侧卡片 → 滚到居中
+            withAnimation(.easeOut(duration: 0.6)) {
+                scroll = Double(index) * itemWidth
+            }
         }
-        .buttonStyle(PlainButtonStyle())
+    }
+}
+
+    // MARK: - 圆弧画廊封面卡片（封面 + 书名标签，对应 React 版 Media + Title）
+struct CircularGalleryCard: View {
+    let book: Book
+    let size: CGFloat
+    let isCentered: Bool
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ZStack {
+                RoundedRectangle(cornerRadius: DesignTokens.Radius.bookCover)
+                    .fill(DesignTokens.Colors.pageBackground)
+
+                // 封面图片
+                if let coverImage = loadCoverImage() {
+                    coverImage
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: size - 40, height: size - 40)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                } else {
+                    // 封面占位图
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 16)
+                            .fill(DesignTokens.Colors.secondary.opacity(0.3))
+                            .frame(width: size - 40, height: size - 40)
+
+                        Image(systemName: "person.crop.square.fill")
+                            .font(.system(size: 60))
+                            .foregroundColor(DesignTokens.Colors.primary.opacity(0.3))
+                    }
+                }
+            }
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: DesignTokens.Radius.bookCover))
+            .shadow(
+                color: DesignTokens.Shadows.card.color,
+                radius: DesignTokens.Shadows.card.radius,
+                x: DesignTokens.Shadows.card.x,
+                y: DesignTokens.Shadows.card.y
+            )
+
+            // 书名标签 + 箭头（与 1.0 版一致；居中卡片高亮，两侧卡片弱化）
+            HStack(spacing: 4) {
+                Text("《\(book.name)》")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(DesignTokens.Colors.primaryText)
+                    .lineLimit(1)
+
+                Image("arrow")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 12, height: 12)
+            }
+            .opacity(isCentered ? 1 : 0.55)
+        }
     }
 
     // 加载封面图片（优先从 Bundle 读取，回退到绝对路径）
@@ -447,7 +564,7 @@ struct UploadPhotoSheet: View {
                     status: "FAILED",
                     createdAt: order.createdAt,
                     updatedAt: order.updatedAt
-                ), taskErrorMessage: "支付成功但服务器连接异常，请添加客服微信协助处理")
+                ), taskErrorMessage: String(localized: "支付成功但服务器连接异常，请添加客服微信协助处理"))
             }
         }
         .alert("提示", isPresented: $showError) {
@@ -511,7 +628,11 @@ struct UploadPhotoSheet: View {
                         .font(.system(size: 24, weight: .bold))
                         .foregroundColor(DesignTokens.Colors.primaryText)
 
-                    Text("定制专属《\(book.name)》，仅需\(Text("1张").foregroundColor(DesignTokens.Colors.primary))照片并支付\(Text(displayPrice(for: book)).foregroundColor(DesignTokens.Colors.primary))")
+                    // 分段拼接以便本地化（Text 嵌套无法被 String Catalog 提取）；中文显示与原来完全一致
+                    Text("定制专属《\(book.name)》，仅需")
+                        + Text("1张").foregroundColor(DesignTokens.Colors.primary)
+                        + Text("照片并支付")
+                        + Text(displayPrice(for: book)).foregroundColor(DesignTokens.Colors.primary)
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(DesignTokens.Colors.secondaryText)
                 }
@@ -670,9 +791,9 @@ struct UploadPhotoSheet: View {
                     #endif
                     performFaceDetection()
                 case .success(nil):
-                    errorMessage = "无法读取图片"; showError = true; isAnalyzing = false
+                    errorMessage = String(localized: "无法读取图片"); showError = true; isAnalyzing = false
                 case .failure(let error):
-                    errorMessage = "加载失败: \(error.localizedDescription)"; showError = true; isAnalyzing = false
+                    errorMessage = String(localized: "加载失败: \(error.localizedDescription)"); showError = true; isAnalyzing = false
                 }
             }
         }
@@ -749,7 +870,7 @@ struct UploadPhotoSheet: View {
         case .authorized:
             showCamera = true
         case .denied, .restricted:
-            permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
+            permissionAlertMessage = String(localized: "需要访问相机才能拍摄照片，请在设置中开启权限")
             showPermissionAlert = true
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { granted in
@@ -757,7 +878,7 @@ struct UploadPhotoSheet: View {
                     if granted {
                         showCamera = true
                     } else {
-                        permissionAlertMessage = "需要访问相机才能拍摄照片，请在设置中开启权限"
+                        permissionAlertMessage = String(localized: "需要访问相机才能拍摄照片，请在设置中开启权限")
                         showPermissionAlert = true
                     }
                 }
@@ -783,13 +904,13 @@ struct UploadPhotoSheet: View {
                     faceDetected = true
                     uploadImageAndCreateOrder()
                 case .noFaceDetected:
-                    faceDetectionErrorMessage = "未检测到人脸，请上传正脸清晰照片"
+                    faceDetectionErrorMessage = String(localized: "未检测到人脸，请上传正脸清晰照片")
                     showFaceDetectionError = true
                 case .multipleFacesDetected(let count):
-                    faceDetectionErrorMessage = "检测到 \(count) 张人脸，请只上传1张照片"
+                    faceDetectionErrorMessage = String(localized: "检测到 \(count) 张人脸，请只上传1张照片")
                     showFaceDetectionError = true
                 case .failed(let error):
-                    faceDetectionErrorMessage = "人脸检测失败: \(error.localizedDescription)"
+                    faceDetectionErrorMessage = String(localized: "人脸检测失败: \(error.localizedDescription)")
                     showFaceDetectionError = true
                 }
             }
@@ -803,11 +924,11 @@ struct UploadPhotoSheet: View {
 
     private var overlayMessage: String {
         if isUploadingImage {
-            return "正在上传照片..."
+            return String(localized: "正在上传照片...")
         } else if isCreatingOrder {
-            return "正在创建订单..."
+            return String(localized: "正在创建订单...")
         } else if isProcessingPayment {
-            return "正在唤起支付..."
+            return String(localized: "正在唤起支付...")
         }
         return ""
     }
@@ -840,7 +961,7 @@ struct UploadPhotoSheet: View {
                 #endif
             } catch {
                 await MainActor.run {
-                    errorMessage = "图片上传失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "图片上传失败: \(error.localizedDescription)")
                     showError = true
                     isUploadingImage = false
                 }
@@ -896,7 +1017,7 @@ struct UploadPhotoSheet: View {
                 #endif
             } catch {
                 await MainActor.run {
-                    errorMessage = "创建订单失败: \(error.localizedDescription)"
+                    errorMessage = String(localized: "创建订单失败: \(error.localizedDescription)")
                     showError = true
                     isCreatingOrder = false
                 }

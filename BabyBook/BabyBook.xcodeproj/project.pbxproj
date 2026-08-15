@@ -26,6 +26,8 @@
 		5E88552AF0054B438CC41253 /* support.png in Resources */ = {isa = PBXBuildFile; fileRef = CEEA77E9ABE743B8A15CBEA8 /* support.png */; };
 		6F1FB91B08B549068C8BEEB3 /* MyBooksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121C4FC4EA6C4332910A038B /* MyBooksView.swift */; };
 		745915E5490E4268B2EF89DA /* zh-Hans.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 296420515BC94BCFAD16968A /* zh-Hans.lproj */; };
+		08E5637A4BD948E19FEA9F37 /* en.lproj in Resources */ = {isa = PBXBuildFile; fileRef = 1D97EDE779864E138E636168 /* en.lproj */; };
+		FBC6BAD273894E8CA25C6029 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 99BB16B1D87740768AD789A3 /* Localizable.xcstrings */; };
 		7CC855EC5F5E4E0CB3852F79 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFA0BEFE9474CF9B1B20921 /* HomeView.swift */; };
 		8BC1E1A3134D45DEB5E60B40 /* BookModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05D5E216F5144BAAEB7B4C0 /* BookModels.swift */; };
 		913C6BD62D754365B9F536B5 /* homeBG.png in Resources */ = {isa = PBXBuildFile; fileRef = E89D3002DD5D45FE98211B77 /* homeBG.png */; };
@@ -57,6 +59,8 @@
 		210BB1282FFC0418004FFE98 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		25CD425BAEB34C559271A5E7 /* ImageUploadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageUploadService.swift; sourceTree = "<group>"; };
 		296420515BC94BCFAD16968A /* zh-Hans.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "zh-Hans.lproj"; sourceTree = "<group>"; };
+		1D97EDE779864E138E636168 /* en.lproj */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "en.lproj"; sourceTree = "<group>"; };
+		99BB16B1D87740768AD789A3 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		2E13C820612A47A98F91410A /* color_recognition */ = {isa = PBXFileReference; lastKnownFileType = folder; path = color_recognition; sourceTree = "<group>"; };
 		3223FC0CBECF4B708BEE47A3 /* LocalBookStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalBookStore.swift; sourceTree = "<group>"; };
 		336BE5AEFC484FDB98FD6B01 /* BabyBook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BabyBook.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -124,6 +128,8 @@
 				F440EDE34DB44F888EE4E0A0 /* self_intro */,
 				3E64FBABE9034AB9ACC2C414 /* zh-Hans.lproj */,
 				296420515BC94BCFAD16968A /* zh-Hans.lproj */,
+				1D97EDE779864E138E636168 /* en.lproj */,
+				99BB16B1D87740768AD789A3 /* Localizable.xcstrings */,
 				9E7174E4EDE3423C9B074BFC /* self_intro */,
 				2E13C820612A47A98F91410A /* color_recognition */,
 				6E2C83DD4963407CA421279C /* dream_job */,
@@ -356,6 +362,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = D14469BC404542A38C93C40F;
 			productRefGroup = 7198E26629AC49EFB5BC26E4 /* Products */;
@@ -373,6 +380,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				745915E5490E4268B2EF89DA /* zh-Hans.lproj in Resources */,
+				08E5637A4BD948E19FEA9F37 /* en.lproj in Resources */,
+				FBC6BAD273894E8CA25C6029 /* Localizable.xcstrings in Resources */,
 				1B7EB8C24343406D8825E7A2 /* self_intro in Resources */,
 				FE828C5FE0D94F77BA1DC4FD /* color_recognition in Resources */,
 				F893E869B95D46FA8A703143 /* dream_job in Resources */,
@@ -435,7 +444,7 @@
 				CODE_SIGN_ENTITLEMENTS = Sources/BabyBookApp/BabyBookApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 14;
 				DEVELOPMENT_TEAM = 7BSKXTD6DF;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/BabyBookApp/Info.plist;
@@ -453,7 +462,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shihui.babybookai;
 				PRODUCT_NAME = BabyBook;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -472,7 +481,7 @@
 				CODE_SIGN_ENTITLEMENTS = Sources/BabyBookApp/BabyBookApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 12;
+				CURRENT_PROJECT_VERSION = 14;
 				DEVELOPMENT_TEAM = 7BSKXTD6DF;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/BabyBookApp/Info.plist;
@@ -490,7 +499,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.shihui.babybookai;
 				PRODUCT_NAME = BabyBook;
 				PROVISIONING_PROFILE_SPECIFIER = "";

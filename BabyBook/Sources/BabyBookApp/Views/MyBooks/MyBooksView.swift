@@ -51,6 +51,7 @@ struct MyBooksView: View {
                     }
                 }
             }
+            .hideGlassBackground()
             ToolbarItem(placement: .principal) {
                 Text("我的绘本")
                     .font(.system(size: 18, weight: .bold))

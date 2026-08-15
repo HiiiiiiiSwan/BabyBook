@@ -88,6 +88,21 @@ struct ShadowStyle {
     let y: CGFloat
 }
 
+// MARK: - Toolbar 按钮样式兼容
+extension ToolbarContent {
+    /// 隐藏 iOS 26+ toolbar 按钮的圆形玻璃背景（Liquid Glass 默认样式），
+    /// 恢复 iOS 18 及之前的纯净图标样式；低版本系统无操作。
+    /// 用法：加在 `ToolbarItem { ... }` 末尾。
+    @ToolbarContentBuilder
+    func hideGlassBackground() -> some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            self.sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
+    }
+}
+
 // MARK: - Color Hex Extension
 extension Color {
     init(hex: String) {
