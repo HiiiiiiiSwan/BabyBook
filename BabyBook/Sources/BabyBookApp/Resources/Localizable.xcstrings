@@ -1,2730 +1,2682 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "" : {
-
-    },
-    "-¥0.0" : {
-
-    },
-    "《%@》" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@"
+  "sourceLanguage": "en",
+  "strings": {
+    "": {},
+    "%@": {},
+    "%@-宝贝绘本-%@.pdf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@-StoryStar-%2$@.pdf"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "《%@》"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-宝贝绘本-%@.pdf"
           }
         }
       }
-    },
-    "%@" : {
-
     },
-    "%@-宝贝绘本-%@.pdf" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@-StoryStar-%2$@.pdf"
+    "%lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld / %2$lld"
           }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@-宝贝绘本-%@.pdf"
-          }
         }
       }
     },
-    "%lld / %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld / %2$lld"
+    "%lld%%": {},
+    "%lld页 · 专属定制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pages · Personalized"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld页 · 专属定制"
           }
         }
       }
     },
-    "%lld%%" : {
-
-    },
-    "%lld页 · 专属定制" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld pages · Personalized"
+    "-¥0.0": {},
+    "1-5分钟": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1–5 min "
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld页 · 专属定制"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1-5分钟"
           }
         }
       }
     },
-    "1-5分钟" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1–5 min "
+    "1张": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1-5分钟"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1张"
           }
         }
       }
     },
-    "1张" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1"
+    "App Store 支付": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1张"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store 支付"
           }
         }
       }
     },
-    "App Store 支付" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App Store"
+    "BabyBook": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalized Storybooks"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App Store 支付"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BabyBook"
           }
         }
       }
     },
-    "BabyBook" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalized Storybooks"
+    "BabyBook · 宝贝绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StoryStar"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BabyBook"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BabyBook · 宝贝绘本"
           }
         }
       }
     },
-    "BabyBook · 宝贝绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StoryStar"
+    "HTTP 错误 %lld: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP error %1$lld: %2$@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BabyBook · 宝贝绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP 错误 %lld: %@"
           }
         }
       }
     },
-    "HTTP 错误 %lld: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HTTP error %1$lld: %2$@"
+    "P0 - 订单恢复": {},
+    "P1 - 下载成功": {},
+    "P1 - 保存权限": {},
+    "P1 - 支付确认": {},
+    "P1 - 生成超时": {},
+    "P1 - 相册权限": {},
+    "P2 - 取消退款": {},
+    "PDF 保存失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to Save PDF"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HTTP 错误 %lld: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 保存失败"
           }
         }
       }
-    },
-    "P0 - 订单恢复" : {
-
-    },
-    "P1 - 下载成功" : {
-
-    },
-    "P1 - 保存权限" : {
-
-    },
-    "P1 - 支付确认" : {
-
-    },
-    "P1 - 生成超时" : {
-
-    },
-    "P1 - 相册权限" : {
-
     },
-    "P2 - 取消退款" : {
-
-    },
-    "PDF 保存失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to Save PDF"
+    "PDF 保存失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to save PDF: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF 保存失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 保存失败: %@"
           }
         }
       }
     },
-    "PDF 保存失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to save PDF: %@"
+    "PDF 已保存": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF Saved"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF 保存失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF 已保存"
           }
         }
       }
     },
-    "PDF 已保存" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF Saved"
+    "yyyy年MM月dd日 HH:mm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MMM d, yyyy h:mm a"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PDF 已保存"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yyyy年MM月dd日 HH:mm"
           }
         }
       }
     },
-    "yyyy年MM月dd日 HH:mm" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MMM d, yyyy h:mm a"
+    "《%@》": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yyyy年MM月dd日 HH:mm"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "《%@》"
           }
         }
       }
     },
-    "一键定制" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Make My Book"
+    "一键定制": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make My Book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一键定制"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一键定制"
           }
         }
       }
     },
-    "上传" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload "
+    "上传": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload "
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上传"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传"
           }
         }
       }
     },
-    "上传失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload Failed"
+    "上传失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上传失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传失败"
           }
         }
       }
     },
-    "上传失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload failed: %@"
+    "上传失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload failed: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上传失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传失败: %@"
           }
         }
       }
     },
-    "上传照片建议：" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo tips:"
+    "上传照片建议：": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo tips:"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "上传照片建议："
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传照片建议："
           }
         }
       }
     },
-    "专属定制绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalized Storybook"
+    "专属定制绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalized Storybook"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "专属定制绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "专属定制绘本"
           }
         }
       }
     },
-    "专属绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Personalized Book"
+    "专属绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personalized Book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "专属绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "专属绘本"
           }
         }
       }
     },
-    "专属绘本已生成" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your Book Is Ready"
+    "专属绘本已生成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Book Is Ready"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "专属绘本已生成"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "专属绘本已生成"
           }
         }
       }
     },
-    "二维码加载失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to load QR code"
+    "二维码加载失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to load QR code"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "二维码加载失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "二维码加载失败"
           }
         }
       }
     },
-    "产品未找到" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Product not found"
+    "产品未找到": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product not found"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "产品未找到"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "产品未找到"
           }
         }
       }
     },
-    "人脸检测" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face Detection"
+    "人脸检测": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face Detection"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人脸检测"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人脸检测"
           }
         }
       }
     },
-    "人脸检测功能暂不可用" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face detection isn't available right now."
+    "人脸检测功能暂不可用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face detection isn't available right now."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人脸检测功能暂不可用"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人脸检测功能暂不可用"
           }
         }
       }
     },
-    "人脸检测失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face detection failed: %@"
+    "人脸检测失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face detection failed: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "人脸检测失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "人脸检测失败: %@"
           }
         }
       }
     },
-    "仅需%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only %@"
+    "仅需%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅需%@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅需%@"
           }
         }
       }
     },
-    "从相册选择" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose from Library"
+    "从相册选择": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose from Library"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从相册选择"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册选择"
           }
         }
       }
     },
-    "任务结果为空" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No book data"
+    "任务结果为空": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No book data"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "任务结果为空"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任务结果为空"
           }
         }
       }
     },
-    "优惠" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discount"
+    "优惠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discount"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "优惠"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "优惠"
           }
         }
       }
     },
-    "保存到相册失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to save to Photos: %@"
+    "保存到相册失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to save to Photos: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存到相册失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存到相册失败: %@"
           }
         }
       }
     },
-    "保存失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save failed: %@"
+    "保存失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save failed: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存失败: %@"
           }
         }
       }
     },
-    "保存权限" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save to Photos"
+    "保存权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Photos"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存权限"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存权限"
           }
         }
       }
     },
-    "保存绘本图片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save Images"
+    "保存绘本图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Images"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保存绘本图片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存绘本图片"
           }
         }
       }
     },
-    "光线充足" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Good light"
+    "光线充足": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good light"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "光线充足"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光线充足"
           }
         }
       }
     },
-    "创作完成 正在呈现…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Done! Getting it ready…"
+    "创作完成 正在呈现…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done! Getting it ready…"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "创作完成 正在呈现…"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创作完成 正在呈现…"
           }
         }
       }
     },
-    "创建订单失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to create order: %@"
+    "创建订单失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to create order: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "创建订单失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建订单失败: %@"
           }
         }
       }
     },
-    "删除" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete"
+    "删除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "删除"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
           }
         }
       }
     },
-    "删除绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete Book"
+    "删除绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "删除绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除绘本"
           }
         }
       }
     },
-    "前往设置" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings"
+    "前往设置": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "前往设置"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往设置"
           }
         }
       }
     },
-    "加载失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to load: %@"
+    "加载失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to load: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "加载失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载失败: %@"
           }
         }
       }
     },
-    "即可生成专属绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "to make a book"
+    "即可生成专属绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to make a book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即可生成专属绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即可生成专属绘本"
           }
         }
       }
     },
-    "即可获得专属绘本\n请不要关闭页面，避免生成中断～" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "to finish your book.\nPlease stay on this page."
+    "即可获得专属绘本\n请不要关闭页面，避免生成中断～": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to finish your book.\nPlease stay on this page."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即可获得专属绘本\n请不要关闭页面，避免生成中断～"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即可获得专属绘本\n请不要关闭页面，避免生成中断～"
           }
         }
       }
     },
-    "即将离开 App" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leaving StoryStar"
+    "即将离开 App": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving StoryStar"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "即将离开 App"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即将离开 App"
           }
         }
       }
     },
-    "去定制绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Make a Book"
+    "去定制绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make a Book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "去定制绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去定制绘本"
           }
         }
       }
     },
-    "取消" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
           }
         }
       }
     },
-    "取消生成" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel Creation"
+    "取消生成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel Creation"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "取消生成"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消生成"
           }
         }
       }
     },
-    "商品类型配置错误，请稍后再试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Product setup error. Try again later."
+    "商品类型配置错误，请稍后再试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product setup error. Try again later."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "商品类型配置错误，请稍后再试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "商品类型配置错误，请稍后再试"
           }
         }
       }
     },
-    "图片上传失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Image upload failed: %@"
+    "图片上传失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image upload failed: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片上传失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片上传失败: %@"
           }
         }
       }
     },
-    "图片加载中..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading image..."
+    "图片加载中...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading image..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片加载中..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片加载中..."
           }
         }
       }
     },
-    "图片压缩失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Image compression failed"
+    "图片压缩失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image compression failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片压缩失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片压缩失败"
           }
         }
       }
     },
-    "图片处理失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Image processing failed"
+    "图片处理失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image processing failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片处理失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片处理失败"
           }
         }
       }
     },
-    "图片数据转换失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Image conversion failed"
+    "图片数据转换失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image conversion failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片数据转换失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片数据转换失败"
           }
         }
       }
     },
-    "图片生成费用订单已生成，无法退款，是否确认取消？" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creation has started and can't be refunded. Cancel anyway?"
+    "图片生成费用订单已生成，无法退款，是否确认取消？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creation has started and can't be refunded. Cancel anyway?"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片生成费用订单已生成，无法退款，是否确认取消？"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片生成费用订单已生成，无法退款，是否确认取消？"
           }
         }
       }
     },
-    "图片过大，请上传不超过 10MB 的照片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo too large. Please keep it under 10 MB."
+    "图片过大，请上传不超过 10MB 的照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo too large. Please keep it under 10 MB."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "图片过大，请上传不超过 10MB 的照片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片过大，请上传不超过 10MB 的照片"
           }
         }
       }
     },
-    "备案号：浙ICP备2026063295号-1A，点击打开工信部备案查询网站" : {
-
-    },
-    "失败原因：%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reason: %@"
+    "备案号：浙ICP备2026063295号-1A，点击打开工信部备案查询网站": {},
+    "失败原因：%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reason: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "失败原因：%@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败原因：%@"
           }
         }
       }
     },
-    "安全快捷，由 Apple 处理" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secure payment via Apple"
+    "安全快捷，由 Apple 处理": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secure payment via Apple"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "安全快捷，由 Apple 处理"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全快捷，由 Apple 处理"
           }
         }
       }
     },
-    "定制专属《%@》，仅需" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Make %@ with just "
+    "定制专属《%@》，仅需": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make %@ with just "
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "定制专属《%@》，仅需"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定制专属《%@》，仅需"
           }
         }
       }
     },
-    "宝贝绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "StoryStar"
+    "宝贝绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "StoryStar"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "宝贝绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宝贝绘本"
           }
         }
       }
     },
-    "实付金额" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Total"
+    "实付金额": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "实付金额"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实付金额"
           }
         }
       }
     },
-    "导出PDF" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export PDF"
+    "导出PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export PDF"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "导出PDF"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出PDF"
           }
         }
       }
     },
-    "封面" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cover"
+    "封面": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "封面"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "封面"
           }
         }
       }
     },
-    "将打开 Safari 访问外部页面，是否继续？" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open an external page in Safari?"
+    "将打开 Safari 访问外部页面，是否继续？": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open an external page in Safari?"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将打开 Safari 访问外部页面，是否继续？"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将打开 Safari 访问外部页面，是否继续？"
           }
         }
       }
     },
-    "已保存到相册" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saved to Photos"
+    "已保存到相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Photos"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已保存到相册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存到相册"
           }
         }
       }
     },
-    "建议照片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo Tips"
+    "建议照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Tips"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "建议照片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建议照片"
           }
         }
       }
-    },
-    "当前服务器地址不是 HTTPS，请在 Info.plist 中开启“允许任意加载”(NSAllowsArbitraryLoads)" : {
-
     },
-    "忽略" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not Now"
+    "当前服务器地址不是 HTTPS，请在 Info.plist 中开启“允许任意加载”(NSAllowsArbitraryLoads)": {},
+    "忽略": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Now"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "忽略"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忽略"
           }
         }
       }
     },
-    "您的绘本已生成完成，点击查看" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your book is ready! Tap to view."
+    "您的绘本已生成完成，点击查看": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your book is ready! Tap to view."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您的绘本已生成完成，点击查看"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的绘本已生成完成，点击查看"
           }
         }
       }
     },
-    "您的绘本生成失败，点击查看详情并联系客服" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Book creation failed. Tap for details."
+    "您的绘本生成失败，点击查看详情并联系客服": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book creation failed. Tap for details."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "您的绘本生成失败，点击查看详情并联系客服"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的绘本生成失败，点击查看详情并联系客服"
           }
         }
       }
     },
-    "我已阅读并同意上传照片用于 AI 绘本生成。照片将上传至服务器并发送给第三方 AI 服务（火山引擎豆包 Seedream）用于生成绘本，生成完成后立即删除，不作其他用途。若照片包含儿童，我确认本人为其家长或监护人并同意此次上传。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I agree to upload this photo for AI book creation. It will be sent to a third-party AI service (Volcano Engine Seedream) only to make the book, and deleted right after. If the photo shows a child, I confirm I am their parent or guardian."
+    "我的绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Books"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我已阅读并同意上传照片用于 AI 绘本生成。照片将上传至服务器并发送给第三方 AI 服务（火山引擎豆包 Seedream）用于生成绘本，生成完成后立即删除，不作其他用途。若照片包含儿童，我确认本人为其家长或监护人并同意此次上传。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的绘本"
           }
         }
       }
     },
-    "我的绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Books"
+    "我知道了": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got It"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我的绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我知道了"
           }
         }
       }
     },
-    "我知道了" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Got It"
+    "我长大想做什么": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Dream Job"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我知道了"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我长大想做什么"
           }
         }
       }
     },
-    "我长大想做什么" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My Dream Job"
+    "截图验收": {},
+    "拍照": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take Photo"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "我长大想做什么"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍照"
           }
         }
       }
     },
-    "截图验收" : {
-
-    },
-    "拍照" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Take Photo"
+    "排队中，即将开始...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting soon..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "拍照"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排队中，即将开始..."
           }
         }
       }
     },
-    "排队中，即将开始..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starting soon..."
+    "提示": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notice"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "排队中，即将开始..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
           }
         }
       }
     },
-    "提示" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notice"
+    "支付": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "提示"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付"
           }
         }
       }
     },
-    "支付" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment"
+    "支付交易异常，请稍后重试或联系客服": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment error. Try again later or email babybooksupport@163.com."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付交易异常，请稍后重试或联系客服"
           }
         }
       }
     },
-    "支付交易异常，请稍后重试或联系客服" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment error. Try again later or email babybooksupport@163.com."
+    "支付信息由 Apple 加密保护，我们不会保存您的支付信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payments are encrypted by Apple. We never see your payment info."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付交易异常，请稍后重试或联系客服"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付信息由 Apple 加密保护，我们不会保存您的支付信息"
           }
         }
       }
     },
-    "支付信息由 Apple 加密保护，我们不会保存您的支付信息" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payments are encrypted by Apple. We never see your payment info."
+    "支付失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment Failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付信息由 Apple 加密保护，我们不会保存您的支付信息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付失败"
           }
         }
       }
     },
-    "支付失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment Failed"
+    "支付成功但服务器异常: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment OK, but server issue: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付成功但服务器异常: %@"
           }
         }
       }
     },
-    "支付成功但服务器异常: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment OK, but server issue: %@"
+    "支付成功但服务器连接异常，请添加客服微信协助处理": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment went through, but we couldn't reach our server. Please email babybooksupport@163.com."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付成功但服务器异常: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付成功但服务器连接异常，请添加客服微信协助处理"
           }
         }
       }
     },
-    "支付成功但服务器连接异常，请添加客服微信协助处理" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment went through, but we couldn't reach our server. Please email babybooksupport@163.com."
+    "支付方式": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment Method"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付成功但服务器连接异常，请添加客服微信协助处理"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付方式"
           }
         }
       }
     },
-    "支付方式" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment Method"
+    "支付等待中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment Pending"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付方式"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付等待中"
           }
         }
       }
     },
-    "支付等待中" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment Pending"
+    "支付验证失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment verification failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付等待中"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支付验证失败"
           }
         }
       }
     },
-    "支付验证失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment verification failed"
+    "数据解析失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to parse data: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支付验证失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据解析失败: %@"
           }
         }
       }
     },
-    "数据解析失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to parse data: %@"
+    "无效的 URL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid URL"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "数据解析失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的 URL"
           }
         }
       }
     },
-    "无效的 URL" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invalid URL"
+    "无效的响应": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid response"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无效的 URL"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无效的响应"
           }
         }
       }
     },
-    "无效的响应" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invalid response"
+    "无法确认生成任务已创建，请稍后重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't confirm your order. Please try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无效的响应"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法确认生成任务已创建，请稍后重试"
           }
         }
       }
     },
-    "无法确认生成任务已创建，请稍后重试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't confirm your order. Please try again."
+    "无法访问相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to Access Photos"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法确认生成任务已创建，请稍后重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法访问相册"
           }
         }
       }
     },
-    "无法访问相册" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unable to Access Photos"
+    "无法读取图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the image"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法访问相册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取图片"
           }
         }
       }
     },
-    "无法读取图片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't read the image"
+    "无法读取图片数据": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read image data"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法读取图片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取图片数据"
           }
         }
       }
     },
-    "无法读取图片数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn't read image data"
+    "无滤镜遮挡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No filters"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法读取图片数据"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无滤镜遮挡"
           }
         }
       }
     },
-    "无滤镜遮挡" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No filters"
+    "显示下载成功状态": {},
+    "显示保存权限拒绝 Alert": {},
+    "显示取消成功 Alert（无法退款）": {},
+    "显示取消确认 Alert": {},
+    "显示支付确认失败 Alert": {},
+    "显示生成超时 Alert": {},
+    "显示相册权限拒绝 Alert": {},
+    "显示订单恢复 Alert": {},
+    "服务器响应异常": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected server response"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无滤镜遮挡"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器响应异常"
           }
         }
       }
-    },
-    "显示下载成功状态" : {
-
-    },
-    "显示保存权限拒绝 Alert" : {
-
-    },
-    "显示取消成功 Alert（无法退款）" : {
-
     },
-    "显示取消确认 Alert" : {
-
-    },
-    "显示支付确认失败 Alert" : {
-
-    },
-    "显示生成超时 Alert" : {
-
-    },
-    "显示相册权限拒绝 Alert" : {
-
-    },
-    "显示订单恢复 Alert" : {
-
-    },
-    "服务器响应异常" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unexpected server response"
+    "服务器连接异常，请稍后重试或联系客服": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server issue. Try again later or email babybooksupport@163.com."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "服务器响应异常"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器连接异常，请稍后重试或联系客服"
           }
         }
       }
     },
-    "服务器连接异常，请稍后重试或联系客服" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server issue. Try again later or email babybooksupport@163.com."
+    "服务器错误: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server error: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "服务器连接异常，请稍后重试或联系客服"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器错误: %@"
           }
         }
       }
     },
-    "服务器错误: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server error: %@"
+    "未检测到人脸，请上传正脸清晰照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No face found. Please use a clear front photo."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "服务器错误: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检测到人脸，请上传正脸清晰照片"
           }
         }
       }
     },
-    "未检测到人脸，请上传正脸清晰照片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No face found. Please use a clear front photo."
+    "未知错误": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown error"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未检测到人脸，请上传正脸清晰照片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知错误"
           }
         }
       }
     },
-    "未知错误" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unknown error"
+    "本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As the child's guardian, I agree to send this photo to third-party AI (Seedream), then deleted."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "未知错误"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。"
           }
         }
       }
     },
-    "查看" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View"
+    "查看": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看"
           }
         }
       }
     },
-    "查看《隐私政策》" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View Privacy Policy"
+    "查看《隐私政策》": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Privacy Policy"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "查看《隐私政策》"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看《隐私政策》"
           }
         }
       }
     },
-    "检测到 %lld 张人脸，请只上传1张照片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld faces found. Please use a photo with one child."
+    "检测到 %lld 张人脸，请只上传1张照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld faces found. Please use a photo with one child."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "检测到 %lld 张人脸，请只上传1张照片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到 %lld 张人脸，请只上传1张照片"
           }
         }
       }
     },
-    "检测到有未完成的绘本，点击可查看最新进展" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You have a book in progress. Tap to check."
+    "检测到有未完成的绘本，点击可查看最新进展": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have a book in progress. Tap to check."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "检测到有未完成的绘本，点击可查看最新进展"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测到有未完成的绘本，点击可查看最新进展"
           }
         }
       }
     },
-    "模拟器保存绘本失败" : {
-
-    },
-    "正在上传照片..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uploading photo..."
+    "模拟器保存绘本失败": {},
+    "正在上传照片...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploading photo..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在上传照片..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在上传照片..."
           }
         }
       }
     },
-    "正在创建订单..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creating order..."
+    "正在创建订单...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating order..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在创建订单..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在创建订单..."
           }
         }
       }
     },
-    "正在唤起支付..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opening payment..."
+    "正在唤起支付...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening payment..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在唤起支付..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在唤起支付..."
           }
         }
       }
     },
-    "正在生成专属绘本" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creating your personalized book"
+    "正在生成专属绘本": {
+      "extractionState": "stale",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating your personalized book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在生成专属绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在生成专属绘本"
           }
         }
       }
     },
-    "正在重新生成..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retrying..."
+    "正在重新生成...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retrying..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在重新生成..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新生成..."
           }
         }
       }
     },
-    "正脸清晰" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear face"
+    "正脸清晰": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear face"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正脸清晰"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正脸清晰"
           }
         }
       }
     },
-    "正脸照" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "a front photo"
+    "正脸照": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a front photo"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正脸照"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正脸照"
           }
         }
       }
     },
-    "没有返回数据" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No data returned"
+    "没有返回数据": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data returned"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "没有返回数据"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有返回数据"
           }
         }
       }
-    },
-    "浙ICP备2026063295号-1A" : {
-
     },
-    "照片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : " photo"
+    "浙ICP备2026063295号-1A": {},
+    "照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " photo"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片"
           }
         }
       }
     },
-    "照片并支付" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : " photo and pay "
+    "照片并支付": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " photo and pay "
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "照片并支付"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片并支付"
           }
         }
       }
     },
-    "生成任务创建超时，请稍后重试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Task creation timed out. Please try again."
+    "生成任务创建超时，请稍后重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task creation timed out. Please try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生成任务创建超时，请稍后重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成任务创建超时，请稍后重试"
           }
         }
       }
     },
-    "生成失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creation Failed"
+    "生成失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creation Failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生成失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成失败"
           }
         }
       }
     },
-    "生成完成！" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "All Done!"
+    "生成完成！": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Done!"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生成完成！"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成完成！"
           }
         }
       }
     },
-    "生成超时，请检查网络后重试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timed out. Please try again."
+    "生成超时，请检查网络后重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out. Please try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "生成超时，请检查网络后重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成超时，请检查网络后重试"
           }
         }
       }
     },
-    "用户取消支付" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Payment cancelled"
+    "用户取消支付": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment cancelled"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用户取消支付"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用户取消支付"
           }
         }
       }
     },
-    "相册权限" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo Library Access"
+    "相册权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Library Access"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "相册权限"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相册权限"
           }
         }
       }
     },
-    "相机权限" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Camera Access"
+    "相机权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera Access"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "相机权限"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机权限"
           }
         }
       }
     },
-    "确定" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
+    "确定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确定"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定"
           }
         }
       }
     },
-    "确定要删除这本绘本吗？删除后将无法恢复。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete this book? It can't be recovered."
+    "确定要删除这本绘本吗？删除后将无法恢复。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this book? It can't be recovered."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确定要删除这本绘本吗？删除后将无法恢复。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确定要删除这本绘本吗？删除后将无法恢复。"
           }
         }
       }
     },
-    "确认取消" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel Anyway"
+    "确认取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel Anyway"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "确认取消"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认取消"
           }
         }
       }
     },
-    "示例" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Example"
+    "示例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "示例"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "示例"
           }
         }
       }
     },
-    "立即支付" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pay Now"
+    "立即支付": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay Now"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "立即支付"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即支付"
           }
         }
       }
     },
-    "第 1 / %lld 页" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page 1 of %lld"
+    "第 1 / %lld 页": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page 1 of %lld"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 1 / %lld 页"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 1 / %lld 页"
           }
         }
       }
     },
-    "绘本主角" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "the Story Star"
+    "绘本主角": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the Story Star"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本主角"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本主角"
           }
         }
       }
     },
-    "绘本创作中..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creating your book..."
+    "绘本创作中...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating your book..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本创作中..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本创作中..."
           }
         }
       }
     },
-    "绘本图片加载失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to load book images"
+    "绘本图片加载失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to load book images"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本图片加载失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本图片加载失败"
           }
         }
       }
     },
-    "绘本定制服务" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Custom Storybook"
+    "绘本定制服务": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom Storybook"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本定制服务"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本定制服务"
           }
         }
       }
     },
-    "绘本已保存到相册" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Book saved to Photos"
+    "绘本已保存到相册": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book saved to Photos"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本已保存到相册"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本已保存到相册"
           }
         }
       }
     },
-    "绘本已生成" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Book Created"
+    "绘本已生成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book Created"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本已生成"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本已生成"
           }
         }
       }
     },
-    "绘本生成中" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creating Your Book"
+    "绘本生成中": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating Your Book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本生成中"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本生成中"
           }
         }
       }
     },
-    "绘本生成失败" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Book Creation Failed"
+    "绘本生成失败": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Book Creation Failed"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本生成失败"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本生成失败"
           }
         }
       }
     },
-    "绘本生成已取消。由于图片生成服务已调用，订单费用无法退回。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelled. Creation had already started, so no refund is possible."
+    "绘本生成已取消。由于图片生成服务已调用，订单费用无法退回。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled. Creation had already started, so no refund is possible."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本生成已取消。由于图片生成服务已调用，订单费用无法退回。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本生成已取消。由于图片生成服务已调用，订单费用无法退回。"
           }
         }
       }
     },
-    "绘本生成成功后，会自动保存在这里\n您可以随时查看、分享和管理" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your books will be saved here.\nView, share, or print them anytime."
+    "绘本生成成功后，会自动保存在这里\n您可以随时查看、分享和管理": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your books will be saved here.\nView, share, or print them anytime."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本生成成功后，会自动保存在这里\n您可以随时查看、分享和管理"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本生成成功后，会自动保存在这里\n您可以随时查看、分享和管理"
           }
         }
       }
     },
-    "绘本生成过程中遇到异常，请添加客服微信协助处理。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Something went wrong. Please email babybooksupport@163.com for help."
+    "绘本生成过程中遇到异常，请添加客服微信协助处理。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong. Please email babybooksupport@163.com for help."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本生成过程中遇到异常，请添加客服微信协助处理。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本生成过程中遇到异常，请添加客服微信协助处理。"
           }
         }
       }
     },
-    "绘本示例" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sample Pages"
+    "绘本示例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample Pages"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "绘本示例"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘本示例"
           }
         }
       }
     },
-    "继续" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue"
+    "继续": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
           }
         }
       }
     },
-    "继续生成" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep Creating"
+    "继续生成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Creating"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续生成"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续生成"
           }
         }
       }
     },
-    "网络开小差了，正在重试..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network issue, retrying..."
+    "网络开小差了，正在重试...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network issue, retrying..."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "网络开小差了，正在重试..."
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络开小差了，正在重试..."
           }
         }
       }
     },
-    "网络开小差了，正在重试…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network issue, retrying…"
+    "网络开小差了，正在重试…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network issue, retrying…"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "网络开小差了，正在重试…"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络开小差了，正在重试…"
           }
         }
       }
     },
-    "网络连接中断，请检查网络后重试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection lost. Please try again."
+    "网络连接中断，请检查网络后重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection lost. Please try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "网络连接中断，请检查网络后重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络连接中断，请检查网络后重试"
           }
         }
       }
     },
-    "网络连接异常，请检查网络后重试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network error. Please try again."
+    "网络连接异常，请检查网络后重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error. Please try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "网络连接异常，请检查网络后重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络连接异常，请检查网络后重试"
           }
         }
       }
     },
-    "网络错误: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Network error: %@"
+    "网络错误: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "网络错误: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "网络错误: %@"
           }
         }
       }
     },
-    "职业认知绘本，了解各种有趣的职业。医生、消防员、宇航员、老师...激发对未来的想象。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meet fun jobs — doctor, firefighter, astronaut, teacher, and more — and dream big!"
+    "职业认知绘本，了解各种有趣的职业。医生、消防员、宇航员、老师...激发对未来的想象。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meet fun jobs — doctor, firefighter, astronaut, teacher, and more — and dream big!"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "职业认知绘本，了解各种有趣的职业。医生、消防员、宇航员、老师...激发对未来的想象。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "职业认知绘本，了解各种有趣的职业。医生、消防员、宇航员、老师...激发对未来的想象。"
           }
         }
       }
     },
-    "背景干净" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clean background"
+    "背景干净": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean background"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "背景干净"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "背景干净"
           }
         }
       }
     },
-    "获取实体书" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Printed Book"
+    "获取实体书": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Printed Book"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "获取实体书"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取实体书"
           }
         }
       }
     },
-    "订单信息" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Order Details"
+    "订单信息": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order Details"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "订单信息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "订单信息"
           }
         }
       }
     },
-    "认识颜色" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My First Colors"
+    "认识颜色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My First Colors"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "认识颜色"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "认识颜色"
           }
         }
       }
     },
-    "让照片里的TA  成为" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your little one is "
+    "让照片里的TA  成为": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your little one is "
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "让照片里的TA  成为"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让照片里的TA  成为"
           }
         }
       }
     },
-    "请上传" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please upload"
+    "请上传": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please upload"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请上传"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请上传"
           }
         }
       }
     },
-    "请上传照片并完成支付" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload a Photo and Pay"
+    "请上传照片并完成支付": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload a Photo and Pay"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请上传照片并完成支付"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请上传照片并完成支付"
           }
         }
       }
     },
-    "请及时保存 卸载app后将无法恢复" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save now — it can't be restored after uninstalling."
+    "请及时保存 卸载app后将无法恢复": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save now — it can't be restored after uninstalling."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请及时保存 卸载app后将无法恢复"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请及时保存 卸载app后将无法恢复"
           }
         }
       }
     },
-    "谢谢阅读！" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The End!"
+    "谢谢阅读！": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The End!"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "谢谢阅读！"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢阅读！"
           }
         }
       }
     },
-    "身体认知绘本，帮助认识自己的身体部位。包含头部、眼睛、耳朵、鼻子、嘴巴、脖子、手、肚子、脚9个部位的可爱认知。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A fun way to learn body parts — head, eyes, ears, nose, mouth, neck, hands, tummy, and feet."
+    "身体认知绘本，帮助认识自己的身体部位。包含头部、眼睛、耳朵、鼻子、嘴巴、脖子、手、肚子、脚9个部位的可爱认知。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A fun way to learn body parts — head, eyes, ears, nose, mouth, neck, hands, tummy, and feet."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "身体认知绘本，帮助认识自己的身体部位。包含头部、眼睛、耳朵、鼻子、嘴巴、脖子、手、肚子、脚9个部位的可爱认知。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "身体认知绘本，帮助认识自己的身体部位。包含头部、眼睛、耳朵、鼻子、嘴巴、脖子、手、肚子、脚9个部位的可爱认知。"
           }
         }
       }
     },
-    "返回首页" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back to Home"
+    "返回首页": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Home"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "返回首页"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回首页"
           }
         }
       }
     },
-    "还没有绘本" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No Books Yet"
+    "还没有绘本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Books Yet"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "还没有绘本"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有绘本"
           }
         }
       }
     },
-    "这是我" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This Is Me"
+    "这是我": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Is Me"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这是我"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是我"
           }
         }
       }
     },
-    "连接服务器超时，请检查网络或稍后重试" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection timed out. Please try again."
+    "连接服务器超时，请检查网络或稍后重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection timed out. Please try again."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "连接服务器超时，请检查网络或稍后重试"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接服务器超时，请检查网络或稍后重试"
           }
         }
       }
     },
-    "选择照片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose Photo"
+    "选择照片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Photo"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择照片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择照片"
           }
         }
       }
     },
-    "需要访问相册才能选择照片，请在设置中开启权限" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo access is needed to pick a photo. Enable it in Settings."
+    "需要访问相册才能选择照片，请在设置中开启权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo access is needed to pick a photo. Enable it in Settings."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要访问相册才能选择照片，请在设置中开启权限"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要访问相册才能选择照片，请在设置中开启权限"
           }
         }
       }
     },
-    "需要访问相册权限才能保存绘本图片" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo access is needed to save your book. Enable it in Settings."
+    "需要访问相册权限才能保存绘本图片": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo access is needed to save your book. Enable it in Settings."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要访问相册权限才能保存绘本图片"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要访问相册权限才能保存绘本图片"
           }
         }
       }
     },
-    "需要访问相机才能拍摄照片，请在设置中开启权限" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Camera access is needed to take a photo. Enable it in Settings."
+    "需要访问相机才能拍摄照片，请在设置中开启权限": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera access is needed to take a photo. Enable it in Settings."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "需要访问相机才能拍摄照片，请在设置中开启权限"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要访问相机才能拍摄照片，请在设置中开启权限"
           }
         }
       }
     },
-    "预计共需要" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About "
+    "预计共需要": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About "
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "预计共需要"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预计共需要"
           }
         }
       }
     },
-    "颜色认知绘本，帮助认识红、橙、黄、绿、蓝、紫等基础颜色。通过可爱的插画和场景，让颜色学习变得有趣。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Learn red, orange, yellow, green, blue, purple, and more in fun scenes!"
+    "颜色认知绘本，帮助认识红、橙、黄、绿、蓝、紫等基础颜色。通过可爱的插画和场景，让颜色学习变得有趣。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn red, orange, yellow, green, blue, purple, and more in fun scenes!"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "颜色认知绘本，帮助认识红、橙、黄、绿、蓝、紫等基础颜色。通过可爱的插画和场景，让颜色学习变得有趣。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色认知绘本，帮助认识红、橙、黄、绿、蓝、紫等基础颜色。通过可爱的插画和场景，让颜色学习变得有趣。"
           }
         }
       }
     },
-    "验证失败: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verification failed: %@"
+    "验证失败: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verification failed: %@"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "验证失败: %@"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "验证失败: %@"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

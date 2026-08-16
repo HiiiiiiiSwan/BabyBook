@@ -628,13 +628,20 @@ struct UploadPhotoSheet: View {
                         .font(.system(size: 24, weight: .bold))
                         .foregroundColor(DesignTokens.Colors.primaryText)
 
-                    // 分段拼接以便本地化（Text 嵌套无法被 String Catalog 提取）；中文显示与原来完全一致
+                    // 分段拼接以便本地化（Text 嵌套无法被 String Catalog 提取）
+                    // 四段必须各自显式设置相同字号：拼接 Text 的尾部 modifier 传播行为不确定，会导致价格段字号偏大
                     Text("定制专属《\(book.name)》，仅需")
-                        + Text("1张").foregroundColor(DesignTokens.Colors.primary)
-                        + Text("照片并支付")
-                        + Text(displayPrice(for: book)).foregroundColor(DesignTokens.Colors.primary)
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(DesignTokens.Colors.secondaryText)
+                    + Text("1张")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(DesignTokens.Colors.primary)
+                    + Text("照片并支付")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(DesignTokens.Colors.secondaryText)
+                    + Text(displayPrice(for: book))
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundColor(DesignTokens.Colors.primary)
                 }
                 Spacer()
                 Button(action: {
@@ -802,25 +809,21 @@ struct UploadPhotoSheet: View {
     // MARK: - 隐私合规：上传前明确同意区块（默认未勾选）
     private var consentSection: some View {
         HStack(alignment: .top, spacing: 10) {
-            // 复选框（默认未勾选，用户需主动点击）
-            Button(action: {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    hasConsented.toggle()
-                }
-            }) {
-                Image(systemName: hasConsented ? "checkmark.square.fill" : "square")
-                    .font(.system(size: 20))
-                    .foregroundColor(hasConsented ? DesignTokens.Colors.primary : DesignTokens.Colors.tertiaryText)
-            }
-            .buttonStyle(.plain)
+            // 复选框（纯展示；勾选热区为整张卡片，见下方 onTapGesture）
+            // symbolEffect replace 切换干脆利落，避免 crossfade 拖影造成的"没点中"错觉
+            Image(systemName: hasConsented ? "checkmark.square.fill" : "square")
+                .font(.system(size: 20))
+                .foregroundColor(hasConsented ? DesignTokens.Colors.primary : DesignTokens.Colors.tertiaryText)
+                .symbolReplaceTransition()
 
             // 同意说明文字：披露第三方 AI、生成后删除、监护人身份确认、隐私政策入口
             VStack(alignment: .leading, spacing: 4) {
-                Text("我已阅读并同意上传照片用于 AI 绘本生成。照片将上传至服务器并发送给第三方 AI 服务（火山引擎豆包 Seedream）用于生成绘本，生成完成后立即删除，不作其他用途。若照片包含儿童，我确认本人为其家长或监护人并同意此次上传。")
+                Text("本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。")
                     .font(.system(size: 12))
                     .foregroundColor(DesignTokens.Colors.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
 
+                // 隐私政策链接保持独立按钮，点击不会被外层卡片热区拦截
                 Button(action: { openPrivacyPolicy() }) {
                     Text("查看《隐私政策》")
                         .font(.system(size: 12, weight: .semibold))
@@ -836,6 +839,17 @@ struct UploadPhotoSheet: View {
                 .stroke(consentShake ? DesignTokens.Colors.primary : Color.clear, lineWidth: 1)
         )
         .cornerRadius(12)
+        // 整卡可点：contentShape 把热区扩到整个卡片（含 padding 区），隐私政策按钮内层优先响应不受影响
+        .contentShape(Rectangle())
+        .onTapGesture {
+            // easeOut 0.12s 起步即动 + 触觉反馈，点中感立竿见影
+            withAnimation(.easeOut(duration: 0.12)) {
+                hasConsented.toggle()
+            }
+            #if canImport(UIKit)
+            UISelectionFeedbackGenerator().selectionChanged()
+            #endif
+        }
         .padding(.horizontal, DesignTokens.Layout.pagePadding)
         .padding(.top, 16)
         .offset(x: consentShake ? -6 : 0)

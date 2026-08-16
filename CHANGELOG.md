@@ -10,6 +10,14 @@
 
 ## [Unreleased]
 
+### 2026-08-16（上传弹窗打磨 + 格内横带治理）
+
+- `fix` **上传弹窗副标题价格字号偏大**：`Text + Text` 拼接尾部 `.font` 传播行为不确定导致价格段未受约束 → 四段各自显式同设 14pt/medium，双语截图验收一致
+- `fix` **隐私协议文案两轮简化**：中文 5 行 → 2 行「本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。」，英文 5 行 → 2 行（监护人前置句型才压进 2 行），合规四要素全保留；第三方具名由「火山引擎豆包 Seedream」简化为「Seedream」（完整披露在隐私政策详情页）；xcstrings 同步
+- `feat` **隐私协议整卡热区 + 勾选反馈加速**：`contentShape` 把勾选热区扩到整张卡片（隐私政策链接内层优先不被拦截）；动画 easeInOut 0.2s → easeOut 0.12s；图标切换改 `symbolEffect(.replace)`（新增 `symbolReplaceTransition()` iOS 17 兼容扩展）；新增 `UISelectionFeedbackGenerator` 触觉反馈——解决「以为没点中」
+- `fix` **Book003 格 5 抱枕遮脸**：prompt 改为双手环抱抱枕于胸前、抱枕位于画面下半部分、完整头部清晰可见；后端 prompts.ts 与沙盒脚本同步
+- `fix` **AI 格内自画白色横带漏检**：prompt 网格段新增「格子内部禁止上下拼接/横贯白带」约束；grid-detect.util 新增格内横线扫描（全图扫描得分被稀释到阈值以下漏检，改逐格扫描 + 上下 20px 上下文有内容才判定，排除格顶/底 60px 与白色衣服误报），实测 cc45be6b 单 6 格白带全部检出
+
 ### 2026-08-15（晚：英文本地化 1.1.0 存档 + 首页封面横向画廊）
 
 - `feat` **英文本地化（版本 1.1.0 build 14）**：String Catalog（Localizable.xcstrings，156 条译文）+ en.lproj；英文 App 名 **StoryStar**；全端文案改分段拼接以便 String Catalog 提取（首页标题/上传弹窗等）；Info.plist 与 pbxproj 版本号同步升级

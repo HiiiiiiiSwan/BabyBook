@@ -103,6 +103,19 @@ extension ToolbarContent {
     }
 }
 
+// MARK: - SF Symbols 切换过渡兼容
+extension View {
+    /// iOS 17+ 使用 symbolEffect replace 过渡（干脆利落），iOS 16 直接瞬时切换。
+    @ViewBuilder
+    func symbolReplaceTransition() -> some View {
+        if #available(iOS 17.0, *) {
+            self.contentTransition(.symbolEffect(.replace))
+        } else {
+            self
+        }
+    }
+}
+
 // MARK: - Color Hex Extension
 extension Color {
     init(hex: String) {
