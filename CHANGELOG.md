@@ -17,6 +17,7 @@
 - `feat` **隐私协议整卡热区 + 勾选反馈加速**：`contentShape` 把勾选热区扩到整张卡片（隐私政策链接内层优先不被拦截）；动画 easeInOut 0.2s → easeOut 0.12s；图标切换改 `symbolEffect(.replace)`（新增 `symbolReplaceTransition()` iOS 17 兼容扩展）；新增 `UISelectionFeedbackGenerator` 触觉反馈——解决「以为没点中」
 - `fix` **Book003 格 5 抱枕遮脸**：prompt 改为双手环抱抱枕于胸前、抱枕位于画面下半部分、完整头部清晰可见；后端 prompts.ts 与沙盒脚本同步
 - `fix` **AI 格内自画白色横带漏检**：prompt 网格段新增「格子内部禁止上下拼接/横贯白带」约束；grid-detect.util 新增格内横线扫描（全图扫描得分被稀释到阈值以下漏检，改逐格扫描 + 上下 20px 上下文有内容才判定，排除格顶/底 60px 与白色衣服误报），实测 cc45be6b 单 6 格白带全部检出
+- `chore` **嘴部/横带修复沙盒通过并部署生产**：v5-mouthfix-baby3（颜色认知×无牙宝宝）79.1s 一次通过——9 格全抿嘴无牙、零格内横带、格 5 抱枕不遮脸、五官高还原；rsync 三目录（排除 .env*）+ `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build` 完成，/health 200、容器内 dist 版本核验一致；待 TestFlight 实单验收
 
 ### 2026-08-15（晚：英文本地化 1.1.0 存档 + 首页封面横向画廊）
 
