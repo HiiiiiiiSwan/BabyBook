@@ -311,6 +311,22 @@
         }
       }
     },
+    "下载持续失败，请检查网络后点击重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download keeps failing. Check your network and tap Retry."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载持续失败，请检查网络后点击重试"
+          }
+        }
+      }
+    },
     "专属定制绘本": {
       "localizations": {
         "en": {
@@ -547,6 +563,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "保存权限"
+          }
+        }
+      }
+    },
+    "保存绘本到本地失败，请重试": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the book to this device. Please try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存绘本到本地失败，请重试"
           }
         }
       }
@@ -2577,6 +2609,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "选择照片"
+          }
+        }
+      }
+    },
+    "重新下载": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新下载"
           }
         }
       }

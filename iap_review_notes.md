@@ -33,7 +33,7 @@ The printed physical book is an optional value-added service and can only be pur
 
 ---
 
-## Book002 - 《我长大想做什么》(What I Want to Be When I Grow Up)
+## Book002 - 《我长大想做什么》(My Dream Job)
 
 ```
 This In-App Purchase is a consumable purchase.
@@ -46,7 +46,7 @@ https://res.cloudinary.com/hzsgsr4o/image/upload/f_auto,q_auto/babybook-review-t
 (This photo is provided solely for App Review testing. It will not be stored or used for any commercial purpose.)
 
 Purchase & Generation Flow:
-1. Open the "What I Want to Be When I Grow Up" picture book detail page.
+1. Open the "My Dream Job" picture book detail page.
 2. Tap the orange "Customize Now" button at the bottom.
 3. Upload the sample photo from the link above.
 4. Complete the Apple In-App Purchase.
@@ -85,6 +85,6 @@ The printed physical book is an optional value-added service and can only be pur
 
 | 商品 ID | 绘本 | Review Notes 版本 |
 |---|---|---|
-| com.shihui.babybook.book001 | 《这是我》 | Book001 |
-| com.shihui.babybook.book002 | 《我长大想做什么》 | Book002 |
-| com.shihui.babybook.book003 | 《认识颜色》 | Book003 |
+| com.shihui.babybookai.book001 | 《这是我》 | Book001 |
+| com.shihui.babybookai.book002 | 《我长大想做什么》 | Book002 |
+| com.shihui.babybookai.book003 | 《认识颜色》 | Book003 |

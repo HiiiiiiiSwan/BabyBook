@@ -41,6 +41,11 @@ enum APIConfig {
     static let requestTimeout: TimeInterval = 30
     static let uploadTimeout: TimeInterval = 60
 
+    // 绘本产物下载超时（MB 级图片，慢网络/跨境链路下需要更长的整体资源超时，
+    // 否则 2MB 整图在 60s 资源超时内传不完会反复失败——审核卡 90% 的根因）
+    static let downloadRequestTimeout: TimeInterval = 60
+    static let downloadResourceTimeout: TimeInterval = 300
+
     // 是否使用 Mock 数据（不连接后端）
     static let useMockData = false
 

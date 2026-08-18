@@ -10,6 +10,14 @@
 
 ## [Unreleased]
 
+### 2026-08-18
+
+- `chore` **hotfix 合回 main 并合入 i18n 分支（版本 1.1.0 build 15）**：main 快进至 57fcb4e；合并 main 解决 4 处冲突——版本号保留 1.1.0、build 升 15（14 已被 1.0.1 hotfix 占用，Info.plist + pbxproj 两处）；GeneratingView 取 hotfix 下载重构成果（旧无限重试函数 retryDownloadAndPreload 删除），hotfix 新增字符串全部补 String(localized:) 包裹（顺带补齐 i18n 分支漏包裹的两处「网络连接异常」toast）；xcstrings +3 条译文：重新下载 Download Again / 下载持续失败… / 保存绘本到本地失败…
+- `docs` **ASO 中文截图套装入库 + IAP 审核备注对齐新 App**（存档在 hotfix/download-stuck-90 分支，纯文档/设计资产，不影响已上传的 1.0.1(14) 二进制）：
+  - `design/appstore2/`（39MB）：5 张 App 页面实截图（首页/详情/上传/生成中/完成）+ ASO 五联套装「STAR-TURN-CREATE-LEARN-KEEP」——5 个利益点目录各含 scaffold 脚手架、assets/ 5 张插画素材、**final/ 5 张 1320×2868 成品**（待验收）、showcase 总览图；archive/ 为过程稿
+  - `iap_review_notes.md`：Book002 英文名统一为 **My Dream Job**（对齐 i18n 英文译名）；三个 IAP 商品 ID 更正为新 bundle 前缀 `com.shihui.babybookai.book00X`（旧 `com.shihui.babybook.*` 前缀随新 App 更换）
+
+
 ### 2026-08-16（上传弹窗打磨 + 格内横带治理）
 
 - `fix` **上传弹窗副标题价格字号偏大**：`Text + Text` 拼接尾部 `.font` 传播行为不确定导致价格段未受约束 → 四段各自显式同设 14pt/medium，双语截图验收一致
@@ -18,6 +26,17 @@
 - `fix` **Book003 格 5 抱枕遮脸**：prompt 改为双手环抱抱枕于胸前、抱枕位于画面下半部分、完整头部清晰可见；后端 prompts.ts 与沙盒脚本同步
 - `fix` **AI 格内自画白色横带漏检**：prompt 网格段新增「格子内部禁止上下拼接/横贯白带」约束；grid-detect.util 新增格内横线扫描（全图扫描得分被稀释到阈值以下漏检，改逐格扫描 + 上下 20px 上下文有内容才判定，排除格顶/底 60px 与白色衣服误报），实测 cc45be6b 单 6 格白带全部检出
 - `chore` **嘴部/横带修复沙盒通过并部署生产**：v5-mouthfix-baby3（颜色认知×无牙宝宝）79.1s 一次通过——9 格全抿嘴无牙、零格内横带、格 5 抱枕不遮脸、五官高还原；rsync 三目录（排除 .env*）+ `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build` 完成，/health 200、容器内 dist 版本核验一致；待 TestFlight 实单验收
+
+
+### 2026-08-16
+
+- `fix` **审核被拒 2.1(a)：支付后卡 90% 超 10 分钟**（1.0.1 build 13 被拒，hotfix/download-stuck-90 分支，基于 93d1f41 独立修复不含 i18n）：
+  - **根因**：审核截图状态文案为「创作完成 正在呈现…」= 后端已 COMPLETED，卡住的是**下载产物阶段**而非生成；下载复用 API 短超时 session（request 30s / resource 60s），跨境慢链路下 2MB 整图 60s 传不完反复超时，且**重试无上限**（递归 currentAttempt+1 永不退出）、每次从零重下、9 张页图全并发互拖带宽——三环叠加导致永远卡 90% + toast 常驻
+  - **下载独立 session**：`NetworkService` 新增 `downloadSession`（request 60s / resource **300s**），与 API 短请求隔离；`downloadFile` 补 URLError 详细日志（code/描述/底层错误），HTTP 非 2xx 也打印状态码
+  - **整图重试加上限**：最多 3 次（间隔 2/4/6s 递增，可被网络恢复打断；3 次足以覆盖瞬时抖动，再多次极少救得回。快速失败场景约 15 秒即出手动出口，全丢包黑洞最坏约 3 分钟）；耗尽后**不再无限卡死**，停在本页展示「重新下载」按钮 + toast「下载持续失败，请检查网络后点击重试」——绘本在后端已生成完成，只是下载受阻，不跳「生成失败」页误导；用户点击或**网络恢复自动**重新下载
+  - **页图降级回退**：两轮尝试仍失败则放弃页图，回退「只用整图、PDF 本地 836 均分切 9 页」（现成代码路径）——完成流程最多只依赖 1 张整图（~2MB）能传完，而非 10 个请求全部成功；页图并发 9→3 张一组限流
+  - **本地写盘失败与网络失败区分**：写盘失败直接失败页（重试无意义），文案独立
+  - 版本号 1.0.1 / build 14（Info.plist + pbxproj 两处，GENERATE_INFOPLIST_FILE=NO 老规矩）；**注意：1.1.0 归档前 build 需从 15 开始**（14 已被本 hotfix 占用）
 
 ### 2026-08-15（晚：英文本地化 1.1.0 存档 + 首页封面横向画廊）
 
