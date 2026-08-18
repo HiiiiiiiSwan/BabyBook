@@ -10,6 +10,12 @@
 
 ## [Unreleased]
 
+### 2026-08-18
+
+- `docs` **ASO 中文截图套装入库 + IAP 审核备注对齐新 App**（存档在 hotfix/download-stuck-90 分支，纯文档/设计资产，不影响已上传的 1.0.1(14) 二进制）：
+  - `design/appstore2/`（39MB）：5 张 App 页面实截图（首页/详情/上传/生成中/完成）+ ASO 五联套装「STAR-TURN-CREATE-LEARN-KEEP」——5 个利益点目录各含 scaffold 脚手架、assets/ 5 张插画素材、**final/ 5 张 1320×2868 成品**（待验收）、showcase 总览图；archive/ 为过程稿
+  - `iap_review_notes.md`：Book002 英文名统一为 **My Dream Job**（对齐 i18n 英文译名）；三个 IAP 商品 ID 更正为新 bundle 前缀 `com.shihui.babybookai.book00X`（旧 `com.shihui.babybook.*` 前缀随新 App 更换）
+
 ### 2026-08-16
 
 - `fix` **审核被拒 2.1(a)：支付后卡 90% 超 10 分钟**（1.0.1 build 13 被拒，hotfix/download-stuck-90 分支，基于 93d1f41 独立修复不含 i18n）：
