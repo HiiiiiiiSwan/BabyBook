@@ -31,6 +31,7 @@ struct GeneratingView: View {
     @State private var pollingProgressTimer: Timer?
     @State private var isPollingPaused = false               // AI 生图阶段是否因网络异常暂停
     @State private var isWaitingRetry = false          // 是否处于重试等待中
+    @State private var showManualRetryButton = false   // 整图自动重试耗尽后，展示「重新下载」按钮交给用户
     @State private var isVerifyingFailure = false       // 是否正在核实失败（查订单状态，防重复触发）
     @State private var failureVerifyTask: Task<Void, Never>?  // 核实失败状态的任务句柄，用于页面消失时取消
     @State private var networkRecoveredContinuation: CheckedContinuation<Void, Never>?  // 网络恢复时打断等待
@@ -154,6 +155,22 @@ struct GeneratingView: View {
                 .foregroundColor(Color(hex: "#666666"))
                 .multilineTextAlignment(.center)
                 .lineSpacing(4)
+                // 防止「重新下载」按钮出现时副标题第二行被布局压缩截断
+                .fixedSize(horizontal: false, vertical: true)
+
+            // 下载自动重试耗尽后的手动出口：绘本已生成完成，只是下载受阻，
+            // 不能无限自动重试把用户卡死在本页（审核卡 90% 被拒的教训）
+            if showManualRetryButton {
+                Button(action: manualRetryDownload) {
+                    Text("重新下载")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundColor(.white)
+                        .frame(width: 160, height: 44)
+                        .background(Color(hex: "#F28C28"))
+                        .clipShape(Capsule())
+                }
+                .transition(.opacity)
+            }
         }
         .padding(.horizontal, 24)
     }
@@ -525,6 +542,12 @@ struct GeneratingView: View {
             resumeRetryWaitImmediately()
             return
         }
+        // 自动重试已耗尽、等待手动重试时：网络恢复即自动重新下载，无需用户再点
+        if showManualRetryButton {
+            print("[生成页-网络] 网络恢复，自动重新发起下载")
+            manualRetryDownload()
+            return
+        }
         // AI 生图阶段：恢复匀速进度，并确保轮询仍在运行（断网期间挂起的请求可能已被系统丢弃）
         guard !isFinalizing, !navigateToComplete, !navigateToFailureResult else { return }
         resumePollingProgressAnimation()
@@ -688,37 +711,111 @@ struct GeneratingView: View {
         statusManager.isTimeout = false
     }
 
-    // MARK: - 下载绘本全部产物（整图 + 模板 v2 的 9 张页图）
-    /// 整图：优先 fullImageUrl（设计稿合成整图，展示用），回退 resultUrl（兼容旧后端）。
-    /// 页图：pageUrls 存在且为 9 张时并发下载（PDF 用）；否则返回空数组（PDF 回退均分切整图）。
-    private func downloadBookArtifacts(task: BackendTask) async throws -> (imageData: Data, pageImages: [Data]) {
+    // MARK: - 整图下载（单次尝试）
+    /// 优先 fullImageUrl（设计稿合成整图，展示用），回退 resultUrl（兼容旧后端）。
+    private func downloadFullImage(task: BackendTask) async throws -> Data {
         guard let fullUrl = task.fullImageUrl ?? task.resultUrl else {
             throw NSError(domain: "BabyBook", code: -1, userInfo: [NSLocalizedDescriptionKey: "任务结果为空"])
         }
-        let imageData = try await NetworkService.shared.downloadFile(from: fullUrl)
-        guard !Task.isCancelled else { throw CancellationError() }
-        print("[生成页-下载] 整图下载成功，\(imageData.count) bytes，来源: \(task.fullImageUrl != nil ? "fullImageUrl" : "resultUrl")")
+        return try await NetworkService.shared.downloadFile(from: fullUrl)
+    }
 
-        var pageImages: [Data] = []
-        if let pageUrls = task.pageUrls, pageUrls.count == 9 {
-            pageImages = try await withThrowingTaskGroup(of: (Int, Data).self) { group in
-                for (index, url) in pageUrls.enumerated() {
+    // MARK: - 整图下载（自动重试有上限，耗尽后交还用户手动重试）
+    /// 返回 nil 表示自动重试耗尽或已取消：耗尽时已切换为手动重试状态，流程不再自动推进。
+    /// 绘本在后端已生成完成，下载受阻只是网络问题——不能无限自动重试把用户卡死在 90%
+    ///（审核被拒根因），也不能跳「生成失败」页误导用户；耗尽后停在本页展示「重新下载」
+    /// 按钮，网络恢复时也会自动重新下载。
+    private func downloadFullImageWithAutoRetry(task: BackendTask) async -> Data? {
+        // 3 次足以覆盖瞬时抖动（电梯/Wi-Fi 切换多在 1~2 次内恢复），再多次也极少救得回；
+        // 快速失败（服务器错误/拒连/DNS）约 15 秒出手动按钮，
+        // 全丢包黑洞的最坏情况约 3 分钟（3×60s 请求超时 + 2+4s 间隔）
+        let maxAttempts = 3
+        let retryIntervals: [UInt64] = [2, 4, 6].map { $0 * 1_000_000_000 }
+
+        for attempt in 1...maxAttempts {
+            guard !Task.isCancelled else { return nil }
+            do {
+                let data = try await downloadFullImage(task: task)
+                await MainActor.run {
+                    resumeFinalizingProgressAnimation()
+                    hideNetworkToast()
+                }
+                print("[生成页-下载] 整图下载成功（第 \(attempt)/\(maxAttempts) 次尝试），\(data.count) bytes")
+                return data
+            } catch {
+                guard !Task.isCancelled else { return nil }
+                print("[生成页-下载] 整图第 \(attempt)/\(maxAttempts) 次下载失败: \(error)")
+                if attempt == maxAttempts { break }
+                await MainActor.run {
+                    pauseFinalizingProgressAnimation()
+                    statusText = "创作完成 正在呈现…"
+                    showNetworkToast("网络开小差了，正在重试...")
+                }
+                // 等待递增间隔（若期间网络恢复，会被立刻打断，尽早重试）
+                await waitForRetry(nanoseconds: retryIntervals[min(attempt - 1, retryIntervals.count - 1)])
+            }
+        }
+
+        await MainActor.run {
+            guard !navigateToComplete else { return }
+            pauseFinalizingProgressAnimation()
+            showNetworkToast("下载持续失败，请检查网络后点击重试")
+            showManualRetryButton = true
+            print("[生成页-下载] 整图自动重试 \(maxAttempts) 次全部失败，切换为手动重试")
+        }
+        return nil
+    }
+
+    // MARK: - 页图下载（两轮尝试，仍失败则降级整图均分，绝不阻塞完成流程）
+    /// 页图仅用于 PDF 排版增强；慢链路下允许放弃页图，回退为「只用整图、PDF 本地均分切 9 页」。
+    /// 这样完成流程最多只依赖 1 张整图（约 2MB）能传完，而不是 10 个请求全部成功。
+    private func downloadPageImagesWithFallback(task: BackendTask) async -> [Data] {
+        guard let pageUrls = task.pageUrls, pageUrls.count == 9 else {
+            print("[生成页-下载] 无 pageUrls（旧后端/旧数据），PDF 将回退均分切整图")
+            return []
+        }
+        for round in 1...2 {
+            guard !Task.isCancelled else { return [] }
+            do {
+                let images = try await downloadPageImages(pageUrls: pageUrls)
+                print("[生成页-下载] 9 张页图下载成功（第 \(round)/2 轮）")
+                return images
+            } catch {
+                guard !Task.isCancelled else { return [] }
+                print("[生成页-下载] 页图第 \(round)/2 轮下载失败: \(error)")
+                if round < 2 {
+                    await waitForRetry(nanoseconds: 3_000_000_000)
+                }
+            }
+        }
+        print("[生成页-下载] 页图两轮均失败，降级为整图均分切 9 页完成流程")
+        return []
+    }
+
+    // MARK: - 页图限流并发下载（3 张一组，避免 9 路并发在慢链路下互相拖垮带宽）
+    private func downloadPageImages(pageUrls: [String]) async throws -> [Data] {
+        var results = [Data?](repeating: nil, count: pageUrls.count)
+        let batchSize = 3
+        var batchStart = 0
+        while batchStart < pageUrls.count {
+            let batchEnd = min(batchStart + batchSize, pageUrls.count)
+            try await withThrowingTaskGroup(of: (Int, Data).self) { group in
+                for index in batchStart..<batchEnd {
                     group.addTask {
-                        let data = try await NetworkService.shared.downloadFile(from: url)
+                        let data = try await NetworkService.shared.downloadFile(from: pageUrls[index])
                         return (index, data)
                     }
                 }
-                var results: [(Int, Data)] = []
-                for try await result in group {
-                    results.append(result)
+                for try await (index, data) in group {
+                    results[index] = data
                 }
-                return results.sorted { $0.0 < $1.0 }.map { $0.1 }
             }
-            print("[生成页-下载] 9 张页图下载成功")
-        } else {
-            print("[生成页-下载] 无 pageUrls（旧后端/旧数据），PDF 将回退均分切整图")
+            batchStart = batchEnd
         }
-        return (imageData, pageImages)
+        // 任一张失败时 taskGroup 已抛错，能走到这里理论上全部成功；数量兜底校验防万一
+        let completed = results.compactMap { $0 }
+        guard completed.count == pageUrls.count else { throw APIError.noData }
+        return completed
     }
 
     // MARK: - 生成完成后处理：下载、保存、预加载、跳转
@@ -737,32 +834,54 @@ struct GeneratingView: View {
             statusText = "创作完成 正在呈现…"
         }
 
+        // 整图必须成功（无降级）：自动重试耗尽则已转为手动重试状态，本函数不再推进
+        guard let imageData = await downloadFullImageWithAutoRetry(task: task) else { return }
+        guard !Task.isCancelled else { return }
+
+        // 页图是 PDF 排版增强项：两轮尝试仍失败则降级为整图均分，不阻塞完成流程
+        let pageImages = await downloadPageImagesWithFallback(task: task)
+        guard !Task.isCancelled else { return }
+
+        await finishWithDownloadedArtifacts(imageData: imageData, pageImages: pageImages, task: task)
+    }
+
+    // MARK: - 下载完成后的保存、预加载与跳转
+    private func finishWithDownloadedArtifacts(imageData: Data, pageImages: [Data], task: BackendTask) async {
         do {
-            let (imageData, pageImages) = try await downloadBookArtifacts(task: task)
-            guard !Task.isCancelled else { return }
-
             try writeGeneratedBook(imageData: imageData, pageImages: pageImages, createTime: parseISODate(task.updatedAt))
-
-            #if canImport(UIKit)
-            let preloaded = UIImage(data: imageData)
-            print("[生成页-下载] 图片预加载结果: \(preloaded == nil ? "失败" : "成功")")
-            #else
-            let preloaded: UIImage? = nil
-            #endif
-
-            stopFinalizingProgressAnimation()
-            OrderStatusManager.shared.clearSavedOrder()
-            await navigateToCompleteWithMinDelay(preloadedImage: preloaded)
         } catch {
-            guard !Task.isCancelled else { return }
-            print("下载或预加载图片失败: \(error)")
+            // 本地写盘失败重试无意义，直接进失败页（与网络下载失败区分，便于定位）
+            print("[生成页-下载] 写入本地失败: \(error)")
             await MainActor.run {
-                // 下载失败：暂停进度，进度停在当前位置
-                pauseFinalizingProgressAnimation()
-                statusText = "创作完成 正在呈现…"
-                showNetworkToast("网络开小差了，正在重试...")
+                failureErrorMessage = "保存绘本到本地失败，请重试"
+                navigateToFailureResult = true
+                hideNetworkToast()
             }
-            await retryDownloadAndPreload(error: error)
+            return
+        }
+
+        #if canImport(UIKit)
+        let preloaded = UIImage(data: imageData)
+        print("[生成页-下载] 图片预加载结果: \(preloaded == nil ? "失败" : "成功")")
+        #else
+        let preloaded: UIImage? = nil
+        #endif
+
+        stopFinalizingProgressAnimation()
+        OrderStatusManager.shared.clearSavedOrder()
+        await navigateToCompleteWithMinDelay(preloadedImage: preloaded)
+    }
+
+    // MARK: - 手动重试下载（自动重试耗尽后由用户点击，或网络恢复时自动触发）
+    private func manualRetryDownload() {
+        guard showManualRetryButton else { return }
+        print("[生成页-下载] 触发手动重新下载")
+        showManualRetryButton = false
+        hideNetworkToast()
+        resumeFinalizingProgressAnimation()
+        downloadTask?.cancel()
+        downloadTask = Task {
+            await processCompletedTask()
         }
     }
 
@@ -773,75 +892,6 @@ struct GeneratingView: View {
         }
         // 给 UI 动画留出时间
         try? await Task.sleep(nanoseconds: 200_000_000)
-    }
-
-    // MARK: - 下载/预加载失败重试
-    private func retryDownloadAndPreload(error: Error, currentAttempt: Int = 1) async {
-        guard !Task.isCancelled else { return }
-
-        print("[生成页-下载] 第 \(currentAttempt) 次下载重试准备等待...")
-
-        let retryIntervals: [UInt64] = [
-            2_000_000_000,
-            4_000_000_000,
-            6_000_000_000,
-            8_000_000_000,
-            10_000_000_000
-        ]
-
-        // 显示重试提示，等待期间进度保持暂停
-        await MainActor.run {
-            statusText = "创作完成 正在呈现…"
-            showNetworkToast("网络开小差了，正在重试...")
-        }
-
-        // 等待递增间隔（若期间网络恢复，会被立刻打断，尽早重试）
-        let interval = retryIntervals[min(currentAttempt - 1, retryIntervals.count - 1)]
-        await waitForRetry(nanoseconds: interval)
-
-        guard !Task.isCancelled else { return }
-
-        guard let task = statusManager.currentTask,
-              (task.fullImageUrl ?? task.resultUrl) != nil else {
-            await MainActor.run {
-                failureErrorMessage = "任务结果为空"
-                navigateToFailureResult = true
-                hideNetworkToast()
-            }
-            return
-        }
-
-        do {
-            print("[生成页-下载] 第 \(currentAttempt) 次下载重试请求...")
-            let (imageData, pageImages) = try await downloadBookArtifacts(task: task)
-            guard !Task.isCancelled else { return }
-            print("[生成页-下载] 第 \(currentAttempt) 次下载重试成功")
-
-            // 下载成功：恢复进度并平滑走到完成
-            await MainActor.run {
-                resumeFinalizingProgressAnimation()
-                hideNetworkToast()
-            }
-
-            try writeGeneratedBook(imageData: imageData, pageImages: pageImages, createTime: parseISODate(task.updatedAt))
-
-            #if canImport(UIKit)
-            let preloaded = UIImage(data: imageData)
-            #else
-            let preloaded: UIImage? = nil
-            #endif
-
-            OrderStatusManager.shared.clearSavedOrder()
-            await navigateToCompleteWithMinDelay(preloadedImage: preloaded)
-        } catch {
-            guard !Task.isCancelled else { return }
-            print("[生成页-下载] 第 \(currentAttempt) 次重试失败: \(error)")
-            // 仍然失败：保持暂停，继续下一轮重试
-            await MainActor.run {
-                pauseFinalizingProgressAnimation()
-            }
-            await retryDownloadAndPreload(error: error, currentAttempt: currentAttempt + 1)
-        }
     }
 
     // MARK: - 可被网络恢复打断的重试等待
