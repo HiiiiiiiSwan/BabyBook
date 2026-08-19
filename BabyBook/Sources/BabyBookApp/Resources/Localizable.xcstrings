@@ -1602,18 +1602,18 @@
         }
       }
     },
-    "本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。": {
+    "照片仅用于 AI 生成专属绘本，用后即刻删除。": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "As the child's guardian, I agree to send this photo to third-party AI (Seedream), then deleted."
+            "value": "Your photo is only used to create your book with AI and is deleted right after."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。"
+            "value": "照片仅用于 AI 生成专属绘本，用后即刻删除。"
           }
         }
       }

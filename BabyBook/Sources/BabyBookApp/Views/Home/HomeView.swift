@@ -245,14 +245,17 @@ struct HomeView: View {
 
                     // 获取实体书 + 我的绘本（并排一行）
                     HStack(spacing: 32) {
-                        Button(action: { showLeaveAppAlert = true }) {
-                            HStack(spacing: 4) {
-                                Text("获取实体书")
-                                    .font(.system(size: 14, weight: .medium))
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: 12))
+                        // 实体书仅支持中国大陆邮寄，非中文环境隐藏入口
+                        if RegionCapability.showsPhysicalBook {
+                            Button(action: { showLeaveAppAlert = true }) {
+                                HStack(spacing: 4) {
+                                    Text("获取实体书")
+                                        .font(.system(size: 14, weight: .medium))
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 12))
+                                }
+                                .foregroundColor(Color(hex: "#666666"))
                             }
-                            .foregroundColor(Color(hex: "#666666"))
                         }
 
                         NavigationLink(destination: MyBooksView()) {
@@ -280,7 +283,7 @@ struct HomeView: View {
     // MARK: - 圆弧绘本画廊
 /// 参考 React Bits CircularGallery 的横向布局，用 SwiftUI 原生实现：
 /// 所有封面水平对齐排开，一屏内同时看到多本绘本，直观传达「后面还有更多」。
-/// 位置固定不循环：默认三本书按顺序从左到右排列（中间那本居中），
+/// 位置固定不循环：默认第 1 本居中，其余绘本依次排在右侧，
 /// 左滑后第 1 本从左侧滑出，不会绕到最右边。
 /// 支持左右拖拽（带惯性吸附到最近一本）、点击两侧卡片居中、点击居中卡片进详情。
 struct CircularBookGallery: View {
@@ -301,8 +304,8 @@ struct CircularBookGallery: View {
     private var itemWidth: Double { Double(cardSize + itemSpacing) }
     /// 滚动范围上限：最后一本书居中
     private var maxScroll: Double { itemWidth * Double(max(count - 1, 0)) }
-    /// 实际滚动位置（未定位时默认中间那本居中，使三本书从左到右全部可见）
-    private var baseScroll: Double { scroll < 0 ? itemWidth : scroll }
+    /// 实际滚动位置（未定位时默认第 1 本居中，右侧露出后续绘本暗示可左滑）
+    private var baseScroll: Double { scroll < 0 ? 0 : scroll }
 
     var body: some View {
         if books.isEmpty {
@@ -359,10 +362,10 @@ struct CircularBookGallery: View {
         .frame(height: 366)   // 顶部留白 24 + 卡片 280 + 书名 24 + 间距 12 + 指引点 8 + 底部 8
         .clipped()
         .onAppear {
-            // 首次出现：把滚动位置从哨兵值落定为「中间那本居中」，并同步选中项
-            if scroll < 0, count > 1 {
-                scroll = itemWidth
-                let book = books[1]
+            // 首次出现：把滚动位置从哨兵值落定为「第 1 本居中」，并同步选中项
+            if scroll < 0, count > 0 {
+                scroll = 0
+                let book = books[0]
                 if selection?.id != book.id { selection = book }
             }
         }
@@ -816,9 +819,9 @@ struct UploadPhotoSheet: View {
                 .foregroundColor(hasConsented ? DesignTokens.Colors.primary : DesignTokens.Colors.tertiaryText)
                 .symbolReplaceTransition()
 
-            // 同意说明文字：披露第三方 AI、生成后删除、监护人身份确认、隐私政策入口
+            // 同意说明文字：轻量化披露（仅用于生成 + 用后删除），隐私政策入口在下方独立按钮
             VStack(alignment: .leading, spacing: 4) {
-                Text("本人为照片中儿童的监护人，同意将照片发给第三方 AI（Seedream）生成绘本，用后即刻删除。")
+                Text("照片仅用于 AI 生成专属绘本，用后即刻删除。")
                     .font(.system(size: 12))
                     .foregroundColor(DesignTokens.Colors.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
@@ -832,6 +835,9 @@ struct UploadPhotoSheet: View {
                 .buttonStyle(.plain)
             }
         }
+        // 撑满全宽：内容无 Spacer，仅靠文字换行被动撑宽，
+        // 文案长度变化（如英文本地化）会导致背景比上方示例灰底窄，故强制占满使两者等宽
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
         .background(consentShake ? DesignTokens.Colors.primary.opacity(0.08) : Color(hex: "#F5F5F5"))
         .overlay(

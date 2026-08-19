@@ -220,14 +220,17 @@ struct LocalBookDetailView: View {
                     }
                     .disabled(isSavingPDF)
 
-                    Button(action: { showLeaveAppAlert = true }) {
-                        HStack(spacing: 4) {
-                            Text("获取实体书")
-                                .font(.system(size: 14, weight: .medium))
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 12))
+                    // 实体书仅支持中国大陆邮寄，非中文环境隐藏入口
+                    if RegionCapability.showsPhysicalBook {
+                        Button(action: { showLeaveAppAlert = true }) {
+                            HStack(spacing: 4) {
+                                Text("获取实体书")
+                                    .font(.system(size: 14, weight: .medium))
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12))
+                            }
+                            .foregroundColor(Color(hex: "#666666"))
                         }
-                        .foregroundColor(Color(hex: "#666666"))
                     }
                 }
                 .padding(.vertical, 8)

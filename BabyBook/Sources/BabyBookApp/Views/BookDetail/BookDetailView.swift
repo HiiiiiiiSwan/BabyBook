@@ -191,11 +191,17 @@ struct BookDetailView: View {
                     .padding(.horizontal, currentPageIndex > 1 ? horizontalPadding : (UIScreen.main.bounds.width - pageSize) / 2)
                 }
             }
+            .frame(maxWidth: .infinity)
             .frame(height: pageSize + 20)
+            // 扩大翻页热区：contentShape 把整行（含书本两侧空白）都声明为可命中区域，
+            // 否则第一页封面、最后一页封底居中时两侧透明空白不响应手势
+            .contentShape(Rectangle())
             .gesture(
                 DragGesture()
                     .onEnded { value in
                         let threshold: CGFloat = 50
+                        // 仅当横向位移占主导时才翻页，避免热区变大后纵向滚动被误判为翻页
+                        guard abs(value.translation.width) > abs(value.translation.height) else { return }
                         if value.translation.width < -threshold {
                             // 左滑 - 下一页
                             flipPage(forward: true)
@@ -366,10 +372,11 @@ struct BookDetailView: View {
         .padding(.top, 24)
     }
 
-    // 加载固定说明图片
+    // 加载固定说明图片（按当前语言选择中/英文版流程图）
     private func loadDirectionsImage() -> Image? {
         #if os(iOS)
-        if let uiImage = UIImage(named: "directions") {
+        let imageName = RegionCapability.isChinese ? "directions" : "directions_en"
+        if let uiImage = UIImage(named: imageName) {
             return Image(uiImage: uiImage)
         }
         #endif
@@ -405,17 +412,19 @@ struct BookDetailView: View {
                 .padding(.horizontal, 32)
                 .padding(.top, 16)
 
-                // 获取实体书按钮
-                Button(action: { showLeaveAppAlert = true }) {
-                    HStack(spacing: 4) {
-                        Text("获取实体书")
-                            .font(.system(size: 14, weight: .medium))
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 12))
+                // 获取实体书按钮（实体书仅支持中国大陆邮寄，非中文环境隐藏入口）
+                if RegionCapability.showsPhysicalBook {
+                    Button(action: { showLeaveAppAlert = true }) {
+                        HStack(spacing: 4) {
+                            Text("获取实体书")
+                                .font(.system(size: 14, weight: .medium))
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 12))
+                        }
+                        .foregroundColor(Color(hex: "#666666"))
                     }
-                    .foregroundColor(Color(hex: "#666666"))
+                    .padding(.vertical, 8)
                 }
-                .padding(.vertical, 8)
             }
             .padding(.horizontal, 0)
             .padding(.vertical, 12)

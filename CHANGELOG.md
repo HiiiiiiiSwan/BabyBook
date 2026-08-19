@@ -10,6 +10,15 @@
 
 ## [Unreleased]
 
+### 2026-08-18（英文区域化适配 + 详情页英文流程图）
+
+- `feat` **新增 RegionCapability 区域能力开关**（`Utils/RegionCapability.swift`，pbxproj 注册）：以 `Bundle.main.preferredLocalizations.first` 是否 `zh` 开头区分中英文环境（developmentRegion=en，非中文一律回退 en），导出通用判断 `isChinese` 与能力开关 `showsPhysicalBook`
+- `feat` **实体书入口按区域隐藏**：实体书仅支持中国大陆邮寄，且微店下单/填地址/客服/物流全为中文链路，海外用户无法完成 → 首页、绘本详情、完成页、我的绘本详情 4 处「获取实体书」在非中文环境整体隐藏
+- `feat` **英文版详情页流程图**：新增 `directions_en.imageset`（1125×3152，与中文版同宽、`scaledToFit` 自适应）；`loadDirectionsImage()` 按 `isChinese` 选图——中文加载 `directions`、英文及其他语言加载 `directions_en`
+- `fix` **详情页翻页热区扩大 + 防误翻**：书本容器补 `frame(maxWidth:.infinity)` + `contentShape(Rectangle)` 把两侧空白纳入命中区（修复封面/封底居中时两侧透明区不响应手势）；新增横向位移主导判定，避免热区变大后纵向滚动被误判为翻页
+- `fix` **首页画廊默认第 1 本居中**：`baseScroll` 哨兵回落由 `itemWidth`（中间那本）改为 `0`（第 1 本），`onAppear` 落定 `scroll=0` 并选中 `books[0]`——首本居中、右侧露出后续绘本暗示可左滑
+- `style` **隐私协议文案再简化**：勾选说明由监护人长句改为单句「照片仅用于 AI 生成专属绘本，用后即刻删除。」；补 `.frame(maxWidth:.infinity, alignment:.leading)` 修复英文文案变长后卡片背景比上方示例灰底窄的问题；xcstrings 中英同步
+
 ### 2026-08-18
 
 - `chore` **hotfix 合回 main 并合入 i18n 分支（版本 1.1.0 build 15）**：main 快进至 57fcb4e；合并 main 解决 4 处冲突——版本号保留 1.1.0、build 升 15（14 已被 1.0.1 hotfix 占用，Info.plist + pbxproj 两处）；GeneratingView 取 hotfix 下载重构成果（旧无限重试函数 retryDownloadAndPreload 删除），hotfix 新增字符串全部补 String(localized:) 包裹（顺带补齐 i18n 分支漏包裹的两处「网络连接异常」toast）；xcstrings +3 条译文：重新下载 Download Again / 下载持续失败… / 保存绘本到本地失败…
