@@ -16,7 +16,7 @@ struct GeneratingView: View {
     @StateObject private var statusManager = OrderStatusManager.shared
     @State private var navigateToComplete = false
     @State private var navigateToFailureResult = false
-    @State private var statusText = String(localized: "绘本创作中...")
+    @State private var statusText = String(localized: "绘本创作中")
     @State private var remainingSeconds = 60
     @State private var timer: Timer?
     @State private var showToast = false
@@ -190,13 +190,13 @@ struct GeneratingView: View {
     private var stageStatusText: String {
         switch pollingProgress {
         case ..<25:
-            return String(localized: "正在绘制专属形象…")
+            return String(localized: "正在绘制专属形象")
         case 25..<50:
-            return String(localized: "正在描绘可爱瞬间…")
+            return String(localized: "正在描绘可爱瞬间")
         case 50..<75:
-            return String(localized: "正在涂上温暖色彩…")
+            return String(localized: "正在涂上温暖色彩")
         default:
-            return String(localized: "马上就好…")
+            return String(localized: "马上就好")
         }
     }
 
@@ -633,7 +633,7 @@ struct GeneratingView: View {
                     print("[生成耗时] 后端任务 COMPLETED，总耗时 \(String(format: "%.1f", total)) 秒，未到达 89%")
                 }
             }
-            statusText = String(localized: "创作完成 正在呈现…")
+            statusText = String(localized: "创作完成 正在呈现")
             timer?.invalidate()
             statusManager.stopPolling()
             hideNetworkToast()
@@ -656,11 +656,11 @@ struct GeneratingView: View {
             print("[生成页-状态] 任务状态 FAILED，开始核实订单最终状态")
             handleTaskFailed(task: task)
         case "RUNNING":
-            statusText = String(localized: "绘本创作中...")
+            statusText = String(localized: "绘本创作中")
             // 用后端真实进度抬升前端进度地板（前端只会更高，不会被拉低）
             liftPollingProgressFloor(to: task.progress)
         case "PENDING":
-            statusText = String(localized: "排队中，即将开始...")
+            statusText = String(localized: "排队中，即将开始")
             liftPollingProgressFloor(to: task.progress)
         default:
             print("[生成页-状态] 未知任务状态: \(task.status)")
@@ -708,7 +708,7 @@ struct GeneratingView: View {
             if orderStatus != "FAILED" {
                 // 订单仍在生成中（后端每 2 分钟自动重试一次），留在本页，
                 // 延迟后恢复轮询等待，避免任务仍为 FAILED 时高频重复请求
-                await MainActor.run { statusText = String(localized: "正在重新生成...") }
+                await MainActor.run { statusText = String(localized: "正在重新生成") }
                 await resumePollingAfterRetryDelay()
             }
         }
@@ -771,7 +771,7 @@ struct GeneratingView: View {
                 if attempt == maxAttempts { break }
                 await MainActor.run {
                     pauseFinalizingProgressAnimation()
-                    statusText = String(localized: "创作完成 正在呈现…")
+                    statusText = String(localized: "创作完成 正在呈现")
                     showNetworkToast(String(localized: "网络开小差了，正在重试..."))
                 }
                 // 等待递增间隔（若期间网络恢复，会被立刻打断，尽早重试）
@@ -854,7 +854,7 @@ struct GeneratingView: View {
         }
 
         await MainActor.run {
-            statusText = String(localized: "创作完成 正在呈现…")
+            statusText = String(localized: "创作完成 正在呈现")
         }
 
         // 整图必须成功（无降级）：自动重试耗尽则已转为手动重试状态，本函数不再推进
