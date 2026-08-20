@@ -142,6 +142,9 @@ struct GeneratingView: View {
             Text(displayedStatusText)
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(Color(hex: "#222222"))
+                // 小屏一行放不下时换行并居中对齐（而非默认左对齐）
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .contentTransition(.opacity)
                 .animation(.easeInOut(duration: 0.35), value: displayedStatusText)
 

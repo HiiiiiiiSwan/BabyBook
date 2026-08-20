@@ -2730,7 +2730,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Drawing the portrait"
+            "value": "Drawing your book"
           }
         },
         "zh-Hans": {
@@ -2746,7 +2746,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Painting cute moments"
+            "value": "Painting moments"
           }
         },
         "zh-Hans": {
@@ -2762,7 +2762,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adding warm colors"
+            "value": "Adding colors"
           }
         },
         "zh-Hans": {
