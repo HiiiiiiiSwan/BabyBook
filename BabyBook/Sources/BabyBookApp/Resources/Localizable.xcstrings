@@ -2725,55 +2725,55 @@
         }
       }
     },
-    "正在为宝宝绘制专属形象…": {
+    "正在绘制专属形象…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Creating your little one's portrait…"
+            "value": "Drawing the portrait…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在为宝宝绘制专属形象…"
+            "value": "正在绘制专属形象…"
           }
         }
       }
     },
-    "正在描绘每一个可爱瞬间…": {
+    "正在描绘可爱瞬间…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capturing every adorable moment…"
+            "value": "Painting cute moments…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在描绘每一个可爱瞬间…"
+            "value": "正在描绘可爱瞬间…"
           }
         }
       }
     },
-    "正在为画面涂上温暖色彩…": {
+    "正在涂上温暖色彩…": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adding warm colors to the pages…"
+            "value": "Adding warm colors…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在为画面涂上温暖色彩…"
+            "value": "正在涂上温暖色彩…"
           }
         }
       }
     },
-    "还差一点点，马上就好…": {
+    "马上就好…": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -2784,7 +2784,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还差一点点，马上就好…"
+            "value": "马上就好…"
           }
         }
       }

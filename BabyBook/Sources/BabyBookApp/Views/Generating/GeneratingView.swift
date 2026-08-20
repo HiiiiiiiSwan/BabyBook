@@ -185,17 +185,18 @@ struct GeneratingView: View {
     }
 
     // MARK: - AI 生图阶段轮播文案（3 本绘本通用，随进度切换，避免约 90 秒只显示同一句话）
-    /// 文案不提具体道具/职业/身体部位，对 self_intro / dream_job / color_recognition 全部成立
+    /// 文案不提具体道具/职业/身体部位，对 self_intro / dream_job / color_recognition 全部成立；
+    /// 且不提宝宝/宝贝等对象词（2.3.8 审核红线），中文≤9字、英文一行可完整展示
     private var stageStatusText: String {
         switch pollingProgress {
         case ..<25:
-            return String(localized: "正在为宝宝绘制专属形象…")
+            return String(localized: "正在绘制专属形象…")
         case 25..<50:
-            return String(localized: "正在描绘每一个可爱瞬间…")
+            return String(localized: "正在描绘可爱瞬间…")
         case 50..<75:
-            return String(localized: "正在为画面涂上温暖色彩…")
+            return String(localized: "正在涂上温暖色彩…")
         default:
-            return String(localized: "还差一点点，马上就好…")
+            return String(localized: "马上就好…")
         }
     }
 
