@@ -1,5 +1,13 @@
 # BabyBook 项目变更日志
 
+## [2026-08-20] 1.1.0 build 号 15 → 16
+
+**改动**: Info.plist `CFBundleVersion` + pbxproj `CURRENT_PROJECT_VERSION`(×2) 同步 15→16
+**原因**: build 15（08-18 基于 2e512e8 打包）之后有 4 个客户端改动提交未进包——英文区域隐藏实体书入口(8398a29)、生成页文案轮播(c8fed9d)、生成页去宝宝/baby敏感词+省略号清理+英文简化(1bb5152/48dcb58/29730c0)，build 15 已过时不可提审
+**提醒**: 本工程 GENERATE_INFOPLIST_FILE=NO，版本号以 Info.plist 硬编码为准，两处必须同步改
+
+---
+
 ## [2026-08-20 存档④] 生成页轮播文案三轮迭代定稿
 
 **Commit**: 1bb5152 → 48dcb58 → 29730c0（均已推送）  
