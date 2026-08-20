@@ -4,9 +4,11 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiOperation, ApiResponse, ApiConsumes } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { existsSync, unlinkSync } from 'fs';
+import * as fs from 'fs/promises';
 import { ConfigService } from '@nestjs/config';
 import { DeviceAuthGuard } from '../common/guards/device-auth.guard';
 import type { Request } from 'express';
+import sharp from 'sharp';
 
 /**
  * 图片上传配置
@@ -68,16 +70,82 @@ export class UploadController {
       throw new Error('上传文件为空');
     }
 
-    // 构建临时访问 URL
-    const baseUrl = this.configService.get('BASE_URL', 'http://localhost:3000');
-    const imageUrl = `${baseUrl}/api/upload/image/${file.filename}`;
+    // 照片智能优化：压缩 + 写真级美化（不改变五官）
+    try {
+      const filePath = file.path;
 
-    return {
-      success: true,
-      imageUrl,
-      filename: file.filename,
-      size: file.size,
-    };
+      // 使用 sharp 进行智能处理
+      let image = sharp(filePath);
+      const metadata = await image.metadata();
+
+      // 1. 自适应亮度增强（解决照片偏暗问题）
+      const stats = await image.stats();
+      const avgBrightness = (stats.channels[0].mean + stats.channels[1].mean + stats.channels[2].mean) / 3;
+
+      let brightnessAdjust = 1.0;
+      if (avgBrightness < 100) {
+        // 照片偏暗，提亮 15-25%
+        brightnessAdjust = 1.2;
+      } else if (avgBrightness < 130) {
+        // 照片略暗，提亮 5-10%
+        brightnessAdjust = 1.08;
+      }
+
+      // 2. 写真级优化处理
+      const optimizedBuffer = await image
+        .resize(1200, 1200, {
+          fit: 'inside',
+          withoutEnlargement: true,
+          kernel: 'lanczos3' // 高质量缩放算法
+        })
+        .modulate({
+          brightness: brightnessAdjust,  // 自适应亮度
+          saturation: 1.05,              // 轻微提升饱和度（5%）
+        })
+        .sharpen({
+          sigma: 0.5,      // 轻微锐化（增强清晰度）
+          m1: 0.8,
+          m2: 3,
+        })
+        .jpeg({
+          quality: 88,            // 高质量 JPEG（平衡质量和体积）
+          chromaSubsampling: '4:4:4' // 保留更多色彩信息
+        })
+        .toBuffer();
+
+      // 3. 覆盖原文件
+      await fs.writeFile(filePath, optimizedBuffer);
+
+      // 获取优化后的文件大小
+      const optimizedSize = optimizedBuffer.length;
+
+      // 构建临时访问 URL
+      const baseUrl = this.configService.get('BASE_URL', 'http://localhost:3000');
+      const imageUrl = `${baseUrl}/api/upload/image/${file.filename}`;
+
+      return {
+        success: true,
+        imageUrl,
+        filename: file.filename,
+        size: optimizedSize,
+        original_size: file.size,
+        optimized: true,
+        brightness_adjusted: brightnessAdjust > 1.0,
+      };
+    } catch (error) {
+      // 如果优化失败，返回原图
+      const baseUrl = this.configService.get('BASE_URL', 'http://localhost:3000');
+      const imageUrl = `${baseUrl}/api/upload/image/${file.filename}`;
+
+      return {
+        success: true,
+        imageUrl,
+        filename: file.filename,
+        size: file.size,
+        optimized: false,
+        error: error.message,
+      };
+    }
   }
 
   /**
