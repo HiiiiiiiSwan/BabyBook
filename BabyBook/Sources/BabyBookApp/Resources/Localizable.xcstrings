@@ -2724,6 +2724,70 @@
           }
         }
       }
+    },
+    "正在为宝宝绘制专属形象…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating your little one's portrait…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在为宝宝绘制专属形象…"
+          }
+        }
+      }
+    },
+    "正在描绘每一个可爱瞬间…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturing every adorable moment…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在描绘每一个可爱瞬间…"
+          }
+        }
+      }
+    },
+    "正在为画面涂上温暖色彩…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adding warm colors to the pages…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在为画面涂上温暖色彩…"
+          }
+        }
+      }
+    },
+    "还差一点点，马上就好…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost there…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还差一点点，马上就好…"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

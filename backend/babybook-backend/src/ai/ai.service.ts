@@ -31,6 +31,7 @@ interface SeedreamResponse {
     url?: string;
     image_url?: string;
     images?: string[];
+    b64_json?: string;
   }[];
   error?: {
     code: string;
@@ -92,11 +93,12 @@ export class AiService {
     this.logger.log(`开始生成九宫格: ${bookId}(${bookKey}), 模型: ${this.modelName}, 尺寸: 1602×2328`);
 
     try {
-      const requestBody = {
+      // pro 版不支持 sequential_image_generation（Lite 专属参数），按模型名区分
+      const isProModel = this.modelName.includes('pro');
+      const requestBody: Record<string, unknown> = {
         model: this.modelName,
         prompt,
-        sequential_image_generation: 'disabled',
-        response_format: 'url',
+        response_format: 'b64_json', // 直返图数据，省一次 CDN 下载往返（2~4s）
         size: '1602x2328', // 竖版画布（0.6882，匹配模板槽位宽高比，实测稳定）
         stream: false,
         watermark: true, // 豆包强制徽章；位置固定，由 book-pipeline 去水印
@@ -106,6 +108,9 @@ export class AiService {
           `data:image/png;base64,${babyPhotoBase64}`,
         ],
       };
+      if (!isProModel) {
+        requestBody.sequential_image_generation = 'disabled';
+      }
 
       const aiStart = this.now();
       const response = await axios.post<SeedreamResponse>(this.apiUrl, requestBody, {
@@ -122,21 +127,29 @@ export class AiService {
         throw new Error(`AI 生成失败: ${response.data.error.message} (code: ${response.data.error.code})`);
       }
 
-      const resultUrl =
-        response.data.data?.[0]?.url ||
-        response.data.data?.[0]?.image_url ||
-        response.data.data?.[0]?.images?.[0];
-      if (!resultUrl) {
-        this.logger.error(`API 响应: ${JSON.stringify(response.data)}`);
-        throw new Error('AI 生成返回结果为空');
-      }
-
-      // 3. 下载结果到调用方指定路径
+      // 3. 结果落盘：优先 b64_json（直返，省下载），回退 url（旧格式兜底）
+      const first = response.data.data?.[0];
       const saveStart = this.now();
-      await this.saveImageToFile(resultUrl, outputPath);
-      this.logger.log(
-        `[AI 生成耗时] 结果图保存: ${this.elapsed(saveStart)}ms → ${outputPath}，全流程 ${this.elapsed(totalStart)}ms`,
-      );
+      if (first?.b64_json) {
+        const dir = path.dirname(outputPath);
+        if (!fs.existsSync(dir)) {
+          fs.mkdirSync(dir, { recursive: true });
+        }
+        await fs.promises.writeFile(outputPath, Buffer.from(first.b64_json, 'base64'));
+        this.logger.log(
+          `[AI 生成耗时] b64_json 直返落盘: ${this.elapsed(saveStart)}ms → ${outputPath}，全流程 ${this.elapsed(totalStart)}ms`,
+        );
+      } else {
+        const resultUrl = first?.url || first?.image_url || first?.images?.[0];
+        if (!resultUrl) {
+          this.logger.error(`API 响应: ${JSON.stringify(response.data).substring(0, 500)}`);
+          throw new Error('AI 生成返回结果为空');
+        }
+        await this.saveImageToFile(resultUrl, outputPath);
+        this.logger.log(
+          `[AI 生成耗时] 结果图下载保存: ${this.elapsed(saveStart)}ms → ${outputPath}，全流程 ${this.elapsed(totalStart)}ms`,
+        );
+      }
 
       return { seconds: +seconds };
     } catch (error) {

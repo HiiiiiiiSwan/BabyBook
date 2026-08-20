@@ -115,7 +115,10 @@ export class BookPipelineService implements OnModuleInit {
       let check: GridCheckResult | null = null;
       for (let attempt = 0; attempt <= MAX_STRUCT_RETRY; attempt++) {
         await progress(20 + attempt * 13); // 20/33/46，单调递增不回退
+        // AI 生成期间（90s+）CPU/磁盘空闲：预读设计稿进 OS 页缓存，加速阶段三合成
+        const designWarmup = fs.promises.readFile(bookDesignPath(bookKey)).catch(() => null);
         await this.aiService.generateGrid({ bookId, imageUrl, outputPath: rawPath });
+        await designWarmup;
         await progress(33 + attempt * 13); // 33/46/59
 
         const raw = await fs.promises.readFile(rawPath);
@@ -155,16 +158,17 @@ export class BookPipelineService implements OnModuleInit {
       }
       await fs.promises.writeFile(path.join(outDir, 'full.png'), full);
 
-      // ---- 阶段四：页图 + 老版兼容图 ----
+      // ---- 阶段四：页图 + 老版兼容图（两者同依赖 full、彼此独立，并行）----
       await progress(85);
-      const pages = await slicePages(full);
-      for (let i = 0; i < pages.length; i++) {
-        await fs.promises.writeFile(path.join(outDir, `page-${i + 1}.jpg`), pages[i]);
-      }
+      const [pages, compat] = await Promise.all([slicePages(full), buildCompatJpeg(full)]);
       // compat 兼容图 = full 的 JPEG 重编码（页图即 836 格硬切，老客户端硬切恰好每格一页；
       // JPEG q88 ~2MB vs PNG 8.5MB——服务器上行 ~4.4Mbps，下载 25s→5s）
-      const compat = await buildCompatJpeg(full);
-      await fs.promises.writeFile(path.join(outDir, 'grid-compat.jpg'), compat);
+      await Promise.all([
+        ...pages.map((page, i) =>
+          fs.promises.writeFile(path.join(outDir, `page-${i + 1}.jpg`), page),
+        ),
+        fs.promises.writeFile(path.join(outDir, 'grid-compat.jpg'), compat),
+      ]);
 
       // ---- 阶段五：产物 URL ----
       await progress(95);

@@ -139,9 +139,11 @@ struct GeneratingView: View {
             .frame(height: 200)
 
             // 状态文字
-            Text(statusText)
+            Text(displayedStatusText)
                 .font(.system(size: 28, weight: .bold))
                 .foregroundColor(Color(hex: "#222222"))
+                .contentTransition(.opacity)
+                .animation(.easeInOut(duration: 0.35), value: displayedStatusText)
 
             // 提示文案
             subtitleText
@@ -180,6 +182,32 @@ struct GeneratingView: View {
             .foregroundColor(Color(hex: "#666666"))
 
         return base + highlight + trailing
+    }
+
+    // MARK: - AI 生图阶段轮播文案（3 本绘本通用，随进度切换，避免约 90 秒只显示同一句话）
+    /// 文案不提具体道具/职业/身体部位，对 self_intro / dream_job / color_recognition 全部成立
+    private var stageStatusText: String {
+        switch pollingProgress {
+        case ..<25:
+            return String(localized: "正在为宝宝绘制专属形象…")
+        case 25..<50:
+            return String(localized: "正在描绘每一个可爱瞬间…")
+        case 50..<75:
+            return String(localized: "正在为画面涂上温暖色彩…")
+        default:
+            return String(localized: "还差一点点，马上就好…")
+        }
+    }
+
+    /// 是否处于 AI 生图阶段（RUNNING 且未进入整理/完成/失败页）
+    private var isAIGeneratingStage: Bool {
+        guard !isFinalizing, !navigateToComplete, !navigateToFailureResult else { return false }
+        return statusManager.currentTask?.status == "RUNNING"
+    }
+
+    /// 实际展示的状态文字：AI 生图阶段按进度轮播，其余阶段（排队/重试/整理/完成）用状态文案
+    private var displayedStatusText: String {
+        isAIGeneratingStage ? stageStatusText : statusText
     }
 
     private var bottomIllustration: some View {
